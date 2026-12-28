@@ -1,0 +1,14 @@
+{
+  "appId": "com.bneduri.stacktower",
+  "appName": "Stack Tower",
+  "webDir": "www",
+  "backgroundColor": "#0f172a",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}
