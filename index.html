@@ -211,8 +211,63 @@
     }
     .player-input-wrap input::placeholder { color: #64748b; }
 
-    .toggle-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .toggle-row button { font-size: 11px; padding: 8px 4px; white-space: nowrap; }
+    .toggle-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .toggle-row button { font-size: 11px; padding: 8px 6px; white-space: nowrap; }
+
+    /* Live Leaning Tower Balance Gauge */
+    .balance-wrap {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .balance-bar {
+      position: relative;
+      width: 148px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(239,68,68,0.85) 0%, rgba(250,204,21,0.75) 26%, rgba(34,197,94,0.85) 50%, rgba(250,204,21,0.75) 74%, rgba(239,68,68,0.85) 100%);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+    .balance-center {
+      position: absolute;
+      left: 50%;
+      top: -2px;
+      bottom: -2px;
+      width: 2px;
+      transform: translateX(-50%);
+      background: rgba(255,255,255,0.85);
+      border-radius: 2px;
+    }
+    .balance-needle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #0f172a;
+      box-shadow: 0 0 8px rgba(255,255,255,0.85);
+      transform: translate(-50%, -50%);
+      transition: left 0.08s linear, background 0.15s ease;
+    }
+    .balance-needle.danger {
+      background: #fecaca;
+      border-color: #dc2626;
+      box-shadow: 0 0 12px rgba(239,68,68,0.95);
+    }
+    .balance-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.86);
+      font-family: ui-monospace, monospace;
+    }
+    .balance-label.danger { color: #fca5a5; }
 
     .btn-primary {
       background: linear-gradient(135deg, #3b82f6, #6366f1);
@@ -501,6 +556,13 @@
       <span id="hudBest">BEST (MED) 0</span>
       <span id="hudCombo" class="combo-pill hidden">x2</span>
     </div>
+    <div id="balanceWrap" class="balance-wrap hidden">
+      <div class="balance-bar">
+        <div class="balance-center"></div>
+        <div id="balanceNeedle" class="balance-needle"></div>
+      </div>
+      <div id="balanceLabel" class="balance-label">BALANCED</div>
+    </div>
   </div>
 
   <!-- Pre-turn ready prompt -->
@@ -527,6 +589,7 @@
         <button id="pauseTrapsBtn" type="button">⚠️ Traps</button>
         <button id="pauseHapticsBtn" type="button">📳 Vibrate</button>
       </div>
+      <button id="pauseLeanBtn" class="btn-secondary" type="button">⚖️ Lean Mode: ON</button>
       <button id="pauseMenuBtn" class="btn-secondary" type="button">Back to Menu</button>
     </div>
   </div>
@@ -566,6 +629,7 @@
       </div>
 
       <div class="toggle-row">
+        <button id="menuLeanBtn" type="button">⚖️ Lean: ON</button>
         <button id="menuTrapsBtn" type="button">⚠️ Traps: ON</button>
         <button id="menuSoundBtn" type="button">🔊 Sound: ON</button>
         <button id="menuHapticsBtn" type="button">📳 Vib: ON</button>
@@ -650,6 +714,7 @@
         shiftStart: 18, shiftChance: 0.18, shiftFreeze: 0.28, shiftMult: 1.5,
         windStart: 25, windMaxSway: 12,
         meteorStart: 30, meteorMinInterval: 3.4,
+        maxTiltDeg: 14, tiltGain: 0.34,
       },
       medium: {
         label: 'Medium',
@@ -672,6 +737,7 @@
         shiftStart: 8, shiftChance: 0.26, shiftFreeze: 0.22, shiftMult: 1.85,
         windStart: 15, windMaxSway: 20,
         meteorStart: 20, meteorMinInterval: 2.5,
+        maxTiltDeg: 18, tiltGain: 0.56,
       },
       hard: {
         label: 'Hard',
@@ -694,6 +760,7 @@
         shiftStart: 5, shiftChance: 0.34, shiftFreeze: 0.16, shiftMult: 2.05,
         windStart: 8, windMaxSway: 28,
         meteorStart: 12, meteorMinInterval: 1.8,
+        maxTiltDeg: 22, tiltGain: 0.82,
       },
     };
 
@@ -770,6 +837,7 @@
     const themeNameLabel = document.getElementById('themeNameLabel');
     const playerCountLabel = document.getElementById('playerCountLabel');
     const playersList = document.getElementById('playersList');
+    const menuLeanBtn = document.getElementById('menuLeanBtn');
     const menuTrapsBtn = document.getElementById('menuTrapsBtn');
     const menuSoundBtn = document.getElementById('menuSoundBtn');
     const menuHapticsBtn = document.getElementById('menuHapticsBtn');
@@ -781,6 +849,9 @@
     const hudScore = document.getElementById('hudScore');
     const hudBest = document.getElementById('hudBest');
     const hudCombo = document.getElementById('hudCombo');
+    const balanceWrap = document.getElementById('balanceWrap');
+    const balanceNeedle = document.getElementById('balanceNeedle');
+    const balanceLabel = document.getElementById('balanceLabel');
     const hudZone = document.getElementById('hudZone');
     const hudHint = document.getElementById('hudHint');
     const hudSpeed = document.getElementById('hudSpeed');
@@ -792,6 +863,7 @@
     const resumeBtn = document.getElementById('resumeBtn');
     const pauseTrapsBtn = document.getElementById('pauseTrapsBtn');
     const pauseHapticsBtn = document.getElementById('pauseHapticsBtn');
+    const pauseLeanBtn = document.getElementById('pauseLeanBtn');
     const pauseMenuBtn = document.getElementById('pauseMenuBtn');
 
     const readyTag = document.getElementById('readyTag');
@@ -828,6 +900,7 @@
       playerCount: 1,
       names: ['Player 1', 'Player 2', 'Player 3', 'Player 4'],
       traps: true,
+      lean: true,
       sound: true,
       haptics: true,
     }, loadJSON(STORAGE_PREFS, {}));
@@ -857,7 +930,7 @@
     let height = window.innerHeight;
     let audioCtx = null;
 
-    let screenMode = 'menu'; // 'menu' | 'ready' | 'playing' | 'paused' | 'countdown' | 'results'
+    let screenMode = 'menu'; // 'menu' | 'ready' | 'playing' | 'paused' | 'countdown' | 'toppling' | 'results'
     let countdownTimer = null;
     let activePlayers = [];
     let currentPlayerIdx = 0;
@@ -875,6 +948,15 @@
     let lastWasSpecial = false;
     let bombTapTimer = null;
     let announced = { saw: false, bomb: false, shift: false, wind: false, meteor: false };
+
+    // Leaning Tower balance physics state (-1 = left danger, 0 = upright, +1 = right danger)
+    let towerTilt = 0;
+    let visualTilt = 0;
+    let toppleDir = 1;
+    let toppleAngle = 0;
+    let toppleVel = 0;
+    let toppleTimer = 0;
+    let lastToppled = false;
 
     let blocks = [];
     let current = null;
@@ -988,6 +1070,15 @@
       setTimeout(() => playTone(783.99, 0.14, 'triangle', 0.11), 180);
       setTimeout(() => playTone(1046.5, 0.3, 'sine', 0.13), 270);
     };
+    const playRebalanceSound = () => {
+      playTone(493.88, 0.08, 'sine', 0.1);
+      setTimeout(() => playTone(659.25, 0.12, 'sine', 0.1), 55);
+    };
+    const playToppleSound = () => {
+      playTone(190, 0.25, 'sawtooth', 0.1);
+      setTimeout(() => playTone(125, 0.32, 'sawtooth', 0.1), 130);
+      setTimeout(() => playTone(78, 0.45, 'triangle', 0.14), 280);
+    };
 
     // -------------------------------------------------------------------------
     // MENU & TOGGLES
@@ -1054,6 +1145,8 @@
       });
       playerCountLabel.textContent = prefs.playerCount === 1 ? '1 Player' : `${prefs.playerCount} Players`;
 
+      menuLeanBtn.textContent = prefs.lean ? '⚖️ Lean: ON' : '📏 Lean: OFF';
+      pauseLeanBtn.textContent = prefs.lean ? '⚖️ Lean Mode: ON' : '📏 Lean Mode: OFF';
       menuTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
       pauseTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
       menuSoundBtn.textContent = prefs.sound ? '🔊 Sound: ON' : '🔇 Sound: OFF';
@@ -1092,6 +1185,17 @@
       updateHUD();
     }
 
+    function toggleLean() {
+      prefs.lean = !prefs.lean;
+      saveJSON(STORAGE_PREFS, prefs);
+      if (!prefs.lean) {
+        towerTilt = 0;
+        visualTilt = 0;
+      }
+      syncMenuUI();
+      updateHUD();
+    }
+
     function toggleSound() {
       prefs.sound = !prefs.sound;
       saveJSON(STORAGE_PREFS, prefs);
@@ -1105,6 +1209,8 @@
       if (prefs.haptics) vibrate(25);
     }
 
+    menuLeanBtn.addEventListener('click', toggleLean);
+    pauseLeanBtn.addEventListener('click', toggleLean);
     menuTrapsBtn.addEventListener('click', toggleTraps);
     pauseTrapsBtn.addEventListener('click', toggleTraps);
     menuSoundBtn.addEventListener('click', toggleSound);
@@ -1191,6 +1297,12 @@
       feverTrail = [];
       windAmp = 0;
       hasShield = false;
+      towerTilt = 0;
+      visualTilt = 0;
+      toppleAngle = 0;
+      toppleVel = 0;
+      toppleTimer = 0;
+      lastToppled = false;
       menuScreen.classList.remove('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
@@ -1232,6 +1344,12 @@
       wasFever = false;
       lastZoneIndex = 0;
       lastWasSpecial = false;
+      towerTilt = 0;
+      visualTilt = 0;
+      toppleAngle = 0;
+      toppleVel = 0;
+      toppleTimer = 0;
+      lastToppled = false;
       announced = { saw: false, bomb: false, shift: false, wind: false, meteor: false };
       saw.active = false;
       saw.x = 24;
@@ -1313,7 +1431,7 @@
         resBadge.className = 'result-badge new-best';
         resTitle.textContent = winners.length > 1 ? `🏆 ${winners.join(' & ')}` : `🏆 ${winners[0]} Wins!`;
       } else {
-        resBadge.textContent = isNewBest ? `New ${d.label} Best!` : 'Round Complete';
+        resBadge.textContent = isNewBest ? `New ${d.label} Best!` : (lastToppled ? '💥 Tower Toppled!' : 'Round Complete');
         resBadge.className = 'result-badge' + (isNewBest ? ' new-best' : '');
         resTitle.textContent = name;
       }
@@ -1454,7 +1572,59 @@
       const weight = Math.max(0, Math.min(1, (blockIndex - Math.max(0, topIdx - 7)) / 7));
       return Math.sin(windTime * 1.4) * windAmp * weight * weight;
     }
-    const getTopPrevX = () => { const topIdx = blocks.length - 1; return blocks[topIdx].x + getTowerSway(topIdx); };
+
+    // Exact Leaning Tower pivot & visual angle math (shared by physics + renderer)
+    function getTowerAngleRad() {
+      if (screenMode === 'toppling') return toppleAngle;
+      if (!prefs.lean) return 0;
+      return visualTilt * (getDiff().maxTiltDeg * Math.PI / 180);
+    }
+
+    function getTowerPivot() {
+      const d = getDiff();
+      if (blocks.length === 0) return { x: width / 2, y: height - 60 };
+      const topBlock = blocks[blocks.length - 1];
+      const base = blocks[0];
+      // Rotate around the lower visible 7 floors so high towers stay framed on screen
+      const pivotWorldY = Math.max(0, topBlock.y - d.blockHeight * 7);
+      return { x: base.x + base.w / 2, y: toScreenY(pivotWorldY) + d.blockHeight };
+    }
+
+    function getTopTiltShiftX() {
+      const angle = getTowerAngleRad();
+      if (Math.abs(angle) < 0.0005 || blocks.length === 0) return 0;
+      const pivot = getTowerPivot();
+      const topSy = toScreenY(blocks[blocks.length - 1].y);
+      return Math.sin(angle) * (pivot.y - topSy);
+    }
+
+    const getTopPrevX = () => {
+      const topIdx = blocks.length - 1;
+      return blocks[topIdx].x + getTowerSway(topIdx) + getTopTiltShiftX();
+    };
+
+    function triggerTopple(dir) {
+      clearBombTap();
+      screenMode = 'toppling';
+      lastToppled = true;
+      toppleDir = dir >= 0 ? 1 : -1;
+      toppleAngle = getTowerAngleRad();
+      toppleVel = toppleDir * 0.7;
+      toppleTimer = 1.05;
+      current = null;
+      feverFrame.classList.add('hidden');
+      shake = 0.45;
+      hitFlash = 0.35;
+      playToppleSound();
+      vibrate([90, 35, 130]);
+      const top = blocks[blocks.length - 1];
+      if (top) {
+        spawnBurst(width / 2, top.y + getDiff().blockHeight, '#fca5a5', 28);
+        spawnFloatingText(width / 2, top.y + getDiff().blockHeight + 42, '💥 TOPPLED!', '#fca5a5', 1.2);
+      }
+      updateHUD();
+    }
+
     const getCurrentSpeed = (level) => { const d = getDiff(); return Math.min(d.maxSpeed, d.baseSpeed + level * d.speedPerLevel); };
     const clearBombTap = () => { if (bombTapTimer) { clearTimeout(bombTapTimer); bombTapTimer = null; } };
 
@@ -1512,6 +1682,21 @@
       } else {
         hudCombo.className = 'combo-pill hidden';
         feverFrame.classList.add('hidden');
+      }
+
+      // Live Balance Needle Meter for Leaning Tower mode
+      const showBal = prefs.lean && (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown' || screenMode === 'toppling');
+      balanceWrap.classList.toggle('hidden', !showBal);
+      if (showBal) {
+        const clamped = Math.max(-1, Math.min(1, towerTilt));
+        const pct = 50 + clamped * 46;
+        balanceNeedle.style.left = `${pct}%`;
+        const absT = Math.abs(clamped);
+        balanceNeedle.classList.toggle('danger', absT >= 0.7);
+        balanceLabel.classList.toggle('danger', absT >= 0.7);
+        if (absT < 0.16) balanceLabel.textContent = 'BALANCED';
+        else if (absT >= 0.7) balanceLabel.textContent = clamped < 0 ? '⚠️ LEANING LEFT!' : '⚠️ LEANING RIGHT!';
+        else balanceLabel.textContent = clamped < 0 ? '← DROP RIGHT' : 'DROP LEFT →';
       }
 
       const zIdx = Math.min(th.zones.length - 1, Math.floor(score / ZONE_EVERY));
@@ -1674,7 +1859,8 @@
       const topIdx = blocks.length - 1;
       const prev = blocks[topIdx];
       const swayNow = getTowerSway(topIdx);
-      const prevVisualX = prev.x + swayNow;
+      const tiltShiftX = getTopTiltShiftX();
+      const prevVisualX = prev.x + swayNow + tiltShiftX;
       const prevCenter = prevVisualX + prev.w / 2;
       const currCenter = current.x + current.w / 2;
       const centerDelta = currCenter - prevCenter;
@@ -1743,6 +1929,7 @@
       const inFeverNow = combo >= FEVER_STREAK;
       const feverMult = inFeverNow ? 2 : 1;
       let pointsEarned = 1 * feverMult;
+      const prevTiltBefore = towerTilt;
 
       if (Math.abs(centerDelta) <= d.perfectTolerance) {
         combo += 1;
@@ -1750,6 +1937,9 @@
         maxCombo = Math.max(maxCombo, combo);
         const nowFever = combo >= FEVER_STREAK;
         pointsEarned = d.perfectScore * (nowFever ? 2 : 1);
+
+        // Perfect drop helps straighten a leaning tower!
+        if (prefs.lean) towerTilt *= 0.55;
 
         const maxAllowedW = Math.min(d.maxWidth, width - 32);
         const grow = Math.max(0, Math.min(d.perfectGrow, maxAllowedW - current.w));
@@ -1761,9 +1951,9 @@
         if (combo >= 2 && !nowFever) parts.push(`x${combo}`);
 
         blocks.push({ x: storedX, y: current.y, w: newW, h: bh, level: current.level });
-        effects.push({ type: 'ring', x: storedX + swayNow, y: current.y, w: newW, h: bh, life: 0.45, maxLife: 0.45 });
-        spawnFloatingText(storedX + swayNow + newW / 2, current.y + bh + 12, parts.join(' '), '#fde047', 0.95);
-        spawnBurst(storedX + swayNow + newW / 2, current.y + bh / 2, nowFever ? '#fb923c' : '#fde047', nowFever ? 24 : 16);
+        effects.push({ type: 'ring', x: storedX + swayNow + tiltShiftX, y: current.y, w: newW, h: bh, life: 0.45, maxLife: 0.45 });
+        spawnFloatingText(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh + 12, parts.join(' '), '#fde047', 0.95);
+        spawnBurst(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh / 2, nowFever ? '#fb923c' : '#fde047', nowFever ? 24 : 16);
 
         if (nowFever && !wasFever) {
           wasFever = true;
@@ -1778,19 +1968,48 @@
       } else {
         combo = 0;
         wasFever = false;
-        blocks.push({ x: overlapVisualX - swayNow, y: current.y, w: overlapW, h: bh, level: current.level });
+        // Anchor stored X in tower local space so blocks stay flush as it leans
+        blocks.push({ x: overlapVisualX - swayNow - tiltShiftX, y: current.y, w: overlapW, h: bh, level: current.level });
         const scrapW = current.w - overlapW;
         if (scrapW > 1) {
           const scrapX = centerDelta > 0 ? overlapVisualX + overlapW : current.x;
           scraps.push({ x: scrapX, y: current.y, w: scrapW, h: bh, vx: centerDelta > 0 ? 60 : -60, vy: 25, rot: 0, vrot: centerDelta > 0 ? 2.2 : -2.2, level: current.level });
         }
-        playPlaceSound(false, 0);
-        vibrate(14);
+
+        // Real Center-of-Gravity Lean physics!
+        if (prefs.lean) {
+          const offNorm = Math.max(-1.15, Math.min(1.15, centerDelta / Math.max(26, prev.w / 2)));
+          towerTilt += offNorm * d.tiltGain;
+
+          // Reward players who intentionally counterbalance the opposite way!
+          const wasLeaningHard = Math.abs(prevTiltBefore) >= 0.25;
+          const countered = prevTiltBefore * offNorm < 0 && Math.abs(towerTilt) < Math.abs(prevTiltBefore);
+          if (wasLeaningHard && countered) {
+            pointsEarned += 1;
+            playRebalanceSound();
+            vibrate([14, 18, 22]);
+            spawnFloatingText(currCenter, current.y + bh + 22, '⚖️ REBALANCED! +1', '#67e8f9', 0.95);
+          } else {
+            playPlaceSound(false, 0);
+            vibrate(14);
+          }
+        } else {
+          playPlaceSound(false, 0);
+          vibrate(14);
+        }
       }
 
       floors += 1;
       score += pointsEarned;
       checkZoneAdvance();
+
+      // Check if tower leaned past the tipping point!
+      if (prefs.lean && Math.abs(towerTilt) >= 1.0) {
+        updateHUD();
+        triggerTopple(towerTilt);
+        return;
+      }
+
       updateHUD();
       spawnNextBlock();
     }
@@ -1838,6 +2057,29 @@
 
       // Freeze all gameplay logic while paused or counting down!
       if (screenMode === 'paused' || screenMode === 'countdown') return;
+
+      // Dramatic Leaning Tower Topple crash animation -> then open Results page!
+      if (screenMode === 'toppling') {
+        toppleVel += toppleDir * 4.2 * dt;
+        toppleAngle += toppleVel * dt;
+        toppleTimer -= dt;
+        if (shake > 0) shake = Math.max(0, shake - dt);
+        if (hitFlash > 0) hitFlash = Math.max(0, hitFlash - dt);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx * dt; p.vy -= GRAVITY * 0.55 * dt; p.y += p.vy * dt; p.life -= dt;
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        for (let i = effects.length - 1; i >= 0; i--) {
+          const ef = effects[i]; ef.life -= dt; if (ef.type === 'text') ef.y += 30 * dt;
+          if (ef.life <= 0) effects.splice(i, 1);
+        }
+        if (toppleTimer <= 0) showResultsPage();
+        return;
+      }
+
+      // Spring-lerp visual tower tilt smoothly toward physics tilt
+      const targetVisualTilt = prefs.lean ? towerTilt : 0;
+      visualTilt += (targetVisualTilt - visualTilt) * Math.min(1, dt * 6.5);
 
       if (screenMode === 'menu') {
         menuShowcaseAngle += dt;
@@ -1931,7 +2173,7 @@
         if (screenMode === 'playing' && blocks.length > 0) {
           const topIdx = blocks.length - 1;
           const top = blocks[topIdx];
-          const topX = top.x + getTowerSway(topIdx);
+          const topX = top.x + getTowerSway(topIdx) + getTopTiltShiftX();
           if (m.y - m.r <= top.y + d.blockHeight && m.y + m.r >= top.y && m.x + m.r > topX && m.x - m.r < topX + top.w) {
             meteors.splice(i, 1);
             if (hasShield) {
@@ -2173,7 +2415,7 @@
       if (blocks.length === 0 || !current || current.kind === 'bomb') return;
       const topIdx = blocks.length - 1;
       const prev = blocks[topIdx];
-      const prevCenterX = prev.x + getTowerSway(topIdx) + prev.w / 2;
+      const prevCenterX = prev.x + getTowerSway(topIdx) + getTopTiltShiftX() + prev.w / 2;
       const topY = toScreenY(prev.y);
       const currCenterX = current.x + current.w / 2;
       const currBotY = toScreenY(current.y) + current.h;
@@ -2209,7 +2451,7 @@
       if (!hasShield || blocks.length === 0) return;
       const topIdx = blocks.length - 1;
       const prev = blocks[topIdx];
-      const cx = prev.x + getTowerSway(topIdx) + prev.w / 2;
+      const cx = prev.x + getTowerSway(topIdx) + getTopTiltShiftX() + prev.w / 2;
       const topY = toScreenY(prev.y);
       ctx.save();
       ctx.strokeStyle = 'rgba(103, 232, 249, 0.72)';
@@ -2233,7 +2475,7 @@
     }
 
     function drawSaw() {
-      const topIdx = blocks.length - 1, prev = blocks[topIdx], prevVisualX = prev.x + getTowerSway(topIdx);
+      const topIdx = blocks.length - 1, prev = blocks[topIdx], prevVisualX = prev.x + getTowerSway(topIdx) + getTopTiltShiftX();
       const inDanger = saw.active && saw.x + saw.r > prevVisualX && saw.x - saw.r < prevVisualX + prev.w;
       const cy = toScreenY(current.y) + getDiff().blockHeight / 2;
       if (inDanger) { ctx.save(); ctx.fillStyle = 'rgba(239,68,68,0.4)'; ctx.fillRect(prevVisualX, toScreenY(prev.y) - 4, prev.w, 4); ctx.restore(); }
@@ -2267,20 +2509,31 @@
       if (shake > 0) { const mag = shake * 22; ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag); }
       drawBackground(nowSec);
 
-      for (let i = 0; i < blocks.length; i++) {
-        const b = blocks[i], sy = toScreenY(b.y);
-        if (sy > height + 36 || sy + b.h < -36) continue;
-        drawBlock(b.x + getTowerSway(i), b.y, b.w, b.h, b.level, nowSec);
+      // Apply real Leaning Tower rotation around lower visible pivot
+      const angle = getTowerAngleRad();
+      const pivot = getTowerPivot();
+      ctx.save();
+      if (Math.abs(angle) > 0.0005) {
+        ctx.translate(pivot.x, pivot.y);
+        ctx.rotate(angle);
+        ctx.translate(-pivot.x, -pivot.y);
       }
 
-      if (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown') {
-        drawShieldDome();
-        drawCenterGuides();
+      for (let i = 0; i < blocks.length; i++) {
+        const b = blocks[i], sy = toScreenY(b.y);
+        if (sy > height + 120 || sy + b.h < -120) continue;
+        drawBlock(b.x + getTowerSway(i), b.y, b.w, b.h, b.level, nowSec);
       }
 
       if (prefs.theme === 'xmas' && blocks.length > 1 && (screenMode === 'menu' || screenMode === 'results')) {
         const top = blocks[blocks.length - 1];
         drawStarTopper(top.x + top.w / 2, toScreenY(top.y) - 14, 15, '#fde047');
+      }
+      ctx.restore();
+
+      if (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown') {
+        drawShieldDome();
+        drawCenterGuides();
       }
 
       // Golden Fever trail behind moving slab
