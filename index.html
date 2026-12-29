@@ -521,6 +521,119 @@
     .diff-compare { font-size: 11px; text-align: center; color: #86efac; font-weight: 600; }
     .diff-compare.down { color: #fca5a5; }
     .diff-compare.neutral { color: var(--muted); }
+
+    /* Daily Challenge & Badges row on Menu */
+    .quick-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 7px;
+      align-items: stretch;
+    }
+    .daily-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(236, 72, 153, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+    }
+    .daily-card.done {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.2), rgba(59, 130, 246, 0.14));
+      border-color: rgba(74, 222, 128, 0.45);
+    }
+    .daily-title { font-size: 11px; font-weight: 800; color: #fde047; display: flex; align-items: center; gap: 5px; }
+    .daily-card.done .daily-title { color: #86efac; }
+    .daily-sub { font-size: 11px; color: #e2e8f0; margin-top: 2px; font-weight: 600; }
+    .streak-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      color: #fde047;
+      font-family: ui-monospace, monospace;
+      flex-shrink: 0;
+    }
+    .badges-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 11px;
+      font-size: 11px;
+      gap: 1px;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .theme-btn.locked {
+      opacity: 0.55;
+      border-style: dashed;
+    }
+
+    /* Achievements Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 55vh;
+      overflow-y: auto;
+    }
+    .badge-card {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      opacity: 0.52;
+    }
+    .badge-card.unlocked {
+      opacity: 1;
+      border-color: rgba(250, 204, 21, 0.55);
+      background: linear-gradient(135deg, rgba(250, 204, 21, 0.14), rgba(30, 41, 59, 0.72));
+    }
+    .badge-icon { font-size: 20px; line-height: 1.1; }
+    .badge-name { font-size: 12px; font-weight: 800; color: #f8fafc; }
+    .badge-desc { font-size: 10px; color: var(--muted); line-height: 1.3; }
+
+    /* Share button */
+    .btn-share {
+      background: linear-gradient(135deg, #10b981, #0ea5e9);
+      border: none;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 11px 14px;
+      border-radius: 12px;
+    }
+
+    /* Floating Achievement / Unlock Toast */
+    #toast {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      z-index: 30;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid #facc15;
+      color: #fef9c3;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+      white-space: nowrap;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -602,6 +715,21 @@
         <p>Pick your difficulty, theme &amp; players</p>
       </div>
 
+      <!-- Daily Challenge & Achievements Quick Bar -->
+      <div class="quick-bar">
+        <button id="dailyCardBtn" type="button" class="daily-card">
+          <div>
+            <div id="dailyTitle" class="daily-title">📅 Daily Challenge</div>
+            <div id="dailySub" class="daily-sub">Classic • Medium • Goal 25</div>
+          </div>
+          <span id="streakPill" class="streak-pill">🔥 0d</span>
+        </button>
+        <button id="badgesOpenBtn" type="button" class="badges-btn" title="View achievements">
+          <span style="font-size:17px;">🏆</span>
+          <span id="badgesCountText">0/8</span>
+        </button>
+      </div>
+
       <div class="section">
         <div class="section-label"><span>Difficulty</span><span id="diffTag" style="color:#fbbf24;">Balanced</span></div>
         <div class="pill-row cols-3">
@@ -638,6 +766,21 @@
       <button id="startBtn" class="btn-primary" type="button">Start Game</button>
     </div>
   </div>
+
+  <!-- ==================== ACHIEVEMENTS / BADGES MODAL ==================== -->
+  <div id="badgesScreen" class="screen hidden">
+    <div class="panel">
+      <div class="brand">
+        <h1 style="font-size:22px;">🏆 Achievements</h1>
+        <p id="badgesSummary">0 of 8 unlocked • Unlock bonus themes!</p>
+      </div>
+      <div id="badgesGrid" class="badges-grid"></div>
+      <button id="badgesCloseBtn" class="btn-primary" type="button">Back</button>
+    </div>
+  </div>
+
+  <!-- Floating Toast -->
+  <div id="toast">🏆 Achievement Unlocked!</div>
 
   <!-- ==================== PAGE 2: RESULTS PAGE ==================== -->
   <div id="resultsScreen" class="screen hidden">
@@ -680,6 +823,7 @@
       <div class="result-actions">
         <button id="nextPlayerBtn" class="btn-primary hidden" type="button">Next Player →</button>
         <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
+        <button id="shareScoreBtn" class="btn-share" type="button">📤 Share Score Card</button>
         <div class="result-actions-row">
           <button id="changeThemeBtn" class="btn-secondary" type="button">Change Theme</button>
           <button id="backMenuBtn" class="btn-secondary" type="button">Setup / Players</button>
@@ -807,7 +951,36 @@
           { name: 'Sugar Stars',    top: [91, 33, 182],   bot: [236, 72, 153],  stars: 0.65, clouds: 0.25 },
         ],
       },
+      taj: {
+        id: 'taj', name: 'Taj Mahal', icon: '🕌', dot: 'linear-gradient(135deg,#fef3c7,#2dd4bf)', weather: 'bokeh',
+        unlockBest: 25, unlockBadges: 3,
+        zones: [
+          { name: 'Agra Dawn',      top: [124, 45, 18],   bot: [253, 186, 116], stars: 0.1, clouds: 0.5 },
+          { name: 'Marble Glow',    top: [15, 118, 110],  bot: [254, 243, 199], stars: 0.25, clouds: 0.35 },
+          { name: 'Moonlit Taj',    top: [15, 23, 42],    bot: [71, 85, 105],   stars: 0.9, clouds: 0.0 },
+        ],
+      },
+      rocket: {
+        id: 'rocket', name: 'Rocket', icon: '🚀', dot: 'linear-gradient(135deg,#f8fafc,#ef4444)', weather: 'snow',
+        unlockBest: 45, unlockBadges: 5,
+        zones: [
+          { name: 'Launch Pad',     top: [30, 64, 175],   bot: [251, 146, 60],  stars: 0.15, clouds: 0.7 },
+          { name: 'Stratosphere',   top: [15, 23, 62],    bot: [59, 130, 246],  stars: 0.65, clouds: 0.25 },
+          { name: 'Deep Orbit',     top: [3, 4, 12],      bot: [30, 27, 75],    stars: 1.0, clouds: 0.0 },
+        ],
+      },
     };
+
+    const ACHIEVEMENTS = [
+      { id: 'first_10',    icon: '⭐', name: 'First Steps',    desc: 'Reach a score of 10' },
+      { id: 'perfect_3',   icon: '🎯', name: 'Sharp Eye',      desc: 'Hit 3 perfects in a row' },
+      { id: 'fever',       icon: '🔥', name: 'On Fire!',       desc: 'Enter Fever Mode (5× combo)' },
+      { id: 'rebalance_3', icon: '⚖️', name: 'Tightrope Pro',  desc: 'Rebalance tower 3× in 1 run' },
+      { id: 'shield_save', icon: '🛡️', name: 'Close Call',     desc: 'Block a hazard with Shield' },
+      { id: 'hard_20',     icon: '💎', name: 'Iron Will',      desc: 'Score 20+ on Hard mode' },
+      { id: 'multi_match', icon: '🎉', name: 'Party Champ',    desc: 'Finish a 2+ player match' },
+      { id: 'daily_hero',  icon: '📅', name: 'Daily Hero',     desc: 'Complete a Daily Challenge' },
+    ];
 
     const ZONE_EVERY = 6;
     const FEVER_STREAK = 5;
@@ -817,12 +990,25 @@
     const GRAVITY = 1300;
     const STORAGE_PREFS = 'stack_tower_prefs_v3';
     const STORAGE_STATS = 'stack_tower_stats_v3';
+    const STORAGE_META = 'stack_tower_meta_v1';
 
     // DOM refs
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
     const feverFrame = document.getElementById('feverFrame');
     const menuScreen = document.getElementById('menuScreen');
+    const badgesScreen = document.getElementById('badgesScreen');
+    const badgesGrid = document.getElementById('badgesGrid');
+    const badgesSummary = document.getElementById('badgesSummary');
+    const badgesOpenBtn = document.getElementById('badgesOpenBtn');
+    const badgesCloseBtn = document.getElementById('badgesCloseBtn');
+    const badgesCountText = document.getElementById('badgesCountText');
+    const dailyCardBtn = document.getElementById('dailyCardBtn');
+    const dailyTitle = document.getElementById('dailyTitle');
+    const dailySub = document.getElementById('dailySub');
+    const streakPill = document.getElementById('streakPill');
+    const toastEl = document.getElementById('toast');
+    const shareScoreBtn = document.getElementById('shareScoreBtn');
     const pauseScreen = document.getElementById('pauseScreen');
     const countdownOverlay = document.getElementById('countdownOverlay');
     const countdownNum = document.getElementById('countdownNum');
@@ -925,6 +1111,75 @@
       return { prevScore: old.last, bestScore: updated.best, isNewBest: newScore > old.best };
     }
 
+    // Meta progress: badges, global high score, daily challenge streak
+    const meta = Object.assign({
+      badges: {},
+      globalBest: 0,
+      dailyDoneDate: '',
+      dailyLastDate: '',
+      dailyStreak: 0,
+    }, loadJSON(STORAGE_META, {}));
+
+    function saveMeta() { saveJSON(STORAGE_META, meta); }
+
+    function todayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDailyChallenge() {
+      const key = todayKey(0);
+      let hash = 0;
+      for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
+      const poolThemes = ['classic', 'eiffel', 'xmas', 'cyber', 'candy'];
+      const poolDiffs = ['easy', 'medium', 'hard'];
+      const diffId = poolDiffs[hash % poolDiffs.length];
+      const themeId = poolThemes[(hash >> 3) % poolThemes.length];
+      const goal = diffId === 'easy' ? 25 : (diffId === 'medium' ? 20 : 14);
+      return { date: key, themeId, diffId, goal, done: meta.dailyDoneDate === key };
+    }
+
+    function isThemeUnlocked(th) {
+      if (!th.unlockBest && !th.unlockBadges) return true;
+      const badgeCount = Object.keys(meta.badges).length;
+      if (th.unlockBest && meta.globalBest >= th.unlockBest) return true;
+      if (th.unlockBadges && badgeCount >= th.unlockBadges) return true;
+      return false;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function unlockBadge(id) {
+      if (meta.badges[id]) return false;
+      const b = ACHIEVEMENTS.find((a) => a.id === id);
+      if (!b) return false;
+      meta.badges[id] = Date.now();
+      saveMeta();
+      showToast(`${b.icon} Badge Unlocked: ${b.name}!`);
+      playPowerupSound();
+      vibrate([22, 20, 42]);
+      return true;
+    }
+
+    function checkGlobalUnlocks(prevGlobalBest, prevBadgeCount) {
+      const nowBadgeCount = Object.keys(meta.badges).length;
+      for (const th of Object.values(THEMES)) {
+        if (!th.unlockBest && !th.unlockBadges) continue;
+        const wasOpen = (th.unlockBest && prevGlobalBest >= th.unlockBest) || (th.unlockBadges && prevBadgeCount >= th.unlockBadges);
+        const nowOpen = (th.unlockBest && meta.globalBest >= th.unlockBest) || (th.unlockBadges && nowBadgeCount >= th.unlockBadges);
+        if (!wasOpen && nowOpen) {
+          setTimeout(() => showToast(`🎉 Theme Unlocked: ${th.icon} ${th.name}!`), 900);
+        }
+      }
+    }
+
     // Active runtime state
     let width = window.innerWidth;
     let height = window.innerHeight;
@@ -943,6 +1198,8 @@
     let maxCombo = 0;
     let floors = 0;
     let perfects = 0;
+    let rebalancesThisRun = 0;
+    let isDailyRun = false;
     let wasFever = false;
     let lastZoneIndex = 0;
     let lastWasSpecial = false;
@@ -1086,12 +1343,19 @@
     function buildThemeButtons() {
       themeGrid.innerHTML = '';
       for (const th of Object.values(THEMES)) {
+        const unlocked = isThemeUnlocked(th);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'theme-btn' + (prefs.theme === th.id ? ' active' : '');
+        btn.className = 'theme-btn' + (prefs.theme === th.id ? ' active' : '') + (unlocked ? '' : ' locked');
         btn.dataset.theme = th.id;
-        btn.innerHTML = `<span class="theme-dot" style="background:${th.dot};"></span><span>${th.icon} ${th.name}</span>`;
+        const lockLabel = unlocked ? '' : ` <span style="font-size:10px;opacity:0.9;">🔒${th.unlockBest}</span>`;
+        btn.innerHTML = `<span class="theme-dot" style="background:${th.dot};"></span><span>${th.icon} ${th.name}${lockLabel}</span>`;
         btn.addEventListener('click', () => {
+          if (!isThemeUnlocked(th)) {
+            showToast(`🔒 Score ${th.unlockBest} or earn ${th.unlockBadges} badges to unlock!`);
+            vibrate(25);
+            return;
+          }
           prefs.theme = th.id;
           saveJSON(STORAGE_PREFS, prefs);
           syncMenuUI();
@@ -1101,6 +1365,204 @@
         themeGrid.appendChild(btn);
       }
     }
+
+    function renderBadgesModal() {
+      const unlockedCount = Object.keys(meta.badges).length;
+      badgesSummary.textContent = `${unlockedCount} of ${ACHIEVEMENTS.length} unlocked • High Score: ${meta.globalBest}`;
+      badgesGrid.innerHTML = '';
+      for (const a of ACHIEVEMENTS) {
+        const ok = Boolean(meta.badges[a.id]);
+        const card = document.createElement('div');
+        card.className = 'badge-card' + (ok ? ' unlocked' : '');
+        card.innerHTML = `<div class="badge-icon">${ok ? a.icon : '🔒'}</div><div class="badge-name">${a.name}</div><div class="badge-desc">${a.desc}</div>`;
+        badgesGrid.appendChild(card);
+      }
+    }
+
+    function syncDailyUI() {
+      const ch = getDailyChallenge();
+      const th = THEMES[ch.themeId] || THEMES.classic;
+      const df = DIFFICULTIES[ch.diffId] || DIFFICULTIES.medium;
+      dailyCardBtn.classList.toggle('done', ch.done);
+      dailyTitle.textContent = ch.done ? '✅ Daily Completed!' : '📅 Daily Challenge';
+      dailySub.textContent = `${th.icon} ${th.name} • ${df.label} • Goal ${ch.goal}`;
+      streakPill.textContent = `🔥 ${meta.dailyStreak}d`;
+      badgesCountText.textContent = `${Object.keys(meta.badges).length}/${ACHIEVEMENTS.length}`;
+    }
+
+    // Generate crisp shareable PNG score card (720×900) for WhatsApp / Instagram / native share!
+    async function shareScoreCard() {
+      const latest = turnResults[turnResults.length - 1];
+      if (!latest) return;
+      const th = getTheme();
+      const d = getDiff();
+      const w = 720, h = 900;
+      const off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      const c = off.getContext('2d');
+
+      // Theme sky gradient background
+      const z0 = th.zones[0], zLast = th.zones[th.zones.length - 1];
+      const bg = c.createLinearGradient(0, 0, 0, h);
+      bg.addColorStop(0, `rgb(${zLast.top[0]},${zLast.top[1]},${zLast.top[2]})`);
+      bg.addColorStop(1, `rgb(${z0.bot[0]},${z0.bot[1]},${z0.bot[2]})`);
+      c.fillStyle = bg; c.fillRect(0, 0, w, h);
+
+      // Subtle card overlay
+      c.fillStyle = 'rgba(15, 23, 42, 0.78)';
+      c.beginPath();
+      if (c.roundRect) c.roundRect(48, 56, w - 96, h - 112, 36);
+      else c.rect(48, 56, w - 96, h - 112);
+      c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.22)';
+      c.lineWidth = 3;
+      c.stroke();
+
+      // Header
+      c.textAlign = 'center';
+      c.fillStyle = '#fde047';
+      c.font = '800 22px system-ui, sans-serif';
+      c.fillText('STACK TOWER', w / 2, 130);
+
+      c.fillStyle = '#cbd5e1';
+      c.font = '700 20px system-ui, sans-serif';
+      c.fillText(`${th.icon} ${th.name}  •  ${d.label} Mode`, w / 2, 168);
+
+      // Player / Winner title
+      let headline = latest.name;
+      if (activePlayers.length > 1 && currentPlayerIdx >= activePlayers.length - 1) {
+        const top = Math.max(...turnResults.map((r) => r.score));
+        const winners = turnResults.filter((r) => r.score === top).map((r) => r.name);
+        headline = winners.length > 1 ? `🏆 Tie: ${winners.join(' & ')}` : `🏆 ${winners[0]} Wins!`;
+      }
+      c.fillStyle = '#ffffff';
+      c.font = '900 42px system-ui, sans-serif';
+      c.fillText(headline, w / 2, 245);
+
+      // Big Score
+      c.fillStyle = '#60a5fa';
+      c.font = '900 132px system-ui, sans-serif';
+      c.fillText(String(latest.score), w / 2, 405);
+      c.fillStyle = '#94a3b8';
+      c.font = '700 22px system-ui, sans-serif';
+      c.fillText(latest.isNewBest ? '⭐ NEW BEST SCORE! ⭐' : 'POINTS', w / 2, 448);
+
+      // Stats row
+      const items = [
+        ['BEST', String(latest.best)],
+        ['PREV', latest.prev === null ? '—' : String(latest.prev)],
+        ['PERFECTS', String(latest.perfects)],
+        ['COMBO', `x${latest.maxCombo}`],
+      ];
+      items.forEach(([lbl, val], idx) => {
+        const cx = 138 + idx * 148;
+        c.fillStyle = 'rgba(30, 41, 59, 0.85)';
+        c.beginPath();
+        if (c.roundRect) c.roundRect(cx - 60, 495, 120, 96, 18);
+        else c.rect(cx - 60, 495, 120, 96);
+        c.fill();
+        c.fillStyle = '#94a3b8';
+        c.font = '700 15px system-ui, sans-serif';
+        c.fillText(lbl, cx, 528);
+        c.fillStyle = '#f8fafc';
+        c.font = '900 32px ui-monospace, monospace';
+        c.fillText(val, cx, 570);
+      });
+
+      // Multiplayer standings if 2-4 players
+      let footY = 665;
+      if (activePlayers.length > 1) {
+        const sorted = [...turnResults].sort((a, b) => b.score - a.score);
+        c.fillStyle = '#fde047';
+        c.font = '800 18px system-ui, sans-serif';
+        c.fillText('MATCH STANDINGS', w / 2, 642);
+        sorted.slice(0, 4).forEach((r, idx) => {
+          const ry = 682 + idx * 36;
+          c.textAlign = 'left';
+          c.fillStyle = idx === 0 ? '#fef08a' : '#e2e8f0';
+          c.font = '700 22px system-ui, sans-serif';
+          c.fillText(`#${idx + 1}  ${r.name}`, 120, ry);
+          c.textAlign = 'right';
+          c.fillText(String(r.score), w - 120, ry);
+        });
+        c.textAlign = 'center';
+        footY = 825;
+      }
+
+      // Decorative stacked mini-bars
+      const barColors = ['#ec4899', '#f97316', '#facc15', '#22d3ee', '#3b82f6'];
+      if (activePlayers.length <= 1) {
+        barColors.forEach((col, i) => {
+          const bw = 220 - i * 28;
+          c.fillStyle = col;
+          c.fillRect((w - bw) / 2, 718 - i * 22, bw, 18);
+        });
+      }
+
+      c.fillStyle = '#94a3b8';
+      c.font = '600 18px system-ui, sans-serif';
+      c.fillText(`Can you beat me?  •  ${todayKey(0)}`, w / 2, Math.min(820, footY + 75));
+
+      const shareText = `I scored ${latest.score} in Stack Tower (${th.name} • ${d.label})! Can you beat me?`;
+
+      try {
+        const blob = await new Promise((resolve) => off.toBlob(resolve, 'image/png'));
+        const file = new File([blob], 'stack-tower-score.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'Stack Tower Score', text: shareText, files: [file] });
+          return;
+        }
+        if (navigator.share) {
+          await navigator.share({ title: 'Stack Tower Score', text: shareText });
+          return;
+        }
+        // Desktop / WebView fallback: download PNG directly
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'stack-tower-score.png';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('📥 Score card image saved!');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        try {
+          await navigator.clipboard.writeText(shareText);
+          showToast('📋 Score text copied to clipboard!');
+        } catch (_) {
+          showToast(shareText.slice(0, 40) + '...');
+        }
+      }
+    }
+
+    dailyCardBtn.addEventListener('click', () => {
+      const ch = getDailyChallenge();
+      prefs.theme = ch.themeId;
+      prefs.difficulty = ch.diffId;
+      prefs.traps = true;
+      prefs.playerCount = 1;
+      saveJSON(STORAGE_PREFS, prefs);
+      buildPlayerInputs();
+      syncMenuUI();
+      seedScenery();
+      buildShowcaseTower();
+      isDailyRun = true;
+      startMatch(true);
+    });
+
+    badgesOpenBtn.addEventListener('click', () => {
+      renderBadgesModal();
+      menuScreen.classList.add('hidden');
+      badgesScreen.classList.remove('hidden');
+    });
+
+    badgesCloseBtn.addEventListener('click', () => {
+      badgesScreen.classList.add('hidden');
+      menuScreen.classList.remove('hidden');
+      syncMenuUI();
+    });
+
+    shareScoreBtn.addEventListener('click', shareScoreCard);
 
     function buildPlayerInputs() {
       playersList.innerHTML = '';
@@ -1129,15 +1591,15 @@
       const d = getDiff();
       const th = getTheme();
 
+      buildThemeButtons();
+      syncDailyUI();
+
       document.querySelectorAll('.diff-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.diff === prefs.difficulty);
       });
       diffTag.textContent = d.tag;
       diffInfo.textContent = d.summary;
 
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.theme === prefs.theme);
-      });
       themeNameLabel.textContent = `${th.icon} ${th.name}`;
 
       document.querySelectorAll('.pc-btn').forEach((btn) => {
@@ -1304,16 +1766,19 @@
       toppleTimer = 0;
       lastToppled = false;
       menuScreen.classList.remove('hidden');
+      badgesScreen.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.add('hidden');
       hudScoreWrap.classList.add('hidden');
       readyBanner.classList.add('hidden');
       feverFrame.classList.add('hidden');
+      syncMenuUI();
       buildShowcaseTower();
     }
 
-    function startMatch() {
+    function startMatch(fromDaily) {
+      isDailyRun = (fromDaily === true);
       activePlayers = [];
       for (let i = 0; i < prefs.playerCount; i++) {
         const clean = (prefs.names[i] || '').trim() || `Player ${i + 1}`;
@@ -1341,6 +1806,7 @@
       maxCombo = 0;
       floors = 0;
       perfects = 0;
+      rebalancesThisRun = 0;
       wasFever = false;
       lastZoneIndex = 0;
       lastWasSpecial = false;
@@ -1374,6 +1840,7 @@
       current = null;
 
       menuScreen.classList.add('hidden');
+      badgesScreen.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.remove('hidden');
@@ -1381,9 +1848,14 @@
       readyBanner.classList.remove('hidden');
       feverFrame.classList.add('hidden');
 
-      readyTag.textContent = activePlayers.length > 1
-        ? `Player ${currentPlayerIdx + 1} of ${activePlayers.length} • ${d.label}`
-        : `${getTheme().icon} ${getTheme().name} • ${d.label}`;
+      if (isDailyRun) {
+        const ch = getDailyChallenge();
+        readyTag.textContent = `📅 Daily Challenge • Goal ${ch.goal}`;
+      } else {
+        readyTag.textContent = activePlayers.length > 1
+          ? `Player ${currentPlayerIdx + 1} of ${activePlayers.length} • ${d.label}`
+          : `${getTheme().icon} ${getTheme().name} • ${d.label}`;
+      }
       readyName.textContent = name;
       readyHint.textContent = st.best > 0
         ? `${d.label} Best: ${st.best} • Tap or Space to start`
@@ -1408,14 +1880,40 @@
       const d = getDiff();
       const th = getTheme();
       const name = activePlayers[currentPlayerIdx];
+      const prevGlobalBest = meta.globalBest;
+      const prevBadgeCount = Object.keys(meta.badges).length;
       const { prevScore, bestScore, isNewBest } = recordStats(name, prefs.difficulty, score);
+
+      if (score > meta.globalBest) {
+        meta.globalBest = score;
+        saveMeta();
+      }
+      if (score >= 10) unlockBadge('first_10');
+      if (prefs.difficulty === 'hard' && score >= 20) unlockBadge('hard_20');
+      if (activePlayers.length > 1 && currentPlayerIdx >= activePlayers.length - 1) unlockBadge('multi_match');
+
+      // Daily Challenge completion & streak tracking
+      let dailyJustCleared = false;
+      if (isDailyRun) {
+        const ch = getDailyChallenge();
+        if (score >= ch.goal && meta.dailyDoneDate !== ch.date) {
+          const yesterday = todayKey(-1);
+          meta.dailyStreak = (meta.dailyLastDate === yesterday) ? meta.dailyStreak + 1 : 1;
+          meta.dailyDoneDate = ch.date;
+          meta.dailyLastDate = ch.date;
+          saveMeta();
+          dailyJustCleared = true;
+          unlockBadge('daily_hero');
+        }
+      }
+      checkGlobalUnlocks(prevGlobalBest, prevBadgeCount);
 
       turnResults.push({ name, score, prev: prevScore, best: bestScore, isNewBest, floors, perfects, maxCombo });
 
       const hasNext = currentPlayerIdx < activePlayers.length - 1;
       const isFinalMulti = activePlayers.length > 1 && !hasNext;
 
-      if (isNewBest || isFinalMulti) playWinFanfare();
+      if (isNewBest || isFinalMulti || dailyJustCleared) playWinFanfare();
       else playLoseLifeSound();
 
       hudOverlay.classList.add('hidden');
@@ -1424,7 +1922,11 @@
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.remove('hidden');
 
-      if (isFinalMulti) {
+      if (dailyJustCleared) {
+        resBadge.textContent = `📅 Daily Cleared! 🔥 ${meta.dailyStreak}d Streak`;
+        resBadge.className = 'result-badge new-best';
+        resTitle.textContent = name;
+      } else if (isFinalMulti) {
         const topScore = Math.max(...turnResults.map((r) => r.score));
         const winners = turnResults.filter((r) => r.score === topScore).map((r) => r.name);
         resBadge.textContent = winners.length > 1 ? 'Tie Match!' : 'Match Winner!';
@@ -1653,6 +2155,7 @@
       vibrate([30, 20, 50]);
       spawnBurst(hitX, hitY, '#67e8f9', 22);
       spawnFloatingText(hitX, hitY + 26, label, '#67e8f9', 1.1);
+      unlockBadge('shield_save');
       updateHUD();
     }
 
@@ -1955,10 +2458,12 @@
         spawnFloatingText(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh + 12, parts.join(' '), '#fde047', 0.95);
         spawnBurst(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh / 2, nowFever ? '#fb923c' : '#fde047', nowFever ? 24 : 16);
 
+        if (combo >= 3) unlockBadge('perfect_3');
         if (nowFever && !wasFever) {
           wasFever = true;
           playFeverSound();
           vibrate([25, 25, 25, 25, 50]);
+          unlockBadge('fever');
           spawnFloatingText(width / 2, current.y + bh + 34, '🔥 FEVER MODE! 2× SCORE!', '#fde047', 1.35);
         } else {
           playPlaceSound(true, combo);
@@ -1986,6 +2491,8 @@
           const countered = prevTiltBefore * offNorm < 0 && Math.abs(towerTilt) < Math.abs(prevTiltBefore);
           if (wasLeaningHard && countered) {
             pointsEarned += 1;
+            rebalancesThisRun += 1;
+            if (rebalancesThisRun >= 3) unlockBadge('rebalance_3');
             playRebalanceSound();
             vibrate([14, 18, 22]);
             spawnFloatingText(currCenter, current.y + bh + 22, '⚖️ REBALANCED! +1', '#67e8f9', 0.95);
@@ -2001,6 +2508,7 @@
 
       floors += 1;
       score += pointsEarned;
+      if (score >= 10) unlockBadge('first_10');
       checkZoneAdvance();
 
       // Check if tower leaned past the tipping point!
@@ -2268,6 +2776,24 @@
         ctx.fillStyle = 'rgba(241, 245, 249, 0.85)'; ctx.beginPath();
         ctx.moveTo(0, height); ctx.quadraticCurveTo(width * 0.25, height - 62, width * 0.55, height - 38);
         ctx.quadraticCurveTo(width * 0.82, height - 18, width, height - 52); ctx.lineTo(width, height); ctx.closePath(); ctx.fill();
+      } else if (th.id === 'taj') {
+        // Warm Agra reflecting pool shimmer at bottom
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.16)';
+        ctx.fillRect(0, height - 54, width, 54);
+        ctx.fillStyle = 'rgba(15, 118, 110, 0.28)';
+        ctx.fillRect(width * 0.2, height - 36, width * 0.6, 36);
+        // Subtle twin minaret silhouettes
+        ctx.fillStyle = 'rgba(255, 251, 235, 0.2)';
+        ctx.fillRect(28, height - 140, 14, 140);
+        ctx.fillRect(width - 42, height - 140, 14, 140);
+      } else if (th.id === 'rocket') {
+        // Orange launchpad exhaust glow at bottom
+        const thrust = ctx.createRadialGradient(width / 2, height, 10, width / 2, height, width * 0.55);
+        thrust.addColorStop(0, 'rgba(251, 146, 60, 0.42)');
+        thrust.addColorStop(0.5, 'rgba(239, 68, 68, 0.16)');
+        thrust.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = thrust;
+        ctx.fillRect(0, 0, width, height);
       }
 
       const cloudAlpha = lerp(zA.clouds, zB.clouds, t);
@@ -2295,6 +2821,42 @@
 
     function drawThemedSlab(dx, dy, w, h, level, nowSec) {
       const thId = prefs.theme;
+      if (thId === 'taj') {
+        // Ivory white marble with gold & turquoise Mughal inlay
+        ctx.fillStyle = level % 2 === 0 ? '#fafaf9' : '#f5f5f4';
+        ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#d6d3d1';
+        ctx.fillRect(dx, dy + h - 4, w, 4);
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(dx, dy, w, 3);
+        ctx.fillStyle = 'rgba(13, 148, 136, 0.72)';
+        for (let sx = dx + 10; sx < dx + w - 12; sx += 22) {
+          ctx.beginPath();
+          ctx.arc(sx + 4, dy + h - 4, 5, Math.PI, 0);
+          ctx.fill();
+        }
+        return;
+      }
+      if (thId === 'rocket') {
+        // Aerospace white/crimson/slate rocket stages with portholes
+        const isBand = level % 3 === 0;
+        ctx.fillStyle = isBand ? '#dc2626' : '#f1f5f9';
+        ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = isBand ? '#991b1b' : '#cbd5e1';
+        ctx.fillRect(dx, dy + h - 5, w, 5);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.25)';
+        ctx.fillRect(dx, dy, 4, h);
+        ctx.fillRect(dx + w - 4, dy, 4, h);
+        // Circular porthole windows on white stages
+        if (!isBand && w > 40) {
+          for (let sx = dx + w * 0.28; sx <= dx + w * 0.72; sx += 26) {
+            ctx.fillStyle = '#0ea5e9';
+            ctx.beginPath(); ctx.arc(sx, dy + h * 0.48, 4, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = '#334155'; ctx.lineWidth = 1.3; ctx.stroke();
+          }
+        }
+        return;
+      }
       if (thId === 'eiffel') {
         const grad = ctx.createLinearGradient(dx, dy, dx, dy + h);
         grad.addColorStop(0, '#f59e0b'); grad.addColorStop(0.5, '#b45309'); grad.addColorStop(1, '#78350f');

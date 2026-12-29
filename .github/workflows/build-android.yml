@@ -47,6 +47,77 @@ jobs:
           echo "--- android/variables.gradle ---"
           cat android/variables.gradle
 
+      - name: Enable Portrait Lock & Immersive Full-Screen Mode
+        run: |
+          python3 - <<'EOF'
+          import os, re
+
+          manifest_path = "android/app/src/main/AndroidManifest.xml"
+          with open(manifest_path, "r") as f:
+              manifest = f.read()
+          if 'android:screenOrientation=' not in manifest:
+              manifest = re.sub(
+                  r'(android:name="\.MainActivity")',
+                  r'\1\n            android:screenOrientation="portrait"',
+                  manifest,
+                  count=1,
+              )
+              with open(manifest_path, "w") as f:
+                  f.write(manifest)
+          print("Portrait lock applied to AndroidManifest.xml")
+
+          java_root = "android/app/src/main/java"
+          main_activity = None
+          for root, _, files in os.walk(java_root):
+              if "MainActivity.java" in files:
+                  main_activity = os.path.join(root, "MainActivity.java")
+                  break
+          if main_activity:
+              rel = os.path.relpath(os.path.dirname(main_activity), java_root)
+              pkg = rel.replace(os.sep, ".")
+              code = f"""package {pkg};
+
+          import android.os.Bundle;
+          import android.view.WindowManager;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  hideSystemBars();
+              }}
+
+              @Override
+              public void onWindowFocusChanged(boolean hasFocus) {{
+                  super.onWindowFocusChanged(hasFocus);
+                  if (hasFocus) {{
+                      hideSystemBars();
+                  }}
+              }}
+
+              private void hideSystemBars() {{
+                  WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                  WindowInsetsControllerCompat controller =
+                      WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                  if (controller != null) {{
+                      controller.hide(WindowInsetsCompat.Type.systemBars());
+                      controller.setSystemBarsBehavior(
+                          WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                      );
+                  }}
+              }}
+          }}
+          """
+              with open(main_activity, "w") as f:
+                  f.write(code)
+              print("Immersive full-screen + keep-screen-on applied to", main_activity)
+          EOF
+
       - name: Generate Android app launcher icons from assets/icon.png
         run: |
           python3 -m pip install --quiet pillow
