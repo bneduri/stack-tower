@@ -634,12 +634,170 @@
       transform: translateX(-50%) translateY(0);
       opacity: 1;
     }
+    /* Branded Animated Splash Screen */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: radial-gradient(circle at 50% 35%, #312e81 0%, #0f172a 65%, #020617 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    #splashScreen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .splash-tower {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      gap: 4px;
+      height: 112px;
+      justify-content: flex-start;
+    }
+    .splash-slab {
+      height: 16px;
+      border-radius: 5px;
+      opacity: 0;
+      transform: translateY(-28px);
+      animation: slabDrop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+    @keyframes slabDrop {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .splash-title {
+      font-size: 32px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, #60a5fa, #fde047, #f472b6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .splash-sub { font-size: 12px; color: #94a3b8; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Focus Slow-Mo Vignette & Meter */
+    #slowFrame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      box-shadow: inset 0 0 0 3px rgba(56, 189, 248, 0.65), inset 0 0 56px rgba(14, 165, 233, 0.35);
+    }
+    .focus-wrap {
+      margin-top: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+    .focus-bar {
+      width: 108px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      overflow: hidden;
+    }
+    .focus-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #38bdf8, #a5f3fc);
+      transition: width 0.06s linear;
+    }
+    .focus-tag {
+      font-size: 9px;
+      font-weight: 800;
+      color: #7dd3fc;
+      font-family: ui-monospace, monospace;
+      letter-spacing: 0.06em;
+    }
+
+    /* 3-Icon First-Time Micro-Guide */
+    .guide-strip {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+    .guide-chip {
+      font-size: 11px;
+      font-weight: 700;
+      color: #f8fafc;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* Sabotage Prank Box on Results Page */
+    .sabotage-box {
+      background: linear-gradient(135deg, rgba(220, 38, 38, 0.16), rgba(88, 28, 135, 0.22));
+      border: 1px solid rgba(248, 113, 113, 0.42);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sabotage-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #fca5a5;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    .sabotage-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .sabotage-btns button {
+      font-size: 11px;
+      padding: 7px 4px;
+      border-radius: 10px;
+    }
+    .sabotage-btns button.picked {
+      background: rgba(239, 68, 68, 0.35);
+      border-color: #f87171;
+      color: #fef2f2;
+    }
+
+    /* Smart Rate Us Button (shown only on New Best!) */
+    .btn-rate {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      border: none;
+      color: #0f172a;
+      font-size: 13px;
+      font-weight: 900;
+      padding: 10px 14px;
+      border-radius: 12px;
+    }
   </style>
 </head>
 <body>
+  <!-- Branded Animated Splash Screen -->
+  <div id="splashScreen">
+    <div class="splash-tower">
+      <div class="splash-slab" style="width:118px;background:linear-gradient(90deg,#ec4899,#f472b6);animation-delay:0.05s;"></div>
+      <div class="splash-slab" style="width:104px;background:linear-gradient(90deg,#f97316,#fb923c);animation-delay:0.18s;"></div>
+      <div class="splash-slab" style="width:90px;background:linear-gradient(90deg,#eab308,#fde047);animation-delay:0.31s;"></div>
+      <div class="splash-slab" style="width:76px;background:linear-gradient(90deg,#06b6d4,#22d3ee);animation-delay:0.44s;"></div>
+      <div class="splash-slab" style="width:62px;background:linear-gradient(90deg,#3b82f6,#60a5fa);animation-delay:0.57s;"></div>
+    </div>
+    <div class="splash-title">STACK TOWER</div>
+    <div class="splash-sub">Balance • Dodge • Conquer</div>
+  </div>
+
   <!-- Full-screen animated canvas -->
   <canvas id="game"></canvas>
   <div id="feverFrame" class="hidden"></div>
+  <div id="slowFrame" class="hidden"></div>
 
   <!-- Active gameplay HUD -->
   <div id="hudOverlay" class="hidden">
@@ -676,6 +834,10 @@
       </div>
       <div id="balanceLabel" class="balance-label">BALANCED</div>
     </div>
+    <div id="focusWrap" class="focus-wrap hidden">
+      <span id="focusTag" class="focus-tag">FOCUS</span>
+      <div class="focus-bar"><div id="focusFill" class="focus-fill"></div></div>
+    </div>
   </div>
 
   <!-- Pre-turn ready prompt -->
@@ -683,6 +845,11 @@
     <div id="readyTag" class="ready-tag">Player 1 of 1</div>
     <div id="readyName" class="ready-name">Player 1</div>
     <div id="readyHint" class="ready-hint">Tap anywhere or press Space to drop</div>
+    <div id="guideStrip" class="guide-strip hidden">
+      <span class="guide-chip">👆 Tap Drop</span>
+      <span class="guide-chip">⏱️ Hold Slow-Mo</span>
+      <span class="guide-chip">💣 2×Tap Skip</span>
+    </div>
   </div>
 
   <!-- 3-2-1 Resume countdown overlay -->
@@ -820,10 +987,20 @@
         <div id="leaderboard" class="leaderboard"></div>
       </div>
 
+      <div id="sabotageBox" class="sabotage-box hidden">
+        <div id="sabotageTitle" class="sabotage-title">😈 Prank Next Player (1 Token)</div>
+        <div class="sabotage-btns">
+          <button type="button" class="sab-btn" data-sab="saw">🪚 Turbo Saw</button>
+          <button type="button" class="sab-btn" data-sab="bomb">💣 2× Bomb</button>
+          <button type="button" class="sab-btn" data-sab="wind">🌬️ Wind Gust</button>
+        </div>
+      </div>
+
       <div class="result-actions">
         <button id="nextPlayerBtn" class="btn-primary hidden" type="button">Next Player →</button>
         <button id="playAgainBtn" class="btn-primary" type="button">Play Again</button>
         <button id="shareScoreBtn" class="btn-share" type="button">📤 Share Score Card</button>
+        <button id="rateBtn" class="btn-rate hidden" type="button">⭐ Enjoying? Rate on Play Store</button>
         <div class="result-actions-row">
           <button id="changeThemeBtn" class="btn-secondary" type="button">Change Theme</button>
           <button id="backMenuBtn" class="btn-secondary" type="button">Setup / Players</button>
@@ -969,6 +1146,22 @@
           { name: 'Deep Orbit',     top: [3, 4, 12],      bot: [30, 27, 75],    stars: 1.0, clouds: 0.0 },
         ],
       },
+      diwali: {
+        id: 'diwali', name: 'Diwali', icon: '🪔', dot: 'linear-gradient(135deg,#f59e0b,#9333ea)', weather: 'fireworks',
+        zones: [
+          { name: 'Festive Dusk',   top: [46, 16, 101],   bot: [154, 52, 18],   stars: 0.45, clouds: 0.2 },
+          { name: 'Diya Night',     top: [23, 10, 56],    bot: [120, 53, 15],   stars: 0.85, clouds: 0.0 },
+          { name: 'Fireworks Sky',  top: [10, 5, 32],     bot: [88, 28, 135],   stars: 1.0, clouds: 0.0 },
+        ],
+      },
+      cricket: {
+        id: 'cricket', name: 'Cricket', icon: '🏏', dot: 'linear-gradient(135deg,#16a34a,#f8fafc)', weather: 'bokeh',
+        zones: [
+          { name: 'Evening Match',  top: [30, 58, 138],   bot: [14, 116, 144],  stars: 0.2, clouds: 0.55 },
+          { name: 'Floodlights On', top: [15, 23, 52],    bot: [20, 83, 45],    stars: 0.7, clouds: 0.15 },
+          { name: 'Final Over!',    top: [9, 14, 34],     bot: [22, 101, 52],   stars: 0.95, clouds: 0.0 },
+        ],
+      },
     };
 
     const ACHIEVEMENTS = [
@@ -987,15 +1180,29 @@
     const POWERUP_START_SCORE = 4;
     const HEART_CHANCE = 0.14;
     const SHIELD_CHANCE = 0.11;
+    const SLOWMO_CHANCE = 0.10;
+    const SLOWMO_DURATION = 4.5;
+    const COIN_BONUS = 5;
+    const HOLD_THRESHOLD_MS = 130;
     const GRAVITY = 1300;
     const STORAGE_PREFS = 'stack_tower_prefs_v3';
     const STORAGE_STATS = 'stack_tower_stats_v3';
     const STORAGE_META = 'stack_tower_meta_v1';
+    const STORAGE_GHOSTS = 'stack_tower_ghosts_v1';
 
     // DOM refs
+    const splashScreen = document.getElementById('splashScreen');
     const canvas = document.getElementById('game');
     const ctx = canvas.getContext('2d');
     const feverFrame = document.getElementById('feverFrame');
+    const slowFrame = document.getElementById('slowFrame');
+    const focusWrap = document.getElementById('focusWrap');
+    const focusFill = document.getElementById('focusFill');
+    const focusTag = document.getElementById('focusTag');
+    const guideStrip = document.getElementById('guideStrip');
+    const sabotageBox = document.getElementById('sabotageBox');
+    const sabotageTitle = document.getElementById('sabotageTitle');
+    const rateBtn = document.getElementById('rateBtn');
     const menuScreen = document.getElementById('menuScreen');
     const badgesScreen = document.getElementById('badgesScreen');
     const badgesGrid = document.getElementById('badgesGrid');
@@ -1093,6 +1300,8 @@
 
     // Per-player, per-difficulty stats: { "name::easy": { best, last, games } }
     const playerStats = loadJSON(STORAGE_STATS, {});
+    // Saved personal best ghost replays: { "name::easy": { name, score, slabs: [{ floor, offsetX, w }] } }
+    const ghosts = loadJSON(STORAGE_GHOSTS, {});
 
     const playerKey = (name) => name.trim().toLowerCase().replace(/\s+/g, ' ') || 'player';
     const statKey = (name, diffId) => `${playerKey(name)}::${diffId}`;
@@ -1111,13 +1320,14 @@
       return { prevScore: old.last, bestScore: updated.best, isNewBest: newScore > old.best };
     }
 
-    // Meta progress: badges, global high score, daily challenge streak
+    // Meta progress: badges, global high score, daily challenge streak, first-time guide flag
     const meta = Object.assign({
       badges: {},
       globalBest: 0,
       dailyDoneDate: '',
       dailyLastDate: '',
       dailyStreak: 0,
+      seenGuide: false,
     }, loadJSON(STORAGE_META, {}));
 
     function saveMeta() { saveJSON(STORAGE_META, meta); }
@@ -1132,7 +1342,7 @@
       const key = todayKey(0);
       let hash = 0;
       for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-      const poolThemes = ['classic', 'eiffel', 'xmas', 'cyber', 'candy'];
+      const poolThemes = ['classic', 'eiffel', 'xmas', 'cyber', 'candy', 'diwali', 'cricket'];
       const poolDiffs = ['easy', 'medium', 'hard'];
       const diffId = poolDiffs[hash % poolDiffs.length];
       const themeId = poolThemes[(hash >> 3) % poolThemes.length];
@@ -1205,6 +1415,33 @@
     let lastWasSpecial = false;
     let bombTapTimer = null;
     let announced = { saw: false, bomb: false, shift: false, wind: false, meteor: false };
+
+    // Hold-to-Slow-Time ("Focus Ring") + Slow-Mo power-up state
+    let focusMeter = 1;
+    let isHolding = false;
+    let holdStartMs = 0;
+    let holdActive = false;
+    let holdTimer = null;
+    let slowMoTimer = 0;
+
+    // Golden Risk Coin collectible
+    let coin = null;
+    let coinSpawnTimer = 4.2;
+
+    // Diwali sky fireworks
+    let fireworks = [];
+    let fireworkTimer = 0.8;
+
+    // Ghost Race Replay state
+    let runReplay = [];
+    let activeGhost = null;
+    let matchBestGhost = null;
+
+    // 2–4P Sabotage Mode (Pass-and-Play pranks)
+    let sabotageTokens = 0;
+    let pendingPrank = null;   // { type, from }
+    let activePrank = null;    // { type, from, floorsLeft, bombsLeft }
+    let selectedPrank = null;
 
     // Leaning Tower balance physics state (-1 = left danger, 0 = upright, +1 = right danger)
     let towerTilt = 0;
@@ -1335,6 +1572,20 @@
       playTone(190, 0.25, 'sawtooth', 0.1);
       setTimeout(() => playTone(125, 0.32, 'sawtooth', 0.1), 130);
       setTimeout(() => playTone(78, 0.45, 'triangle', 0.14), 280);
+    };
+    const playSlowMoSound = () => {
+      playTone(680, 0.12, 'sine', 0.11);
+      setTimeout(() => playTone(460, 0.18, 'sine', 0.11), 80);
+      setTimeout(() => playTone(320, 0.26, 'triangle', 0.09), 170);
+    };
+    const playCoinSound = () => {
+      playTone(987.77, 0.09, 'sine', 0.12);
+      setTimeout(() => playTone(1318.5, 0.18, 'sine', 0.13), 65);
+    };
+    const playPrankSound = () => {
+      playTone(280, 0.1, 'sawtooth', 0.08);
+      setTimeout(() => playTone(210, 0.12, 'sawtooth', 0.08), 85);
+      setTimeout(() => playTone(330, 0.14, 'square', 0.06), 175);
     };
 
     // -------------------------------------------------------------------------
@@ -1475,18 +1726,18 @@
         const sorted = [...turnResults].sort((a, b) => b.score - a.score);
         c.fillStyle = '#fde047';
         c.font = '800 18px system-ui, sans-serif';
-        c.fillText('MATCH STANDINGS', w / 2, 642);
+        c.fillText('MATCH STANDINGS', w / 2, 638);
         sorted.slice(0, 4).forEach((r, idx) => {
-          const ry = 682 + idx * 36;
+          const ry = 672 + idx * 31;
           c.textAlign = 'left';
           c.fillStyle = idx === 0 ? '#fef08a' : '#e2e8f0';
-          c.font = '700 22px system-ui, sans-serif';
+          c.font = '700 21px system-ui, sans-serif';
           c.fillText(`#${idx + 1}  ${r.name}`, 120, ry);
           c.textAlign = 'right';
           c.fillText(String(r.score), w - 120, ry);
         });
         c.textAlign = 'center';
-        footY = 825;
+        footY = 740;
       }
 
       // Decorative stacked mini-bars
@@ -1500,8 +1751,11 @@
       }
 
       c.fillStyle = '#94a3b8';
-      c.font = '600 18px system-ui, sans-serif';
-      c.fillText(`Can you beat me?  •  ${todayKey(0)}`, w / 2, Math.min(820, footY + 75));
+      c.font = '600 17px system-ui, sans-serif';
+      c.fillText(`Can you beat me?  •  ${todayKey(0)}`, w / 2, 800);
+      c.fillStyle = '#fde047';
+      c.font = '800 16px system-ui, sans-serif';
+      c.fillText('▶ Play Stack Tower on Google Play', w / 2, 828);
 
       const shareText = `I scored ${latest.score} in Stack Tower (${th.name} • ${d.label})! Can you beat me?`;
 
@@ -1563,6 +1817,18 @@
     });
 
     shareScoreBtn.addEventListener('click', shareScoreCard);
+
+    if (rateBtn) {
+      rateBtn.addEventListener('click', () => {
+        const playUrl = 'https://play.google.com/store/apps/details?id=com.bneduri.stacktower';
+        try {
+          const w = window.open(playUrl, '_blank', 'noopener');
+          if (!w) showToast('⭐ Coming soon on Google Play!');
+        } catch (_) {
+          showToast('⭐ Coming soon on Google Play!');
+        }
+      });
+    }
 
     function buildPlayerInputs() {
       playersList.innerHTML = '';
@@ -1692,14 +1958,22 @@
       countdownOverlay.classList.add('hidden');
     }
 
+    function clearHold() {
+      if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+      isHolding = false;
+      holdActive = false;
+    }
+
     function pauseGame() {
       if (screenMode !== 'playing') return;
       clearBombTap();
+      clearHold();
       if (current && current.kind === 'bomb') current.pendingBoom = false;
       screenMode = 'paused';
       pauseMeta.textContent = `${activePlayers[currentPlayerIdx] || 'Player 1'} • Score ${score}`;
       pauseScreen.classList.remove('hidden');
       feverFrame.classList.add('hidden');
+      if (slowFrame) slowFrame.classList.add('hidden');
       syncMenuUI();
     }
 
@@ -1752,11 +2026,19 @@
     // -------------------------------------------------------------------------
     function showMenu() {
       clearBombTap();
+      clearHold();
       clearCountdown();
       screenMode = 'menu';
       current = null;
       meteors = [];
       feverTrail = [];
+      coin = null;
+      slowMoTimer = 0;
+      pendingPrank = null;
+      activePrank = null;
+      selectedPrank = null;
+      matchBestGhost = null;
+      activeGhost = null;
       windAmp = 0;
       hasShield = false;
       towerTilt = 0;
@@ -1773,6 +2055,8 @@
       hudScoreWrap.classList.add('hidden');
       readyBanner.classList.add('hidden');
       feverFrame.classList.add('hidden');
+      if (slowFrame) slowFrame.classList.add('hidden');
+      if (focusWrap) focusWrap.classList.add('hidden');
       syncMenuUI();
       buildShowcaseTower();
     }
@@ -1788,15 +2072,50 @@
       saveJSON(STORAGE_PREFS, prefs);
       currentPlayerIdx = 0;
       turnResults = [];
+      pendingPrank = null;
+      activePrank = null;
+      selectedPrank = null;
+      matchBestGhost = null;
       prepareTurn();
+    }
+
+    function getPrankLabel(type) {
+      if (type === 'saw') return '🪚 Turbo Saw';
+      if (type === 'bomb') return '💣 2× Bomb';
+      if (type === 'wind') return '🌬️ Wind Gust';
+      return type;
     }
 
     function prepareTurn() {
       clearBombTap();
+      clearHold();
       clearCountdown();
       const d = getDiff();
       const name = activePlayers[currentPlayerIdx];
       const st = getStatsFor(name, prefs.difficulty);
+
+      // Consume queued sabotage prank from the previous player
+      if (pendingPrank && prefs.traps) {
+        activePrank = {
+          type: pendingPrank.type,
+          from: pendingPrank.from,
+          floorsLeft: 4,
+          bombsLeft: pendingPrank.type === 'bomb' ? 2 : 0,
+        };
+      } else {
+        activePrank = null;
+      }
+      pendingPrank = null;
+      selectedPrank = null;
+
+      // Load Ghost Race Replay (in multiplayer, race current match leader if higher than personal best)
+      runReplay = [];
+      const personalGhost = ghosts[statKey(name, prefs.difficulty)] || null;
+      if (activePlayers.length > 1 && matchBestGhost && (!personalGhost || matchBestGhost.score > personalGhost.score)) {
+        activeGhost = matchBestGhost;
+      } else {
+        activeGhost = personalGhost;
+      }
 
       screenMode = 'ready';
       score = 0;
@@ -1807,9 +2126,14 @@
       floors = 0;
       perfects = 0;
       rebalancesThisRun = 0;
+      sabotageTokens = 0;
       wasFever = false;
       lastZoneIndex = 0;
       lastWasSpecial = false;
+      focusMeter = 1;
+      slowMoTimer = 0;
+      coin = null;
+      coinSpawnTimer = 4.2;
       towerTilt = 0;
       visualTilt = 0;
       toppleAngle = 0;
@@ -1847,6 +2171,9 @@
       hudScoreWrap.classList.remove('hidden');
       readyBanner.classList.remove('hidden');
       feverFrame.classList.add('hidden');
+      if (slowFrame) slowFrame.classList.add('hidden');
+
+      if (guideStrip) guideStrip.classList.toggle('hidden', !!meta.seenGuide);
 
       if (isDailyRun) {
         const ch = getDailyChallenge();
@@ -1857,9 +2184,13 @@
           : `${getTheme().icon} ${getTheme().name} • ${d.label}`;
       }
       readyName.textContent = name;
-      readyHint.textContent = st.best > 0
-        ? `${d.label} Best: ${st.best} • Tap or Space to start`
-        : 'Tap anywhere or press Space to start';
+      if (activePrank) {
+        readyHint.textContent = `😈 Pranked by ${activePrank.from}! Tap to face ${getPrankLabel(activePrank.type)}`;
+      } else {
+        readyHint.textContent = st.best > 0
+          ? `${d.label} Best: ${st.best} • Tap or Space to start`
+          : 'Tap anywhere or press Space to start';
+      }
 
       updateHUD();
     }
@@ -1867,15 +2198,30 @@
     function beginTurnPlay() {
       screenMode = 'playing';
       readyBanner.classList.add('hidden');
+      if (!meta.seenGuide) {
+        meta.seenGuide = true;
+        saveMeta();
+      }
+      if (guideStrip) guideStrip.classList.add('hidden');
+      if (activePrank) {
+        playPrankSound();
+        vibrate([45, 30, 60]);
+        spawnFloatingText(width / 2, blocks[0].y + getDiff().blockHeight * 2.2, `😈 PRANKED BY ${activePrank.from.toUpperCase()}: ${getPrankLabel(activePrank.type)}!`, '#e879f9', 1.6);
+      }
       spawnNextBlock(true);
     }
 
     function showResultsPage() {
       clearBombTap();
+      clearHold();
       clearCountdown();
       screenMode = 'results';
       current = null;
+      coin = null;
+      slowMoTimer = 0;
       feverFrame.classList.add('hidden');
+      if (slowFrame) slowFrame.classList.add('hidden');
+      if (focusWrap) focusWrap.classList.add('hidden');
 
       const d = getDiff();
       const th = getTheme();
@@ -1883,6 +2229,16 @@
       const prevGlobalBest = meta.globalBest;
       const prevBadgeCount = Object.keys(meta.badges).length;
       const { prevScore, bestScore, isNewBest } = recordStats(name, prefs.difficulty, score);
+
+      // Save personal best ghost replay (or first replay)
+      const gKey = statKey(name, prefs.difficulty);
+      if (runReplay.length > 0 && (isNewBest || !ghosts[gKey])) {
+        ghosts[gKey] = { name, score, slabs: runReplay.slice(0, 120) };
+        saveJSON(STORAGE_GHOSTS, ghosts);
+      }
+      if (activePlayers.length > 1 && runReplay.length > 0 && (!matchBestGhost || score > matchBestGhost.score)) {
+        matchBestGhost = { name, score, slabs: runReplay.slice(0, 120) };
+      }
 
       if (score > meta.globalBest) {
         meta.globalBest = score;
@@ -1921,6 +2277,21 @@
       readyBanner.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.remove('hidden');
+
+      if (rateBtn) rateBtn.classList.toggle('hidden', !isNewBest);
+
+      // 2–4P Sabotage Mode: every 3 Perfects grants a secret prank token for next player!
+      sabotageTokens = Math.floor(perfects / 3);
+      selectedPrank = null;
+      pendingPrank = null;
+      document.querySelectorAll('.sab-btn').forEach((b) => b.classList.remove('picked'));
+      if (sabotageBox) {
+        const canPrank = activePlayers.length > 1 && hasNext && prefs.traps && sabotageTokens >= 1;
+        sabotageBox.classList.toggle('hidden', !canPrank);
+        if (canPrank && sabotageTitle) {
+          sabotageTitle.textContent = `😈 Secretly Prank ${activePlayers[currentPlayerIdx + 1]} (${sabotageTokens} Token${sabotageTokens > 1 ? 's' : ''})`;
+        }
+      }
 
       if (dailyJustCleared) {
         resBadge.textContent = `📅 Daily Cleared! 🔥 ${meta.dailyStreak}d Streak`;
@@ -2023,9 +2394,26 @@
 
     const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    document.querySelectorAll('.sab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.sab;
+        if (selectedPrank === type) {
+          selectedPrank = null;
+          pendingPrank = null;
+          btn.classList.remove('picked');
+        } else {
+          selectedPrank = type;
+          pendingPrank = { type, from: activePlayers[currentPlayerIdx] || 'Player' };
+          document.querySelectorAll('.sab-btn').forEach((b) => b.classList.toggle('picked', b === btn));
+          playTone(340, 0.08, 'triangle', 0.09);
+          vibrate(14);
+        }
+      });
+    });
+
     startBtn.addEventListener('click', startMatch);
     nextPlayerBtn.addEventListener('click', () => { currentPlayerIdx += 1; prepareTurn(); });
-    playAgainBtn.addEventListener('click', () => { currentPlayerIdx = 0; turnResults = []; prepareTurn(); });
+    playAgainBtn.addEventListener('click', () => { currentPlayerIdx = 0; turnResults = []; pendingPrank = null; activePrank = null; matchBestGhost = null; prepareTurn(); });
     changeThemeBtn.addEventListener('click', showMenu);
     backMenuBtn.addEventListener('click', showMenu);
 
@@ -2107,6 +2495,9 @@
 
     function triggerTopple(dir) {
       clearBombTap();
+      clearHold();
+      slowMoTimer = 0;
+      coin = null;
       screenMode = 'toppling';
       lastToppled = true;
       toppleDir = dir >= 0 ? 1 : -1;
@@ -2115,6 +2506,8 @@
       toppleTimer = 1.05;
       current = null;
       feverFrame.classList.add('hidden');
+      if (slowFrame) slowFrame.classList.add('hidden');
+      if (focusWrap) focusWrap.classList.add('hidden');
       shake = 0.45;
       hitFlash = 0.35;
       playToppleSound();
@@ -2143,6 +2536,21 @@
       }
     }
 
+    function spawnConfetti(worldX, worldY, count = 20) {
+      const palette = ['#22c55e', '#facc15', '#3b82f6', '#ef4444', '#ffffff', '#f97316'];
+      for (let i = 0; i < count; i++) {
+        const angle = -Math.PI * 0.15 - Math.random() * Math.PI * 0.7;
+        const speed = 110 + Math.random() * 190;
+        particles.push({
+          x: worldX, y: worldY,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * -speed + 85,
+          size: 3 + Math.random() * 3.5,
+          color: palette[i % palette.length],
+          life: 0.65 + Math.random() * 0.35, maxLife: 1.0,
+        });
+      }
+    }
+
     function spawnFloatingText(x, y, text, color = '#ffffff', life = 0.95) {
       effects.push({ type: 'text', x: Math.max(72, Math.min(width - 72, x)), y, text, color, life, maxLife: life });
     }
@@ -2165,6 +2573,7 @@
       const name = activePlayers[currentPlayerIdx] || 'Player 1';
       const st = getStatsFor(name, prefs.difficulty);
       const fever = combo >= FEVER_STREAK && (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown');
+      const isSlowVisual = (slowMoTimer > 0 || (holdActive && focusMeter > 0.02)) && screenMode === 'playing';
 
       hudPlayer.textContent = name;
       hudLives.textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, d.lives - lives));
@@ -2185,6 +2594,19 @@
       } else {
         hudCombo.className = 'combo-pill hidden';
         feverFrame.classList.add('hidden');
+      }
+
+      if (slowFrame) slowFrame.classList.toggle('hidden', !isSlowVisual);
+
+      // Live Focus Ring / Slow-Mo energy bar
+      const showFocus = (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown');
+      if (focusWrap) {
+        focusWrap.classList.toggle('hidden', !showFocus);
+        if (showFocus) {
+          const pct = Math.max(0, Math.min(100, (slowMoTimer > 0 ? (slowMoTimer / SLOWMO_DURATION) : focusMeter) * 100));
+          if (focusFill) focusFill.style.width = `${pct}%`;
+          if (focusTag) focusTag.textContent = slowMoTimer > 0 ? 'SLOW-MO' : (holdActive ? 'HOLDING' : 'FOCUS');
+        }
       }
 
       // Live Balance Needle Meter for Leaning Tower mode
@@ -2212,12 +2634,26 @@
         hudHint.textContent = '❤️ +1 Life • ';
       } else if (screenMode === 'playing' && current && current.kind === 'shield') {
         hudHint.textContent = '🛡️ Shield • ';
+      } else if (screenMode === 'playing' && current && current.kind === 'slowmo') {
+        hudHint.textContent = '🧊 Slow-Mo • ';
       } else if (screenMode === 'playing' && current && current.kind === 'shift' && !current.shifted) {
         hudHint.textContent = '⚡ Shift • ';
+      } else if (screenMode === 'playing' && activePrank && activePrank.floorsLeft > 0) {
+        hudHint.textContent = `😈 ${getPrankLabel(activePrank.type)} (${activePrank.floorsLeft}) • `;
       } else if (screenMode === 'playing' && prefs.traps && score >= d.windStart) {
         hudHint.textContent = score >= d.meteorStart ? '🌬️☄️ • ' : '🌬️ Wind • ';
       } else {
         hudHint.textContent = '';
+      }
+    }
+
+    function consumePrankFloor() {
+      if (activePrank && activePrank.floorsLeft > 0) {
+        activePrank.floorsLeft -= 1;
+        if (activePrank.floorsLeft <= 0) {
+          spawnFloatingText(width / 2, (blocks[blocks.length - 1]?.y || 0) + getDiff().blockHeight * 2.2, '✅ Prank Survived!', '#86efac', 1.1);
+          activePrank = null;
+        }
       }
     }
 
@@ -2229,20 +2665,25 @@
       const level = prev.level + 1;
       const fromLeft = level % 2 === 1;
 
-      // Decide block kind: normal | heart | shield | bomb | shift
+      // Decide block kind: normal | heart | shield | slowmo | bomb | shift
       let kind = 'normal';
-      if (!forceSafe) {
+      if (!forceSafe && activePrank && activePrank.type === 'bomb' && activePrank.bombsLeft > 0) {
+        kind = 'bomb';
+        activePrank.bombsLeft -= 1;
+      } else if (!forceSafe) {
         if (!lastWasSpecial && score >= POWERUP_START_SCORE && lives < d.lives && Math.random() < HEART_CHANCE) {
           kind = 'heart';
         } else if (!lastWasSpecial && prefs.traps && !hasShield && score >= POWERUP_START_SCORE && Math.random() < SHIELD_CHANCE) {
           kind = 'shield';
+        } else if (!lastWasSpecial && score >= POWERUP_START_SCORE && slowMoTimer <= 0.5 && Math.random() < SLOWMO_CHANCE) {
+          kind = 'slowmo';
         } else if (prefs.traps && !lastWasSpecial && score >= d.bombStart && Math.random() < d.bombChance) {
           kind = 'bomb';
         } else if (prefs.traps && score >= d.shiftStart && Math.random() < d.shiftChance) {
           kind = 'shift';
         }
       }
-      lastWasSpecial = (kind === 'bomb' || kind === 'heart' || kind === 'shield');
+      lastWasSpecial = (kind === 'bomb' || kind === 'heart' || kind === 'shield' || kind === 'slowmo');
 
       let nextW = prev.w;
       if ((prefs.theme === 'xmas' || prefs.theme === 'eiffel') && kind === 'normal' && prev.w > 64) {
@@ -2276,15 +2717,18 @@
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '❤️ HEART PLATE! Land to heal', '#fda4af', 1.2);
       } else if (kind === 'shield') {
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '🛡️ SHIELD PLATE! Grab protection', '#67e8f9', 1.2);
+      } else if (kind === 'slowmo') {
+        spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '🧊 SLOW-MO PLATE! 4.5s Chill', '#7dd3fc', 1.2);
       } else if (kind === 'shift' && !announced.shift) {
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '⚡ SPEED-SHIFT BLOCK!', '#fde047', 1.2);
         announced.shift = true;
       }
 
       const wasSaw = saw.active;
-      saw.active = prefs.traps && score >= d.sawStart;
-      saw.speed = Math.min(d.sawMax, d.sawSpeed + score * 2.2);
-      if (saw.active && !wasSaw && !announced.saw) {
+      const prankSaw = activePrank && activePrank.type === 'saw' && activePrank.floorsLeft > 0;
+      saw.active = prankSaw || (prefs.traps && score >= d.sawStart);
+      saw.speed = Math.min(d.sawMax * (prankSaw ? 1.45 : 1), (d.sawSpeed + score * 2.2) * (prankSaw ? 1.45 : 1));
+      if (saw.active && !wasSaw && !announced.saw && !prankSaw) {
         saw.x = 24; saw.dir = 1;
         spawnFloatingText(width / 2, current.y + d.blockHeight + 30, '⚠️ SAW OBSTACLE!', '#fca5a5', 1.2);
         announced.saw = true;
@@ -2324,6 +2768,7 @@
       scraps.push({ x: current.x, y: current.y, w: current.w, h: current.h, vx: current.dir * 260, vy: 140, rot: 0, vrot: current.dir * 5, level: current.level, isBomb: true });
       spawnFloatingText(current.x + current.w / 2, current.y + bh + 16, reasonText, '#93c5fd', 0.9);
       score += 1;
+      consumePrankFloor();
       checkZoneAdvance();
       spawnNextBlock(true);
     }
@@ -2335,6 +2780,7 @@
       const cx = current.x + current.w / 2;
       if (hasShield) {
         absorbWithShield(cx, current.y + bh / 2, '🛡️ SHIELD BLOCKED BOMB!');
+        consumePrankFloor();
         spawnNextBlock(true);
         return;
       }
@@ -2343,6 +2789,7 @@
       vibrate([75, 35, 95]);
       spawnBurst(cx, current.y + bh / 2, '#ef4444', 26);
       spawnFloatingText(cx, current.y + bh + 18, lives > 0 ? 'BOOM! -1 LIFE' : 'BLOWN UP!', '#fca5a5', 1.0);
+      consumePrankFloor();
       updateHUD();
       if (lives <= 0) showResultsPage();
       else spawnNextBlock(true);
@@ -2390,6 +2837,7 @@
         saw.dir = saw.x < width / 2 ? 1 : -1;
         if (hasShield) {
           absorbWithShield(hitX, current.y + bh / 2, '🛡️ SHIELD BLOCKED SAW!');
+          consumePrankFloor();
           spawnNextBlock();
           return;
         }
@@ -2398,6 +2846,7 @@
         vibrate([75, 35, 90]);
         spawnBurst(hitX, current.y + bh / 2, '#f87171', 20);
         spawnFloatingText(hitX, current.y + bh + 16, lives > 0 ? 'SAW HIT! -1 LIFE' : 'SHATTERED!', '#fca5a5', 0.95);
+        consumePrankFloor();
         updateHUD();
         if (lives <= 0) showResultsPage();
         else spawnNextBlock();
@@ -2427,27 +2876,55 @@
         vibrate([22, 20, 42]);
         spawnBurst(currCenter, current.y + bh / 2, '#67e8f9', 18);
         spawnFloatingText(currCenter, current.y + bh + 28, '🛡️ SHIELD READY!', '#67e8f9', 1.1);
+      } else if (current.kind === 'slowmo') {
+        slowMoTimer = SLOWMO_DURATION;
+        focusMeter = Math.min(1, focusMeter + 0.4);
+        playSlowMoSound();
+        vibrate([20, 16, 35]);
+        spawnBurst(currCenter, current.y + bh / 2, '#38bdf8', 22);
+        spawnFloatingText(currCenter, current.y + bh + 28, `🧊 SLOW-MO ${SLOWMO_DURATION}s!`, '#7dd3fc', 1.25);
+      }
+
+      // Collect Golden Risk Coin if dropped slab overlaps it!
+      let coinBonus = 0;
+      if (coin) {
+        const overlapsX = current.x <= coin.x + coin.r + 6 && current.x + current.w >= coin.x - coin.r - 6;
+        const nearY = Math.abs(coin.y - (current.y + bh / 2)) <= bh * 2.1;
+        if (overlapsX && nearY) {
+          coinBonus = COIN_BONUS;
+          playCoinSound();
+          vibrate([18, 16, 26]);
+          spawnBurst(coin.x, coin.y, '#facc15', 22);
+          spawnFloatingText(coin.x, coin.y + 24, `🪙 +${COIN_BONUS} BONUS!`, '#fde047', 1.25);
+          coin = null;
+          coinSpawnTimer = 5.5 + Math.random() * 3;
+        }
       }
 
       const inFeverNow = combo >= FEVER_STREAK;
       const feverMult = inFeverNow ? 2 : 1;
-      let pointsEarned = 1 * feverMult;
+      let pointsEarned = 1 * feverMult + coinBonus;
       const prevTiltBefore = towerTilt;
+      let placedX = 0;
+      let placedW = overlapW;
 
       if (Math.abs(centerDelta) <= d.perfectTolerance) {
         combo += 1;
         perfects += 1;
         maxCombo = Math.max(maxCombo, combo);
         const nowFever = combo >= FEVER_STREAK;
-        pointsEarned = d.perfectScore * (nowFever ? 2 : 1);
+        pointsEarned = d.perfectScore * (nowFever ? 2 : 1) + coinBonus;
 
-        // Perfect drop helps straighten a leaning tower!
+        // Perfect drop refills Focus meter & straightens a leaning tower!
+        focusMeter = Math.min(1, focusMeter + 0.35);
         if (prefs.lean) towerTilt *= 0.55;
 
         const maxAllowedW = Math.min(d.maxWidth, width - 32);
         const grow = Math.max(0, Math.min(d.perfectGrow, maxAllowedW - current.w));
         const newW = current.w + grow;
         const storedX = Math.max(12, Math.min(width - newW - 12, prev.x + (prev.w - newW) / 2));
+        placedX = storedX;
+        placedW = newW;
 
         const parts = [nowFever ? `🔥 +${pointsEarned}` : `PERFECT! +${pointsEarned}`];
         if (grow > 0) parts.push(`+${Math.round(grow)}px`);
@@ -2456,7 +2933,8 @@
         blocks.push({ x: storedX, y: current.y, w: newW, h: bh, level: current.level });
         effects.push({ type: 'ring', x: storedX + swayNow + tiltShiftX, y: current.y, w: newW, h: bh, life: 0.45, maxLife: 0.45 });
         spawnFloatingText(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh + 12, parts.join(' '), '#fde047', 0.95);
-        spawnBurst(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh / 2, nowFever ? '#fb923c' : '#fde047', nowFever ? 24 : 16);
+        if (prefs.theme === 'cricket') spawnConfetti(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh, 24);
+        else spawnBurst(storedX + swayNow + tiltShiftX + newW / 2, current.y + bh / 2, nowFever ? '#fb923c' : '#fde047', nowFever ? 24 : 16);
 
         if (combo >= 3) unlockBadge('perfect_3');
         if (nowFever && !wasFever) {
@@ -2473,8 +2951,12 @@
       } else {
         combo = 0;
         wasFever = false;
+        focusMeter = Math.min(1, focusMeter + 0.08);
         // Anchor stored X in tower local space so blocks stay flush as it leans
-        blocks.push({ x: overlapVisualX - swayNow - tiltShiftX, y: current.y, w: overlapW, h: bh, level: current.level });
+        const storedX = overlapVisualX - swayNow - tiltShiftX;
+        placedX = storedX;
+        placedW = overlapW;
+        blocks.push({ x: storedX, y: current.y, w: overlapW, h: bh, level: current.level });
         const scrapW = current.w - overlapW;
         if (scrapW > 1) {
           const scrapX = centerDelta > 0 ? overlapVisualX + overlapW : current.x;
@@ -2508,6 +2990,9 @@
 
       floors += 1;
       score += pointsEarned;
+      // Record Ghost Race Replay slab relative to base center
+      runReplay.push({ floor: floors, offsetX: placedX - blocks[0].x, w: placedW });
+      consumePrankFloor();
       if (score >= 10) unlockBadge('first_10');
       checkZoneAdvance();
 
@@ -2522,24 +3007,58 @@
       spawnNextBlock();
     }
 
-    function handlePlayTap() {
-      if (screenMode === 'ready') beginTurnPlay();
-      else if (screenMode === 'playing') dropBlock();
+    function beginHoldInput() {
+      if (screenMode === 'ready') {
+        beginTurnPlay();
+        return;
+      }
+      if (screenMode !== 'playing' || !current) return;
+      // Bypass hold delay on bomb plates so double-tap skipping stays instant!
+      if (current.kind === 'bomb') {
+        dropBlock();
+        return;
+      }
+      if (isHolding) return;
+      isHolding = true;
+      holdStartMs = performance.now();
+      holdActive = false;
+      if (holdTimer) clearTimeout(holdTimer);
+      holdTimer = setTimeout(() => {
+        holdTimer = null;
+        if (isHolding && screenMode === 'playing' && focusMeter > 0.05) {
+          holdActive = true;
+          vibrate(10);
+          updateHUD();
+        }
+      }, HOLD_THRESHOLD_MS);
+    }
+
+    function endHoldInput() {
+      if (!isHolding) return;
+      const wasActive = holdActive;
+      clearHold();
+      if (screenMode === 'playing' && current) {
+        dropBlock();
+        if (wasActive) updateHUD();
+      }
     }
 
     canvas.addEventListener('pointerdown', (e) => {
       if (screenMode === 'ready' || screenMode === 'playing') {
         e.preventDefault();
-        handlePlayTap();
+        beginHoldInput();
       }
     });
+    window.addEventListener('pointerup', endHoldInput);
+    window.addEventListener('pointercancel', clearHold);
+    window.addEventListener('blur', clearHold);
 
     window.addEventListener('keydown', (e) => {
       if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
       if (e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') {
         if (screenMode === 'ready' || screenMode === 'playing') {
           e.preventDefault();
-          if (!e.repeat) handlePlayTap();
+          if (!e.repeat) beginHoldInput();
         }
       } else if ((e.code === 'KeyS' || e.code === 'ArrowUp' || e.code === 'ShiftLeft' || e.code === 'ShiftRight') && screenMode === 'playing' && current && current.kind === 'bomb') {
         e.preventDefault();
@@ -2553,12 +3072,32 @@
         else if (screenMode === 'ready') showMenu();
       }
     });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space' || e.code === 'ArrowDown' || e.code === 'Enter') {
+        endHoldInput();
+      }
+    });
 
     window.addEventListener('resize', resizeCanvas);
 
     // -------------------------------------------------------------------------
     // UPDATE LOOP
     // -------------------------------------------------------------------------
+    function spawnFirework() {
+      const palette = ['#facc15', '#f97316', '#ec4899', '#38bdf8', '#a855f7', '#4ade80'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const cx = width * (0.14 + Math.random() * 0.72);
+      const cy = height * (0.12 + Math.random() * 0.34);
+      const count = 18;
+      const sparks = [];
+      for (let i = 0; i < count; i++) {
+        const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+        const spd = 45 + Math.random() * 68;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, color });
+      }
+      fireworks.push({ sparks, life: 1.05, maxLife: 1.05 });
+    }
+
     function update(dt) {
       const d = getDiff();
       const th = getTheme();
@@ -2585,6 +3124,31 @@
         return;
       }
 
+      // Focus Ring + Slow-Mo Power-Up time scaling
+      let timeScale = 1;
+      if (screenMode === 'playing') {
+        let hudDirty = false;
+        if (slowMoTimer > 0) {
+          slowMoTimer = Math.max(0, slowMoTimer - dt);
+          timeScale *= 0.45;
+          hudDirty = true;
+        }
+        if (holdActive) {
+          focusMeter = Math.max(0, focusMeter - dt * 0.36);
+          if (focusMeter > 0.005) {
+            timeScale *= 0.32;
+          } else {
+            holdActive = false;
+          }
+          hudDirty = true;
+        } else if (focusMeter < 1) {
+          focusMeter = Math.min(1, focusMeter + dt * 0.06);
+          hudDirty = true;
+        }
+        if (hudDirty) updateHUD();
+      }
+      const simDt = dt * timeScale;
+
       // Spring-lerp visual tower tilt smoothly toward physics tilt
       const targetVisualTilt = prefs.lean ? towerTilt : 0;
       visualTilt += (targetVisualTilt - visualTilt) * Math.min(1, dt * 6.5);
@@ -2594,13 +3158,34 @@
         bgBlend = (Math.sin(menuShowcaseAngle * 0.25) * 0.5 + 0.5) * Math.max(0.2, th.zones.length - 1) * 0.6;
       }
 
-      const targetWind = prefs.traps && screenMode === 'playing' && score >= d.windStart
+      // Diwali sky fireworks simulation
+      if (th.id === 'diwali') {
+        fireworkTimer -= dt;
+        if (fireworkTimer <= 0) {
+          spawnFirework();
+          fireworkTimer = 1.1 + Math.random() * 1.1;
+        }
+      }
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const fw = fireworks[i];
+        fw.life -= dt;
+        for (const sp of fw.sparks) {
+          sp.x += sp.vx * dt;
+          sp.y += sp.vy * dt;
+          sp.vy += 42 * dt;
+        }
+        if (fw.life <= 0) fireworks.splice(i, 1);
+      }
+
+      const prankWind = activePrank && activePrank.type === 'wind' && activePrank.floorsLeft > 0;
+      const baseTargetWind = prefs.traps && screenMode === 'playing' && score >= d.windStart
         ? Math.min(d.windMaxSway, 9 + (score - d.windStart) * 0.85) : 0;
+      const targetWind = prankWind ? Math.max(24, baseTargetWind) : baseTargetWind;
       windAmp += (targetWind - windAmp) * Math.min(1, dt * 2.2);
       if (windAmp > 0.2) {
-        windTime += dt;
+        windTime += simDt;
         for (const ws of windStreaks) {
-          ws.x += ws.speed * dt * (Math.cos(windTime * 1.4) >= 0 ? 1 : -1);
+          ws.x += ws.speed * simDt * (Math.cos(windTime * 1.4) >= 0 ? 1 : -1);
           if (ws.x > width + 60) ws.x = -60;
           if (ws.x < -60) ws.x = width + 60;
         }
@@ -2610,7 +3195,7 @@
         if (current.kind === 'shift' && !current.shifted) {
           const blockMid = current.x + current.w / 2;
           if (current.freezeTimer > 0) {
-            current.freezeTimer -= dt;
+            current.freezeTimer -= simDt;
             if (current.freezeTimer <= 0) {
               current.shifted = true;
               current.speed = Math.min(d.maxSpeed * 1.15, current.baseSpeed * d.shiftMult);
@@ -2627,7 +3212,7 @@
         if (current.flashTimer > 0) current.flashTimer = Math.max(0, current.flashTimer - dt);
 
         if (current.freezeTimer <= 0) {
-          current.x += current.dir * current.speed * dt;
+          current.x += current.dir * current.speed * simDt;
           const minX = 12;
           const maxX = width - current.w - 12;
           if (current.x <= minX) {
@@ -2636,6 +3221,31 @@
           } else if (current.x >= maxX) {
             if (current.kind === 'bomb' && current.dir === 1) skipBomb('SAFE SKIP! +1');
             else { current.x = maxX; current.dir = -1; }
+          }
+        }
+
+        // Golden Risk Coin spawning & bobbing near active floor
+        if (coin) {
+          coin.phase += dt * 4.5;
+          coin.life -= dt;
+          if (coin.life <= 0 || coin.y < cameraY - 40) {
+            coin = null;
+            coinSpawnTimer = 5.0 + Math.random() * 2.5;
+          }
+        } else if (score >= 5 && blocks.length > 0 && current.kind !== 'bomb') {
+          coinSpawnTimer -= dt;
+          if (coinSpawnTimer <= 0) {
+            const top = blocks[blocks.length - 1];
+            const topCenter = top.x + getTopTiltShiftX() + top.w / 2;
+            const side = Math.random() < 0.5 ? -1 : 1;
+            const offset = Math.max(26, top.w * 0.42) + Math.random() * 34;
+            coin = {
+              x: Math.max(30, Math.min(width - 30, topCenter + side * offset)),
+              y: current.y + d.blockHeight * 0.5,
+              r: 11,
+              phase: 0,
+              life: 11,
+            };
           }
         }
 
@@ -2650,8 +3260,8 @@
         }
 
         if (saw.active) {
-          saw.x += saw.dir * saw.speed * dt;
-          saw.angle += dt * 10;
+          saw.x += saw.dir * saw.speed * simDt;
+          saw.angle += simDt * 10;
           const sawMin = saw.r + 12;
           const sawMax = width - saw.r - 12;
           if (saw.x <= sawMin) { saw.x = sawMin; saw.dir = 1; }
@@ -2659,7 +3269,7 @@
         }
 
         if (prefs.traps && score >= d.meteorStart) {
-          meteorTimer -= dt;
+          meteorTimer -= simDt;
           if (meteorTimer <= 0) {
             meteorTimer = d.meteorMinInterval + Math.random() * 1.4;
             const prevX = getTopPrevX();
@@ -2677,7 +3287,7 @@
         const m = meteors[i];
         m.trail.push({ x: m.x, y: m.y });
         if (m.trail.length > 9) m.trail.shift();
-        m.x += m.vx * dt; m.y += m.vy * dt;
+        m.x += m.vx * simDt; m.y += m.vy * simDt;
         if (screenMode === 'playing' && blocks.length > 0) {
           const topIdx = blocks.length - 1;
           const top = blocks[topIdx];
@@ -2794,6 +3404,49 @@
         thrust.addColorStop(1, 'rgba(0, 0, 0, 0)');
         ctx.fillStyle = thrust;
         ctx.fillRect(0, 0, width, height);
+      } else if (th.id === 'diwali') {
+        // Warm golden horizon glow + live radial sky fireworks
+        const glow = ctx.createRadialGradient(width / 2, height - 30, 12, width / 2, height - 30, width * 0.72);
+        glow.addColorStop(0, 'rgba(245, 158, 11, 0.30)');
+        glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+        for (const fw of fireworks) {
+          const a = Math.max(0, fw.life / fw.maxLife);
+          ctx.globalAlpha = a;
+          for (const sp of fw.sparks) {
+            ctx.fillStyle = sp.color;
+            ctx.beginPath();
+            ctx.arc(sp.x, sp.y, 2.2 * a + 0.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.globalAlpha = 1;
+      } else if (th.id === 'cricket') {
+        // Twin dark stadium floodlight towers + diagonal light beams + green outfield strip
+        ctx.save();
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.55)';
+        ctx.fillRect(16, height - 210, 10, 210);
+        ctx.fillRect(width - 26, height - 210, 10, 210);
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(8, height - 224, 26, 16);
+        ctx.fillRect(width - 34, height - 224, 26, 16);
+        const beamL = ctx.createLinearGradient(22, height - 210, width * 0.55, height * 0.45);
+        beamL.addColorStop(0, 'rgba(255,255,255,0.22)');
+        beamL.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = beamL;
+        ctx.beginPath(); ctx.moveTo(14, height - 208); ctx.lineTo(width * 0.72, height); ctx.lineTo(width * 0.18, height); ctx.lineTo(32, height - 208); ctx.closePath(); ctx.fill();
+        const beamR = ctx.createLinearGradient(width - 22, height - 210, width * 0.45, height * 0.45);
+        beamR.addColorStop(0, 'rgba(255,255,255,0.22)');
+        beamR.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = beamR;
+        ctx.beginPath(); ctx.moveTo(width - 14, height - 208); ctx.lineTo(width * 0.82, height); ctx.lineTo(width * 0.28, height); ctx.lineTo(width - 32, height - 208); ctx.closePath(); ctx.fill();
+        // Lush outfield grass strip at bottom
+        ctx.fillStyle = 'rgba(22, 163, 74, 0.55)';
+        ctx.fillRect(0, height - 52, width, 52);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.fillRect(0, height - 52, width, 2);
+        ctx.restore();
       }
 
       const cloudAlpha = lerp(zA.clouds, zB.clouds, t);
@@ -2821,6 +3474,51 @@
 
     function drawThemedSlab(dx, dy, w, h, level, nowSec) {
       const thId = prefs.theme;
+      if (thId === 'diwali') {
+        // Warm terracotta diya slabs with marigold scalloped dots & flickering golden flames
+        ctx.fillStyle = level % 2 === 0 ? '#c2410c' : '#9a3412';
+        ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#7c2d12';
+        ctx.fillRect(dx, dy + h - 5, w, 5);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(dx, dy, w, 3);
+        for (let sx = dx + 12; sx < dx + w - 10; sx += 22) {
+          // Marigold scallop dot
+          ctx.fillStyle = '#f59e0b';
+          ctx.beginPath(); ctx.arc(sx, dy + h * 0.56, 3.2, 0, Math.PI * 2); ctx.fill();
+          // Flickering diya flame teardrop on top edge
+          const flick = Math.sin(nowSec * 9 + sx * 0.35 + level) * 1.2;
+          ctx.fillStyle = '#fef08a';
+          ctx.beginPath();
+          ctx.moveTo(sx, dy - 6 + flick);
+          ctx.quadraticCurveTo(sx + 3.5, dy - 1, sx, dy + 1);
+          ctx.quadraticCurveTo(sx - 3.5, dy - 1, sx, dy - 6 + flick);
+          ctx.fill();
+        }
+        return;
+      }
+      if (thId === 'cricket') {
+        // Lush alternating green stadium pitch slabs with crisp white crease lines
+        ctx.fillStyle = level % 2 === 0 ? '#15803d' : '#16a34a';
+        ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#14532d';
+        ctx.fillRect(dx, dy + h - 5, w, 5);
+        // White bowling/batting crease strips
+        ctx.fillStyle = 'rgba(248, 250, 252, 0.85)';
+        ctx.fillRect(dx + 8, dy + 2, 3, h - 7);
+        ctx.fillRect(dx + w - 11, dy + 2, 3, h - 7);
+        ctx.fillRect(dx, dy, w, 2);
+        // Wooden stumps & bails on base floor (level 0)
+        if (level === 0 && w > 54) {
+          const mid = dx + w / 2;
+          ctx.fillStyle = '#f5deb3';
+          [-8, 0, 8].forEach((ox) => ctx.fillRect(mid + ox - 1.5, dy - 18, 3, 18));
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(mid - 9, dy - 20, 8, 2.5);
+          ctx.fillRect(mid + 1, dy - 20, 8, 2.5);
+        }
+        return;
+      }
       if (thId === 'taj') {
         // Ivory white marble with gold & turquoise Mughal inlay
         ctx.fillStyle = level % 2 === 0 ? '#fafaf9' : '#f5f5f4';
@@ -2958,6 +3656,15 @@
         ctx.strokeRect(dx + 1, dy + 1, w - 2, h - 2);
         ctx.font = 'bold 12px ui-monospace, monospace'; ctx.fillStyle = '#ecfeff'; ctx.textAlign = 'center';
         ctx.fillText('🛡️ SHIELD', dx + w / 2, dy + h - 7);
+      } else if (opts.kind === 'slowmo') {
+        // Icy Cyan-Blue Slow-Mo Power-Up Plate!
+        const pulse = 0.85 + 0.15 * Math.sin(nowSec * 8);
+        ctx.fillStyle = '#0284c7'; ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#075985'; ctx.fillRect(dx, dy + h - 5, w, 5);
+        ctx.strokeStyle = `rgba(186, 230, 253, ${pulse})`; ctx.lineWidth = 2;
+        ctx.strokeRect(dx + 1, dy + 1, w - 2, h - 2);
+        ctx.font = 'bold 12px ui-monospace, monospace'; ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center';
+        ctx.fillText('🧊 SLOW-MO', dx + w / 2, dy + h - 7);
       } else if (opts.flash) {
         ctx.fillStyle = '#fef08a'; ctx.fillRect(dx, dy, w, h);
         ctx.fillStyle = '#eab308'; ctx.fillRect(dx, dy + h - 5, w, 5);
@@ -3026,6 +3733,69 @@
       ctx.restore();
     }
 
+    // Ghost Race Replay silhouette + best-score horizon marker
+    function drawGhostTower() {
+      if (!activeGhost || !activeGhost.slabs || !activeGhost.slabs.length || blocks.length === 0) return;
+      const d = getDiff();
+      const bh = d.blockHeight;
+      const baseX = blocks[0].x;
+      ctx.save();
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.42)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 3]);
+      for (const gs of activeGhost.slabs) {
+        const wy = gs.floor * bh;
+        const sy = toScreenY(wy);
+        if (sy > height + 90 || sy + bh < -90) continue;
+        const gx = baseX + gs.offsetX;
+        ctx.fillRect(gx, sy, gs.w, bh);
+        ctx.strokeRect(gx, sy, gs.w, bh);
+      }
+      ctx.setLineDash([]);
+      // Draw horizontal marker line at ghost's highest floor
+      const topGhost = activeGhost.slabs[activeGhost.slabs.length - 1];
+      const topSy = toScreenY(topGhost.floor * bh);
+      if (topSy > -40 && topSy < height + 40) {
+        ctx.strokeStyle = 'rgba(226, 232, 240, 0.65)';
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath(); ctx.moveTo(16, topSy); ctx.lineTo(width - 16, topSy); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = 'bold 11px ui-monospace, monospace';
+        ctx.fillStyle = 'rgba(241, 245, 249, 0.9)';
+        ctx.textAlign = 'right';
+        ctx.fillText(`👻 ${activeGhost.name ? activeGhost.name + ' ' : ''}BEST ${activeGhost.score}`, width - 18, topSy - 6);
+      }
+      ctx.restore();
+    }
+
+    // Spinning Golden Risk Coin collectible
+    function drawCoin(nowSec) {
+      if (!coin || screenMode !== 'playing') return;
+      const sy = toScreenY(coin.y) + Math.sin(coin.phase) * 4;
+      const spinW = Math.max(0.28, Math.abs(Math.cos(coin.phase * 0.9)));
+      ctx.save();
+      ctx.translate(coin.x, sy);
+      ctx.fillStyle = 'rgba(250, 204, 21, 0.25)';
+      ctx.beginPath(); ctx.arc(0, 0, coin.r + 6 + Math.sin(nowSec * 6) * 2, 0, Math.PI * 2); ctx.fill();
+      ctx.scale(spinW, 1);
+      ctx.fillStyle = '#facc15';
+      ctx.beginPath(); ctx.arc(0, 0, coin.r, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = 2; ctx.strokeStyle = '#a16207'; ctx.stroke();
+      ctx.fillStyle = '#fef9c3';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('★', 0, 1);
+      ctx.restore();
+      ctx.save();
+      ctx.font = 'bold 10px ui-monospace, monospace';
+      ctx.fillStyle = '#fde047';
+      ctx.textAlign = 'center';
+      ctx.fillText(`+${COIN_BONUS}`, coin.x, sy - coin.r - 7);
+      ctx.restore();
+    }
+
     function drawStarTopper(cx, cy, r, color) {
       ctx.save(); ctx.fillStyle = color; ctx.shadowColor = color; ctx.shadowBlur = 16; ctx.beginPath();
       for (let i = 0; i < 10; i++) {
@@ -3071,6 +3841,11 @@
       if (shake > 0) { const mag = shake * 22; ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag); }
       drawBackground(nowSec);
 
+      // Ghost Race Replay silhouette behind active tower
+      if (screenMode === 'playing' || screenMode === 'ready' || screenMode === 'paused' || screenMode === 'countdown') {
+        drawGhostTower();
+      }
+
       // Apply real Leaning Tower rotation around lower visible pivot
       const angle = getTowerAngleRad();
       const pivot = getTowerPivot();
@@ -3096,6 +3871,7 @@
       if (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown') {
         drawShieldDome();
         drawCenterGuides();
+        drawCoin(nowSec);
       }
 
       // Golden Fever trail behind moving slab
@@ -3147,6 +3923,17 @@
       update(dt);
       draw(now);
       requestAnimationFrame(loop);
+    }
+
+    // Dismiss branded splash screen after ~1.35s or immediately on tap
+    if (splashScreen) {
+      const hideSplash = () => {
+        if (splashScreen.classList.contains('fade-out')) return;
+        splashScreen.classList.add('fade-out');
+        setTimeout(() => { splashScreen.style.display = 'none'; }, 420);
+      };
+      const splashTimer = setTimeout(hideSplash, 1350);
+      splashScreen.addEventListener('pointerdown', () => { clearTimeout(splashTimer); hideSplash(); });
     }
 
     buildThemeButtons();
