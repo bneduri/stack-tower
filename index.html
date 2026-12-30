@@ -940,6 +940,103 @@
       background: linear-gradient(90deg, #ef4444, #facc15, #22c55e);
       transition: width 0.12s linear;
     }
+
+    /* Clean Home Hub & Separate Sub-Pages */
+    .hub-summary {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      text-align: center;
+    }
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .hub-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.72);
+      color: #f8fafc;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .hub-tile:active { transform: scale(0.97); }
+    .hub-tile:hover { border-color: rgba(125, 211, 252, 0.55); background: rgba(30, 41, 59, 0.9); }
+    .hub-tile-icon { font-size: 22px; flex-shrink: 0; }
+    .hub-tile-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .hub-tile-title { font-size: 13px; font-weight: 800; color: #f8fafc; line-height: 1.15; }
+    .hub-tile-sub {
+      font-size: 11px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .settings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(15, 23, 42, 0.58);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .setting-info { display: flex; flex-direction: column; gap: 2px; }
+    .setting-title { font-size: 13px; font-weight: 800; color: #f8fafc; }
+    .setting-desc { font-size: 11px; color: #94a3b8; }
+    .setting-toggle {
+      padding: 7px 12px;
+      min-width: 96px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .setting-toggle.on {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.65);
+      color: #d1fae5;
+    }
+    .subpage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .subpage-back {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      background: rgba(30, 41, 59, 0.8);
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -1054,15 +1151,15 @@
     </div>
   </div>
 
-  <!-- ==================== PAGE 1: SETUP / MENU ==================== -->
+  <!-- ==================== HOME HUB ==================== -->
   <div id="menuScreen" class="screen">
     <div class="panel">
       <div class="brand">
         <h1>STACK TOWER</h1>
-        <p>Pick your difficulty, theme &amp; players</p>
+        <p>Tap • Balance • Beat Your Best</p>
       </div>
 
-      <!-- Daily Challenge & Achievements Quick Bar -->
+      <!-- Daily Challenge & Quick Badges Row -->
       <div class="quick-bar">
         <button id="dailyCardBtn" type="button" class="daily-card">
           <div>
@@ -1077,26 +1174,82 @@
         </button>
       </div>
 
-      <!-- Coin Wallet & Trail Shop Quick Bar -->
-      <div class="wallet-bar">
-        <span id="walletCoinPill" class="coin-pill">🪙 <span id="walletCoins">0</span></span>
-        <button id="shopOpenBtn" type="button" class="shop-btn">🛒 Trail Shop &amp; Styles</button>
-        <button id="menuMusicBtn" type="button" class="shop-btn" style="flex:0 0 auto;background:rgba(30,41,59,0.85);border-color:rgba(148,163,184,0.35);">🎵 Music</button>
+      <!-- Active Selection Summary -->
+      <div id="hubSummary" class="hub-summary">⚡ Medium • 🌈 Classic • 👥 1P</div>
+
+      <!-- Primary Play Button -->
+      <button id="startBtn" class="btn-primary" type="button" style="padding:14px 18px;font-size:16px;">▶ Play Game</button>
+
+      <!-- Dedicated Sub-Pages Navigation Grid -->
+      <div class="hub-grid">
+        <button id="themesOpenBtn" type="button" class="hub-tile">
+          <span class="hub-tile-icon">🎨</span>
+          <span class="hub-tile-body">
+            <span class="hub-tile-title">Themes</span>
+            <span id="hubThemeSub" class="hub-tile-sub">Classic</span>
+          </span>
+        </button>
+        <button id="playSetupOpenBtn" type="button" class="hub-tile">
+          <span class="hub-tile-icon">👥</span>
+          <span class="hub-tile-body">
+            <span class="hub-tile-title">Mode &amp; Players</span>
+            <span id="hubModeSub" class="hub-tile-sub">Medium • 1P</span>
+          </span>
+        </button>
+        <button id="settingsOpenBtn" type="button" class="hub-tile">
+          <span class="hub-tile-icon">🔊</span>
+          <span class="hub-tile-body">
+            <span class="hub-tile-title">Sound &amp; Settings</span>
+            <span id="hubSettingsSub" class="hub-tile-sub">SFX ON • Music OFF</span>
+          </span>
+        </button>
+        <button id="shopOpenBtn" type="button" class="hub-tile">
+          <span class="hub-tile-icon">🛒</span>
+          <span class="hub-tile-body">
+            <span class="hub-tile-title">Trail Shop</span>
+            <span id="hubShopSub" class="hub-tile-sub">🪙 <span id="walletCoins">0</span> coins</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DEDICATED PAGE: THEMES ==================== -->
+  <div id="themesScreen" class="screen hidden">
+    <div class="panel">
+      <div class="subpage-head">
+        <button id="themesCloseBtn" type="button" class="subpage-back">← Home</button>
+        <span id="themeNameLabel" style="font-size:13px;font-weight:800;color:#fde047;">Classic</span>
+      </div>
+      <div class="brand" style="margin-bottom:4px;">
+        <h1 style="font-size:22px;">🎨 Themes</h1>
+        <p>Pick your tower style &amp; sky world</p>
+      </div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <button id="themesDoneBtn" class="btn-primary" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- ==================== DEDICATED PAGE: MODE & PLAYERS ==================== -->
+  <div id="playSetupScreen" class="screen hidden">
+    <div class="panel">
+      <div class="subpage-head">
+        <button id="playSetupCloseBtn" type="button" class="subpage-back">← Home</button>
+        <span id="diffTag" style="font-size:12px;font-weight:800;color:#fbbf24;">Balanced</span>
+      </div>
+      <div class="brand" style="margin-bottom:4px;">
+        <h1 style="font-size:22px;">👥 Mode &amp; Players</h1>
+        <p>Choose difficulty &amp; pass-and-play names</p>
       </div>
 
       <div class="section">
-        <div class="section-label"><span>Difficulty</span><span id="diffTag" style="color:#fbbf24;">Balanced</span></div>
+        <div class="section-label"><span>Difficulty</span><span>Separate Bests</span></div>
         <div class="pill-row cols-3">
           <button type="button" class="diff-btn diff-easy" data-diff="easy">Easy</button>
           <button type="button" class="diff-btn diff-medium active" data-diff="medium">Medium</button>
           <button type="button" class="diff-btn diff-hard" data-diff="hard">Hard</button>
         </div>
         <div id="diffInfo" class="diff-info">3 lives • Balanced pace • All traps active</div>
-      </div>
-
-      <div class="section">
-        <div class="section-label"><span>Tower Theme</span><span id="themeNameLabel">Classic</span></div>
-        <div class="theme-grid" id="themeGrid"></div>
       </div>
 
       <div class="section">
@@ -1110,20 +1263,69 @@
         <div id="playersList" class="players-list"></div>
       </div>
 
-      <div class="toggle-row">
-        <button id="menuLeanBtn" type="button">⚖️ Lean: ON</button>
-        <button id="menuTrapsBtn" type="button">⚠️ Traps: ON</button>
-        <button id="menuSoundBtn" type="button">🔊 Sound: ON</button>
-        <button id="menuHapticsBtn" type="button">📳 Vib: ON</button>
-      </div>
+      <button id="playSetupDoneBtn" class="btn-primary" type="button">Done</button>
+    </div>
+  </div>
 
-      <button id="startBtn" class="btn-primary" type="button">Start Game</button>
+  <!-- ==================== DEDICATED PAGE: SOUND & SETTINGS ==================== -->
+  <div id="settingsScreen" class="screen hidden">
+    <div class="panel">
+      <div class="subpage-head">
+        <button id="settingsCloseBtn" type="button" class="subpage-back">← Home</button>
+        <span style="font-size:11px;font-weight:700;color:#94a3b8;">Auto-saved</span>
+      </div>
+      <div class="brand" style="margin-bottom:4px;">
+        <h1 style="font-size:22px;">🔊 Sound &amp; Settings</h1>
+        <p>Customize audio, vibration &amp; gameplay</p>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Sound Effects</span>
+            <span class="setting-desc">Drop, perfect, coin &amp; power-up chimes</span>
+          </div>
+          <button id="menuSoundBtn" class="setting-toggle" type="button">🔊 ON</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Background Music</span>
+            <span class="setting-desc">Gentle offline synth loop during play</span>
+          </div>
+          <button id="menuMusicBtn" class="setting-toggle" type="button">🔇 OFF</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Vibration</span>
+            <span class="setting-desc">Haptic feedback on drops &amp; hazards</span>
+          </div>
+          <button id="menuHapticsBtn" class="setting-toggle" type="button">📳 ON</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Leaning Tower</span>
+            <span class="setting-desc">Real center-of-gravity balance physics</span>
+          </div>
+          <button id="menuLeanBtn" class="setting-toggle" type="button">⚖️ ON</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Obstacles &amp; Traps</span>
+            <span class="setting-desc">Saw, Bomb, Speed-Shift, Wind &amp; Meteors</span>
+          </div>
+          <button id="menuTrapsBtn" class="setting-toggle" type="button">⚠️ ON</button>
+        </div>
+      </div>
+      <button id="settingsDoneBtn" class="btn-primary" type="button">Done</button>
     </div>
   </div>
 
   <!-- ==================== TRAIL SHOP MODAL ==================== -->
   <div id="shopScreen" class="screen hidden">
     <div class="panel">
+      <div class="subpage-head">
+        <button id="shopBackBtn" type="button" class="subpage-back">← Home</button>
+        <span style="font-size:11px;font-weight:700;color:#fde047;">Free In-Game</span>
+      </div>
       <div class="brand">
         <h1 style="font-size:22px;">🛒 Trail Shop</h1>
         <p id="shopBalanceText">Spend earned coins • No real money!</p>
@@ -1136,6 +1338,10 @@
   <!-- ==================== ACHIEVEMENTS / BADGES & CAREER MODAL ==================== -->
   <div id="badgesScreen" class="screen hidden">
     <div class="panel">
+      <div class="subpage-head">
+        <button id="badgesBackBtn" type="button" class="subpage-back">← Home</button>
+        <span style="font-size:11px;font-weight:700;color:#93c5fd;">Lifetime</span>
+      </div>
       <div class="brand">
         <h1 style="font-size:22px;">🏆 Achievements</h1>
         <p id="badgesSummary">0 of 11 unlocked • Unlock bonus themes!</p>
@@ -1147,7 +1353,7 @@
         <div><div id="carCoins" class="career-val">0</div><div class="career-lbl">Coins</div></div>
       </div>
       <div id="badgesGrid" class="badges-grid"></div>
-      <button id="badgesCloseBtn" class="btn-primary" type="button">Back</button>
+      <button id="badgesCloseBtn" class="btn-primary" type="button">Done</button>
     </div>
   </div>
 
@@ -1213,7 +1419,7 @@
         <button id="rateBtn" class="btn-rate hidden" type="button">⭐ Enjoying? Rate on Play Store</button>
         <div class="result-actions-row">
           <button id="changeThemeBtn" class="btn-secondary" type="button">Change Theme</button>
-          <button id="backMenuBtn" class="btn-secondary" type="button">Setup / Players</button>
+          <button id="backMenuBtn" class="btn-secondary" type="button">Home Menu</button>
         </div>
       </div>
     </div>
@@ -1448,9 +1654,28 @@
     const shopScreen = document.getElementById('shopScreen');
     const shopOpenBtn = document.getElementById('shopOpenBtn');
     const shopCloseBtn = document.getElementById('shopCloseBtn');
+    const shopBackBtn = document.getElementById('shopBackBtn');
     const shopGrid = document.getElementById('shopGrid');
     const shopBalanceText = document.getElementById('shopBalanceText');
     const walletCoins = document.getElementById('walletCoins');
+    const themesScreen = document.getElementById('themesScreen');
+    const themesOpenBtn = document.getElementById('themesOpenBtn');
+    const themesCloseBtn = document.getElementById('themesCloseBtn');
+    const themesDoneBtn = document.getElementById('themesDoneBtn');
+    const playSetupScreen = document.getElementById('playSetupScreen');
+    const playSetupOpenBtn = document.getElementById('playSetupOpenBtn');
+    const playSetupCloseBtn = document.getElementById('playSetupCloseBtn');
+    const playSetupDoneBtn = document.getElementById('playSetupDoneBtn');
+    const settingsScreen = document.getElementById('settingsScreen');
+    const settingsOpenBtn = document.getElementById('settingsOpenBtn');
+    const settingsCloseBtn = document.getElementById('settingsCloseBtn');
+    const settingsDoneBtn = document.getElementById('settingsDoneBtn');
+    const badgesBackBtn = document.getElementById('badgesBackBtn');
+    const hubSummary = document.getElementById('hubSummary');
+    const hubThemeSub = document.getElementById('hubThemeSub');
+    const hubModeSub = document.getElementById('hubModeSub');
+    const hubSettingsSub = document.getElementById('hubSettingsSub');
+    const hubShopSub = document.getElementById('hubShopSub');
     const reviveScreen = document.getElementById('reviveScreen');
     const reviveTimerNum = document.getElementById('reviveTimerNum');
     const reviveFill = document.getElementById('reviveFill');
@@ -2194,29 +2419,45 @@
       startMatch(true);
     });
 
-    badgesOpenBtn.addEventListener('click', () => {
-      renderBadgesModal();
-      menuScreen.classList.add('hidden');
-      badgesScreen.classList.remove('hidden');
-    });
+    function hideAllSubPages() {
+      [themesScreen, playSetupScreen, settingsScreen, shopScreen, badgesScreen].forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
+    }
 
-    badgesCloseBtn.addEventListener('click', () => {
-      badgesScreen.classList.add('hidden');
+    function openSubPage(targetScreen) {
+      hideAllSubPages();
+      menuScreen.classList.add('hidden');
+      resultsScreen.classList.add('hidden');
+      if (targetScreen) targetScreen.classList.remove('hidden');
+    }
+
+    function returnToHome() {
+      hideAllSubPages();
+      resultsScreen.classList.add('hidden');
       menuScreen.classList.remove('hidden');
       syncMenuUI();
-    });
+    }
 
-    shopOpenBtn.addEventListener('click', () => {
-      renderShopModal();
-      menuScreen.classList.add('hidden');
-      shopScreen.classList.remove('hidden');
-    });
+    badgesOpenBtn.addEventListener('click', () => { renderBadgesModal(); openSubPage(badgesScreen); });
+    badgesCloseBtn.addEventListener('click', returnToHome);
+    if (badgesBackBtn) badgesBackBtn.addEventListener('click', returnToHome);
 
-    shopCloseBtn.addEventListener('click', () => {
-      shopScreen.classList.add('hidden');
-      menuScreen.classList.remove('hidden');
-      syncMenuUI();
-    });
+    shopOpenBtn.addEventListener('click', () => { renderShopModal(); openSubPage(shopScreen); });
+    shopCloseBtn.addEventListener('click', returnToHome);
+    if (shopBackBtn) shopBackBtn.addEventListener('click', returnToHome);
+
+    if (themesOpenBtn) themesOpenBtn.addEventListener('click', () => { buildThemeButtons(); openSubPage(themesScreen); });
+    if (themesCloseBtn) themesCloseBtn.addEventListener('click', returnToHome);
+    if (themesDoneBtn) themesDoneBtn.addEventListener('click', returnToHome);
+
+    if (playSetupOpenBtn) playSetupOpenBtn.addEventListener('click', () => { buildPlayerInputs(); syncMenuUI(); openSubPage(playSetupScreen); });
+    if (playSetupCloseBtn) playSetupCloseBtn.addEventListener('click', returnToHome);
+    if (playSetupDoneBtn) playSetupDoneBtn.addEventListener('click', returnToHome);
+
+    if (settingsOpenBtn) settingsOpenBtn.addEventListener('click', () => { syncMenuUI(); openSubPage(settingsScreen); });
+    if (settingsCloseBtn) settingsCloseBtn.addEventListener('click', returnToHome);
+    if (settingsDoneBtn) settingsDoneBtn.addEventListener('click', returnToHome);
 
     shareScoreBtn.addEventListener('click', shareScoreCard);
 
@@ -2275,16 +2516,37 @@
       });
       playerCountLabel.textContent = prefs.playerCount === 1 ? '1 Player' : `${prefs.playerCount} Players`;
 
-      menuLeanBtn.textContent = prefs.lean ? '⚖️ Lean: ON' : '📏 Lean: OFF';
+      menuLeanBtn.textContent = prefs.lean ? '⚖️ ON' : '📏 OFF';
+      menuLeanBtn.classList.toggle('on', !!prefs.lean);
       pauseLeanBtn.textContent = prefs.lean ? '⚖️ Lean: ON' : '📏 Lean: OFF';
-      menuTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
+
+      menuTrapsBtn.textContent = prefs.traps ? '⚠️ ON' : '🛡️ OFF';
+      menuTrapsBtn.classList.toggle('on', !!prefs.traps);
       pauseTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
-      menuSoundBtn.textContent = prefs.sound ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+
+      menuSoundBtn.textContent = prefs.sound ? '🔊 ON' : '🔇 OFF';
+      menuSoundBtn.classList.toggle('on', !!prefs.sound);
       hudSoundBtn.textContent = prefs.sound ? '🔊' : '🔇';
-      menuHapticsBtn.textContent = prefs.haptics ? '📳 Vib: ON' : '📴 Vib: OFF';
+
+      menuHapticsBtn.textContent = prefs.haptics ? '📳 ON' : '📴 OFF';
+      menuHapticsBtn.classList.toggle('on', !!prefs.haptics);
       pauseHapticsBtn.textContent = prefs.haptics ? '📳 Vib: ON' : '📴 Vib: OFF';
-      if (menuMusicBtn) menuMusicBtn.textContent = prefs.music ? '🎵 ON' : '🔇 Music';
+
+      if (menuMusicBtn) {
+        menuMusicBtn.textContent = prefs.music ? '🎵 ON' : '🔇 OFF';
+        menuMusicBtn.classList.toggle('on', !!prefs.music);
+      }
       if (pauseMusicBtn) pauseMusicBtn.textContent = prefs.music ? '🎵 Music: ON' : '🔇 Music: OFF';
+
+      // Live Home Hub summary & tile sub-labels
+      if (hubSummary) hubSummary.textContent = `⚡ ${d.label}  •  ${th.icon} ${th.name}  •  👥 ${prefs.playerCount}P`;
+      if (hubThemeSub) hubThemeSub.textContent = `${th.icon} ${th.name}`;
+      if (hubModeSub) hubModeSub.textContent = `${d.label} • ${prefs.playerCount}P`;
+      if (hubSettingsSub) hubSettingsSub.textContent = `SFX ${prefs.sound ? 'ON' : 'OFF'} • Music ${prefs.music ? 'ON' : 'OFF'}`;
+      if (hubShopSub) {
+        const curTrail = (TRAILS.find((t) => t.id === (prefs.trail || 'default')) || TRAILS[0]).name;
+        hubShopSub.textContent = `${curTrail} • 🪙 ${meta.coins || 0}`;
+      }
     }
 
     document.querySelectorAll('.diff-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -2530,7 +2792,7 @@
       lastToppled = false;
       menuScreen.classList.remove('hidden');
       badgesScreen.classList.add('hidden');
-      if (shopScreen) shopScreen.classList.add('hidden');
+      hideAllSubPages();
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.add('hidden');
@@ -2653,7 +2915,7 @@
 
       menuScreen.classList.add('hidden');
       badgesScreen.classList.add('hidden');
-      if (shopScreen) shopScreen.classList.add('hidden');
+      hideAllSubPages();
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.remove('hidden');
@@ -2933,7 +3195,7 @@
     startBtn.addEventListener('click', startMatch);
     nextPlayerBtn.addEventListener('click', () => { currentPlayerIdx += 1; prepareTurn(); });
     playAgainBtn.addEventListener('click', () => { currentPlayerIdx = 0; turnResults = []; pendingPrank = null; activePrank = null; matchBestGhost = null; prepareTurn(); });
-    changeThemeBtn.addEventListener('click', showMenu);
+    changeThemeBtn.addEventListener('click', () => { buildThemeButtons(); openSubPage(themesScreen); });
     backMenuBtn.addEventListener('click', showMenu);
 
     // -------------------------------------------------------------------------
