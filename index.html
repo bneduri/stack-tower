@@ -778,6 +778,168 @@
       padding: 10px 14px;
       border-radius: 12px;
     }
+
+    /* Magnet Assist Aura Frame */
+    #magnetFrame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      box-shadow: inset 0 0 0 3px rgba(52, 211, 153, 0.78), inset 0 0 42px rgba(16, 185, 129, 0.3);
+      animation: pulseMagnet 0.9s ease-in-out infinite alternate;
+    }
+    @keyframes pulseMagnet {
+      from { opacity: 0.6; }
+      to { opacity: 1; }
+    }
+
+    /* Coin Wallet & Shop Quick Bar */
+    .wallet-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: -2px;
+    }
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .shop-btn {
+      flex: 1;
+      padding: 7px 12px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+      border: 1px solid rgba(216, 180, 254, 0.42);
+      color: #f3e8ff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .shop-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .shop-card.equipped {
+      border-color: #34d399;
+      background: rgba(16, 185, 129, 0.14);
+    }
+    .shop-swatch {
+      width: 68px;
+      height: 14px;
+      border-radius: 6px;
+    }
+    .shop-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+    .shop-action {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #f8fafc;
+    }
+    .shop-action.buy {
+      background: rgba(250, 204, 21, 0.2);
+      border-color: rgba(250, 204, 21, 0.55);
+      color: #fef08a;
+    }
+    .shop-action.equipped {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: #34d399;
+      color: #d1fae5;
+    }
+
+    /* Career Profile Strip inside Achievements Modal */
+    .career-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .career-val {
+      font-size: 15px;
+      font-weight: 900;
+      color: #93c5fd;
+    }
+    .career-lbl {
+      font-size: 9px;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* 3-Star Run Rating on Results Screen */
+    .star-rating {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 22px;
+    }
+    .star-icon {
+      opacity: 0.22;
+      filter: grayscale(1);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .star-icon.lit {
+      opacity: 1;
+      filter: none;
+      animation: popIn 0.35s ease;
+    }
+
+    /* Second Chance Revive Overlay */
+    .revive-timer {
+      font-size: 40px;
+      font-weight: 900;
+      color: #fde047;
+      text-align: center;
+      font-family: ui-monospace, monospace;
+      line-height: 1;
+    }
+    .revive-bar {
+      width: 100%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .revive-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #ef4444, #facc15, #22c55e);
+      transition: width 0.12s linear;
+    }
   </style>
 </head>
 <body>
@@ -798,6 +960,7 @@
   <canvas id="game"></canvas>
   <div id="feverFrame" class="hidden"></div>
   <div id="slowFrame" class="hidden"></div>
+  <div id="magnetFrame" class="hidden"></div>
 
   <!-- Active gameplay HUD -->
   <div id="hudOverlay" class="hidden">
@@ -857,6 +1020,20 @@
     <div id="countdownNum">3</div>
   </div>
 
+  <!-- Second Chance Revive overlay (once per run if player has 25+ coins) -->
+  <div id="reviveScreen" class="screen hidden">
+    <div class="panel compact">
+      <div class="brand">
+        <h1 style="font-size:22px;">💫 SECOND CHANCE!</h1>
+        <p id="reviveSub">Keep your tower alive with +1 ❤️ &amp; 🛡️ Shield</p>
+      </div>
+      <div id="reviveTimerNum" class="revive-timer">5</div>
+      <div class="revive-bar"><div id="reviveFill" class="revive-fill"></div></div>
+      <button id="reviveAcceptBtn" class="btn-primary" type="button">Revive (25 🪙)</button>
+      <button id="reviveSkipBtn" class="btn-secondary" type="button">Skip → Results</button>
+    </div>
+  </div>
+
   <!-- Pause overlay -->
   <div id="pauseScreen" class="screen hidden">
     <div class="panel compact">
@@ -869,7 +1046,10 @@
         <button id="pauseTrapsBtn" type="button">⚠️ Traps</button>
         <button id="pauseHapticsBtn" type="button">📳 Vibrate</button>
       </div>
-      <button id="pauseLeanBtn" class="btn-secondary" type="button">⚖️ Lean Mode: ON</button>
+      <div class="toggle-row" style="grid-template-columns:1fr 1fr;">
+        <button id="pauseLeanBtn" type="button">⚖️ Lean: ON</button>
+        <button id="pauseMusicBtn" type="button">🎵 Music: OFF</button>
+      </div>
       <button id="pauseMenuBtn" class="btn-secondary" type="button">Back to Menu</button>
     </div>
   </div>
@@ -891,10 +1071,17 @@
           </div>
           <span id="streakPill" class="streak-pill">🔥 0d</span>
         </button>
-        <button id="badgesOpenBtn" type="button" class="badges-btn" title="View achievements">
+        <button id="badgesOpenBtn" type="button" class="badges-btn" title="View achievements &amp; stats">
           <span style="font-size:17px;">🏆</span>
-          <span id="badgesCountText">0/8</span>
+          <span id="badgesCountText">0/11</span>
         </button>
+      </div>
+
+      <!-- Coin Wallet & Trail Shop Quick Bar -->
+      <div class="wallet-bar">
+        <span id="walletCoinPill" class="coin-pill">🪙 <span id="walletCoins">0</span></span>
+        <button id="shopOpenBtn" type="button" class="shop-btn">🛒 Trail Shop &amp; Styles</button>
+        <button id="menuMusicBtn" type="button" class="shop-btn" style="flex:0 0 auto;background:rgba(30,41,59,0.85);border-color:rgba(148,163,184,0.35);">🎵 Music</button>
       </div>
 
       <div class="section">
@@ -934,12 +1121,30 @@
     </div>
   </div>
 
-  <!-- ==================== ACHIEVEMENTS / BADGES MODAL ==================== -->
+  <!-- ==================== TRAIL SHOP MODAL ==================== -->
+  <div id="shopScreen" class="screen hidden">
+    <div class="panel">
+      <div class="brand">
+        <h1 style="font-size:22px;">🛒 Trail Shop</h1>
+        <p id="shopBalanceText">Spend earned coins • No real money!</p>
+      </div>
+      <div id="shopGrid" class="shop-grid"></div>
+      <button id="shopCloseBtn" class="btn-primary" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- ==================== ACHIEVEMENTS / BADGES & CAREER MODAL ==================== -->
   <div id="badgesScreen" class="screen hidden">
     <div class="panel">
       <div class="brand">
         <h1 style="font-size:22px;">🏆 Achievements</h1>
-        <p id="badgesSummary">0 of 8 unlocked • Unlock bonus themes!</p>
+        <p id="badgesSummary">0 of 11 unlocked • Unlock bonus themes!</p>
+      </div>
+      <div id="careerStrip" class="career-strip">
+        <div><div id="carGames" class="career-val">0</div><div class="career-lbl">Games</div></div>
+        <div><div id="carFloors" class="career-val">0</div><div class="career-lbl">Floors</div></div>
+        <div><div id="carPerfects" class="career-val">0</div><div class="career-lbl">Perfects</div></div>
+        <div><div id="carCoins" class="career-val">0</div><div class="career-lbl">Coins</div></div>
       </div>
       <div id="badgesGrid" class="badges-grid"></div>
       <button id="badgesCloseBtn" class="btn-primary" type="button">Back</button>
@@ -956,6 +1161,11 @@
         <div id="resBadge" class="result-badge">Game Over</div>
         <h2 id="resTitle" class="result-title">Player 1</h2>
         <div id="resMeta" class="result-meta">Classic • Medium</div>
+        <div id="resStars" class="star-rating">
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+          <span class="star-icon">⭐</span>
+        </div>
       </div>
 
       <div class="stat-grid">
@@ -1162,17 +1372,44 @@
           { name: 'Final Over!',    top: [9, 14, 34],     bot: [22, 101, 52],   stars: 0.95, clouds: 0.0 },
         ],
       },
+      temple: {
+        id: 'temple', name: 'Gold Temple', icon: '🛕', dot: 'linear-gradient(135deg,#f59e0b,#fef3c7)', weather: 'bokeh',
+        zones: [
+          { name: 'Sacred Sunrise', top: [120, 53, 15],   bot: [253, 230, 138], stars: 0.15, clouds: 0.35 },
+          { name: 'Golden Pool',    top: [146, 64, 14],   bot: [217, 119, 6],   stars: 0.45, clouds: 0.2 },
+          { name: 'Evening Aarti',  top: [30, 27, 75],    bot: [180, 83, 9],    stars: 0.9, clouds: 0.0 },
+        ],
+      },
+      ocean: {
+        id: 'ocean', name: 'Deep Ocean', icon: '🌊', dot: 'linear-gradient(135deg,#0ea5e9,#0d9488)', weather: 'bubbles',
+        zones: [
+          { name: 'Coral Reef',     top: [14, 165, 233],  bot: [15, 118, 110],  stars: 0.0, clouds: 0.0 },
+          { name: 'Twilight Zone',  top: [3, 105, 161],   bot: [17, 94, 89],    stars: 0.2, clouds: 0.0 },
+          { name: 'Abyssal Trench', top: [8, 47, 73],     bot: [4, 47, 46],     stars: 0.65, clouds: 0.0 },
+        ],
+      },
     };
 
+    const TRAILS = [
+      { id: 'default', name: 'Classic',    cost: 0,  swatch: 'linear-gradient(90deg,#64748b,#cbd5e1)', colors: ['#93c5fd', '#60a5fa'] },
+      { id: 'ice',     name: 'Glacier',    cost: 20, swatch: 'linear-gradient(90deg,#38bdf8,#e0f2fe)', colors: ['#7dd3fc', '#bae6fd', '#e0f2fe'] },
+      { id: 'sparkle', name: 'Starlight',  cost: 35, swatch: 'linear-gradient(90deg,#fde047,#f472b6)', colors: ['#fde047', '#ffffff', '#f9a8d4'] },
+      { id: 'fire',    name: 'Blaze',      cost: 50, swatch: 'linear-gradient(90deg,#ef4444,#facc15)', colors: ['#ef4444', '#f97316', '#fde047'] },
+      { id: 'rainbow', name: 'Prism',      cost: 75, swatch: 'linear-gradient(90deg,#ec4899,#facc15,#22d3ee,#8b5cf6)', colors: ['#ec4899', '#f97316', '#facc15', '#22d3ee', '#8b5cf6'] },
+    ];
+
     const ACHIEVEMENTS = [
-      { id: 'first_10',    icon: '⭐', name: 'First Steps',    desc: 'Reach a score of 10' },
-      { id: 'perfect_3',   icon: '🎯', name: 'Sharp Eye',      desc: 'Hit 3 perfects in a row' },
-      { id: 'fever',       icon: '🔥', name: 'On Fire!',       desc: 'Enter Fever Mode (5× combo)' },
-      { id: 'rebalance_3', icon: '⚖️', name: 'Tightrope Pro',  desc: 'Rebalance tower 3× in 1 run' },
-      { id: 'shield_save', icon: '🛡️', name: 'Close Call',     desc: 'Block a hazard with Shield' },
-      { id: 'hard_20',     icon: '💎', name: 'Iron Will',      desc: 'Score 20+ on Hard mode' },
-      { id: 'multi_match', icon: '🎉', name: 'Party Champ',    desc: 'Finish a 2+ player match' },
-      { id: 'daily_hero',  icon: '📅', name: 'Daily Hero',     desc: 'Complete a Daily Challenge' },
+      { id: 'first_10',      icon: '⭐', name: 'First Steps',    desc: 'Reach a score of 10' },
+      { id: 'perfect_3',     icon: '🎯', name: 'Sharp Eye',      desc: 'Hit 3 perfects in a row' },
+      { id: 'fever',         icon: '🔥', name: 'On Fire!',       desc: 'Enter Fever Mode (5× combo)' },
+      { id: 'rebalance_3',   icon: '⚖️', name: 'Tightrope Pro',  desc: 'Rebalance tower 3× in 1 run' },
+      { id: 'shield_save',   icon: '🛡️', name: 'Close Call',     desc: 'Block a hazard with Shield' },
+      { id: 'hard_20',       icon: '💎', name: 'Iron Will',      desc: 'Score 20+ on Hard mode' },
+      { id: 'multi_match',   icon: '🎉', name: 'Party Champ',    desc: 'Finish a 2+ player match' },
+      { id: 'daily_hero',    icon: '📅', name: 'Daily Hero',     desc: 'Complete a Daily Challenge' },
+      { id: 'coin_hunter',   icon: '🪙', name: 'Coin Hunter',    desc: 'Earn 10+ coins total' },
+      { id: 'shop_buyer',    icon: '🛒', name: 'Stylist',        desc: 'Unlock a trail in the Shop' },
+      { id: 'revive_clutch', icon: '💫', name: 'Second Wind',    desc: 'Use a Second Chance revive' },
     ];
 
     const ZONE_EVERY = 6;
@@ -1181,8 +1418,11 @@
     const HEART_CHANCE = 0.14;
     const SHIELD_CHANCE = 0.11;
     const SLOWMO_CHANCE = 0.10;
+    const MAGNET_CHANCE = 0.09;
     const SLOWMO_DURATION = 4.5;
+    const MAGNET_DURATION = 6.0;
     const COIN_BONUS = 5;
+    const REVIVE_COST = 25;
     const HOLD_THRESHOLD_MS = 130;
     const GRAVITY = 1300;
     const STORAGE_PREFS = 'stack_tower_prefs_v3';
@@ -1196,6 +1436,7 @@
     const ctx = canvas.getContext('2d');
     const feverFrame = document.getElementById('feverFrame');
     const slowFrame = document.getElementById('slowFrame');
+    const magnetFrame = document.getElementById('magnetFrame');
     const focusWrap = document.getElementById('focusWrap');
     const focusFill = document.getElementById('focusFill');
     const focusTag = document.getElementById('focusTag');
@@ -1204,6 +1445,24 @@
     const sabotageTitle = document.getElementById('sabotageTitle');
     const rateBtn = document.getElementById('rateBtn');
     const menuScreen = document.getElementById('menuScreen');
+    const shopScreen = document.getElementById('shopScreen');
+    const shopOpenBtn = document.getElementById('shopOpenBtn');
+    const shopCloseBtn = document.getElementById('shopCloseBtn');
+    const shopGrid = document.getElementById('shopGrid');
+    const shopBalanceText = document.getElementById('shopBalanceText');
+    const walletCoins = document.getElementById('walletCoins');
+    const reviveScreen = document.getElementById('reviveScreen');
+    const reviveTimerNum = document.getElementById('reviveTimerNum');
+    const reviveFill = document.getElementById('reviveFill');
+    const reviveAcceptBtn = document.getElementById('reviveAcceptBtn');
+    const reviveSkipBtn = document.getElementById('reviveSkipBtn');
+    const resStars = document.getElementById('resStars');
+    const carGames = document.getElementById('carGames');
+    const carFloors = document.getElementById('carFloors');
+    const carPerfects = document.getElementById('carPerfects');
+    const carCoins = document.getElementById('carCoins');
+    const menuMusicBtn = document.getElementById('menuMusicBtn');
+    const pauseMusicBtn = document.getElementById('pauseMusicBtn');
     const badgesScreen = document.getElementById('badgesScreen');
     const badgesGrid = document.getElementById('badgesGrid');
     const badgesSummary = document.getElementById('badgesSummary');
@@ -1295,7 +1554,9 @@
       traps: true,
       lean: true,
       sound: true,
+      music: false,
       haptics: true,
+      trail: 'default',
     }, loadJSON(STORAGE_PREFS, {}));
 
     // Per-player, per-difficulty stats: { "name::easy": { best, last, games } }
@@ -1320,7 +1581,7 @@
       return { prevScore: old.last, bestScore: updated.best, isNewBest: newScore > old.best };
     }
 
-    // Meta progress: badges, global high score, daily challenge streak, first-time guide flag
+    // Meta progress: badges, global high score, daily streak, guide flag, coin wallet & career stats
     const meta = Object.assign({
       badges: {},
       globalBest: 0,
@@ -1328,7 +1589,15 @@
       dailyLastDate: '',
       dailyStreak: 0,
       seenGuide: false,
+      coins: 0,
+      totalCoins: 0,
+      totalGames: 0,
+      totalFloors: 0,
+      totalPerfects: 0,
+      unlockedTrails: { default: true },
     }, loadJSON(STORAGE_META, {}));
+    if (!meta.unlockedTrails) meta.unlockedTrails = { default: true };
+    meta.unlockedTrails.default = true;
 
     function saveMeta() { saveJSON(STORAGE_META, meta); }
 
@@ -1342,7 +1611,7 @@
       const key = todayKey(0);
       let hash = 0;
       for (let i = 0; i < key.length; i++) hash = (hash * 31 + key.charCodeAt(i)) >>> 0;
-      const poolThemes = ['classic', 'eiffel', 'xmas', 'cyber', 'candy', 'diwali', 'cricket'];
+      const poolThemes = ['classic', 'eiffel', 'xmas', 'cyber', 'candy', 'diwali', 'cricket', 'temple', 'ocean'];
       const poolDiffs = ['easy', 'medium', 'hard'];
       const diffId = poolDiffs[hash % poolDiffs.length];
       const themeId = poolThemes[(hash >> 3) % poolThemes.length];
@@ -1395,7 +1664,7 @@
     let height = window.innerHeight;
     let audioCtx = null;
 
-    let screenMode = 'menu'; // 'menu' | 'ready' | 'playing' | 'paused' | 'countdown' | 'toppling' | 'results'
+    let screenMode = 'menu'; // 'menu' | 'ready' | 'playing' | 'paused' | 'countdown' | 'revive' | 'toppling' | 'results'
     let countdownTimer = null;
     let activePlayers = [];
     let currentPlayerIdx = 0;
@@ -1416,13 +1685,24 @@
     let bombTapTimer = null;
     let announced = { saw: false, bomb: false, shift: false, wind: false, meteor: false };
 
-    // Hold-to-Slow-Time ("Focus Ring") + Slow-Mo power-up state
+    // Hold-to-Slow-Time ("Focus Ring") + Slow-Mo + Magnet power-up state
     let focusMeter = 1;
     let isHolding = false;
     let holdStartMs = 0;
     let holdActive = false;
     let holdTimer = null;
     let slowMoTimer = 0;
+    let magnetTimer = 0;
+
+    // Second Chance Revive state (once per run)
+    let usedRevive = false;
+    let reviveTimerId = null;
+    let reviveRemaining = 0;
+    let coinsThisRun = 0;
+
+    // Procedural Web Audio background music state
+    let musicTimerId = null;
+    let musicStep = 0;
 
     // Golden Risk Coin collectible
     let coin = null;
@@ -1587,6 +1867,111 @@
       setTimeout(() => playTone(210, 0.12, 'sawtooth', 0.08), 85);
       setTimeout(() => playTone(330, 0.14, 'square', 0.06), 175);
     };
+    const playMagnetSound = () => {
+      playTone(440, 0.09, 'sine', 0.11);
+      setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.11), 60);
+      setTimeout(() => playTone(880, 0.2, 'sine', 0.12), 130);
+    };
+    const playReviveSound = () => {
+      playTone(392, 0.1, 'triangle', 0.12);
+      setTimeout(() => playTone(523.25, 0.12, 'triangle', 0.12), 80);
+      setTimeout(() => playTone(659.25, 0.14, 'sine', 0.13), 160);
+      setTimeout(() => playTone(1046.5, 0.26, 'sine', 0.14), 240);
+    };
+    const playShopBuySound = () => {
+      playTone(587.33, 0.09, 'sine', 0.12);
+      setTimeout(() => playTone(783.99, 0.12, 'sine', 0.12), 70);
+      setTimeout(() => playTone(1174.66, 0.2, 'triangle', 0.12), 140);
+    };
+
+    // Gentle offline procedural lo-fi arpeggio (zero audio files!)
+    const MUSIC_NOTES = [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23, 329.63, 246.94];
+    function stopMusicLoop() {
+      if (musicTimerId) { clearTimeout(musicTimerId); musicTimerId = null; }
+    }
+    function scheduleMusicTick() {
+      if (!prefs.music || screenMode !== 'playing') {
+        stopMusicLoop();
+        return;
+      }
+      const fever = combo >= FEVER_STREAK;
+      const baseFreq = MUSIC_NOTES[musicStep % MUSIC_NOTES.length];
+      musicStep += 1;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(fever ? baseFreq * 1.25 : baseFreq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.028, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + (fever ? 0.22 : 0.34));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (fever ? 0.24 : 0.36));
+      } catch (_) {}
+      musicTimerId = setTimeout(scheduleMusicTick, fever ? 230 : 340);
+    }
+    function syncMusicLoop() {
+      if (prefs.music && screenMode === 'playing') {
+        if (!musicTimerId) scheduleMusicTick();
+      } else {
+        stopMusicLoop();
+      }
+    }
+
+    function addCoins(amount, countTowardLifetime = true) {
+      if (!amount || amount <= 0) return;
+      meta.coins = (meta.coins || 0) + amount;
+      if (countTowardLifetime) meta.totalCoins = (meta.totalCoins || 0) + amount;
+      saveMeta();
+      if (meta.totalCoins >= 10) unlockBadge('coin_hunter');
+      if (walletCoins) walletCoins.textContent = meta.coins;
+    }
+
+    function renderShopModal() {
+      shopBalanceText.textContent = `🪙 ${meta.coins || 0} coins available • Earned by playing!`;
+      shopGrid.innerHTML = '';
+      for (const tr of TRAILS) {
+        const owned = !!meta.unlockedTrails[tr.id] || tr.cost === 0;
+        const equipped = (prefs.trail || 'default') === tr.id;
+        const card = document.createElement('div');
+        card.className = 'shop-card' + (equipped ? ' equipped' : '');
+        const btnClass = equipped ? 'shop-action equipped' : (owned ? 'shop-action' : 'shop-action buy');
+        const btnLabel = equipped ? '✅ Equipped' : (owned ? 'Equip' : `Buy • ${tr.cost} 🪙`);
+        card.innerHTML = `
+          <div class="shop-swatch" style="background:${tr.swatch};"></div>
+          <div class="shop-name">${tr.name}</div>
+          <button type="button" class="${btnClass}">${btnLabel}</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          if (equipped) return;
+          if (!owned) {
+            if ((meta.coins || 0) < tr.cost) {
+              showToast(`Need ${tr.cost - (meta.coins || 0)} more 🪙! Snag coins in game.`);
+              vibrate(22);
+              return;
+            }
+            meta.coins -= tr.cost;
+            meta.unlockedTrails[tr.id] = true;
+            saveMeta();
+            playShopBuySound();
+            vibrate([18, 18, 32]);
+            showToast(`✨ Unlocked ${tr.name} Trail!`);
+            unlockBadge('shop_buyer');
+          } else {
+            playTone(520, 0.08, 'triangle', 0.08);
+            vibrate(14);
+          }
+          prefs.trail = tr.id;
+          saveJSON(STORAGE_PREFS, prefs);
+          renderShopModal();
+          syncDailyUI();
+        });
+        shopGrid.appendChild(card);
+      }
+    }
 
     // -------------------------------------------------------------------------
     // MENU & TOGGLES
@@ -1620,6 +2005,10 @@
     function renderBadgesModal() {
       const unlockedCount = Object.keys(meta.badges).length;
       badgesSummary.textContent = `${unlockedCount} of ${ACHIEVEMENTS.length} unlocked • High Score: ${meta.globalBest}`;
+      if (carGames) carGames.textContent = meta.totalGames || 0;
+      if (carFloors) carFloors.textContent = meta.totalFloors || 0;
+      if (carPerfects) carPerfects.textContent = meta.totalPerfects || 0;
+      if (carCoins) carCoins.textContent = meta.totalCoins || 0;
       badgesGrid.innerHTML = '';
       for (const a of ACHIEVEMENTS) {
         const ok = Boolean(meta.badges[a.id]);
@@ -1639,6 +2028,7 @@
       dailySub.textContent = `${th.icon} ${th.name} • ${df.label} • Goal ${ch.goal}`;
       streakPill.textContent = `🔥 ${meta.dailyStreak}d`;
       badgesCountText.textContent = `${Object.keys(meta.badges).length}/${ACHIEVEMENTS.length}`;
+      if (walletCoins) walletCoins.textContent = meta.coins || 0;
     }
 
     // Generate crisp shareable PNG score card (720×900) for WhatsApp / Instagram / native share!
@@ -1816,6 +2206,18 @@
       syncMenuUI();
     });
 
+    shopOpenBtn.addEventListener('click', () => {
+      renderShopModal();
+      menuScreen.classList.add('hidden');
+      shopScreen.classList.remove('hidden');
+    });
+
+    shopCloseBtn.addEventListener('click', () => {
+      shopScreen.classList.add('hidden');
+      menuScreen.classList.remove('hidden');
+      syncMenuUI();
+    });
+
     shareScoreBtn.addEventListener('click', shareScoreCard);
 
     if (rateBtn) {
@@ -1874,13 +2276,15 @@
       playerCountLabel.textContent = prefs.playerCount === 1 ? '1 Player' : `${prefs.playerCount} Players`;
 
       menuLeanBtn.textContent = prefs.lean ? '⚖️ Lean: ON' : '📏 Lean: OFF';
-      pauseLeanBtn.textContent = prefs.lean ? '⚖️ Lean Mode: ON' : '📏 Lean Mode: OFF';
+      pauseLeanBtn.textContent = prefs.lean ? '⚖️ Lean: ON' : '📏 Lean: OFF';
       menuTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
       pauseTrapsBtn.textContent = prefs.traps ? '⚠️ Traps: ON' : '🛡️ Traps: OFF';
       menuSoundBtn.textContent = prefs.sound ? '🔊 Sound: ON' : '🔇 Sound: OFF';
       hudSoundBtn.textContent = prefs.sound ? '🔊' : '🔇';
       menuHapticsBtn.textContent = prefs.haptics ? '📳 Vib: ON' : '📴 Vib: OFF';
       pauseHapticsBtn.textContent = prefs.haptics ? '📳 Vib: ON' : '📴 Vib: OFF';
+      if (menuMusicBtn) menuMusicBtn.textContent = prefs.music ? '🎵 ON' : '🔇 Music';
+      if (pauseMusicBtn) pauseMusicBtn.textContent = prefs.music ? '🎵 Music: ON' : '🔇 Music: OFF';
     }
 
     document.querySelectorAll('.diff-btn').forEach((btn) => btn.addEventListener('click', () => {
@@ -1930,6 +2334,14 @@
       syncMenuUI();
     }
 
+    function toggleMusic() {
+      prefs.music = !prefs.music;
+      saveJSON(STORAGE_PREFS, prefs);
+      syncMenuUI();
+      syncMusicLoop();
+      if (prefs.music) showToast('🎵 Synth Music ON!');
+    }
+
     function toggleHaptics() {
       prefs.haptics = !prefs.haptics;
       saveJSON(STORAGE_PREFS, prefs);
@@ -1945,10 +2357,12 @@
     hudSoundBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleSound(); });
     menuHapticsBtn.addEventListener('click', toggleHaptics);
     pauseHapticsBtn.addEventListener('click', toggleHaptics);
+    if (menuMusicBtn) menuMusicBtn.addEventListener('click', toggleMusic);
+    if (pauseMusicBtn) pauseMusicBtn.addEventListener('click', toggleMusic);
     hudMenuBtn.addEventListener('click', (e) => { e.stopPropagation(); showMenu(); });
 
     // -------------------------------------------------------------------------
-    // PAUSE & 3-2-1 RESUME COUNTDOWN
+    // PAUSE, SECOND CHANCE REVIVE & 3-2-1 RESUME COUNTDOWN
     // -------------------------------------------------------------------------
     function clearCountdown() {
       if (countdownTimer) {
@@ -1956,6 +2370,67 @@
         countdownTimer = null;
       }
       countdownOverlay.classList.add('hidden');
+    }
+
+    function clearRevive() {
+      if (reviveTimerId) {
+        clearInterval(reviveTimerId);
+        reviveTimerId = null;
+      }
+      if (reviveScreen) reviveScreen.classList.add('hidden');
+    }
+
+    function offerReviveOrFinish() {
+      if (!usedRevive && (meta.coins || 0) >= REVIVE_COST && floors >= 1) {
+        clearBombTap();
+        clearHold();
+        stopMusicLoop();
+        screenMode = 'revive';
+        reviveRemaining = 50; // 50 ticks × 100ms = 5.0 seconds
+        reviveTimerNum.textContent = '5';
+        reviveFill.style.width = '100%';
+        reviveAcceptBtn.textContent = `Revive (${REVIVE_COST} 🪙) • Have ${meta.coins}`;
+        reviveScreen.classList.remove('hidden');
+        reviveTimerId = setInterval(() => {
+          reviveRemaining -= 1;
+          reviveTimerNum.textContent = String(Math.max(1, Math.ceil(reviveRemaining / 10)));
+          reviveFill.style.width = `${Math.max(0, (reviveRemaining / 50) * 100)}%`;
+          if (reviveRemaining <= 0) {
+            clearRevive();
+            showResultsPage();
+          }
+        }, 100);
+        return;
+      }
+      showResultsPage();
+    }
+
+    if (reviveAcceptBtn) {
+      reviveAcceptBtn.addEventListener('click', () => {
+        if (screenMode !== 'revive') return;
+        clearRevive();
+        if ((meta.coins || 0) < REVIVE_COST) { showResultsPage(); return; }
+        meta.coins -= REVIVE_COST;
+        saveMeta();
+        usedRevive = true;
+        lives = 1;
+        hasShield = true;
+        if (prefs.lean) towerTilt *= 0.45;
+        unlockBadge('revive_clutch');
+        playReviveSound();
+        vibrate([25, 25, 50]);
+        if (walletCoins) walletCoins.textContent = meta.coins;
+        spawnFloatingText(width / 2, (blocks[blocks.length - 1]?.y || 0) + getDiff().blockHeight * 2.2, '💫 REVIVED + SHIELD!', '#fde047', 1.4);
+        screenMode = 'paused';
+        spawnNextBlock(true);
+        resumeWithCountdown();
+      });
+    }
+    if (reviveSkipBtn) {
+      reviveSkipBtn.addEventListener('click', () => {
+        clearRevive();
+        showResultsPage();
+      });
     }
 
     function clearHold() {
@@ -1968,12 +2443,14 @@
       if (screenMode !== 'playing') return;
       clearBombTap();
       clearHold();
+      stopMusicLoop();
       if (current && current.kind === 'bomb') current.pendingBoom = false;
       screenMode = 'paused';
       pauseMeta.textContent = `${activePlayers[currentPlayerIdx] || 'Player 1'} • Score ${score}`;
       pauseScreen.classList.remove('hidden');
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
+      if (magnetFrame) magnetFrame.classList.add('hidden');
       syncMenuUI();
     }
 
@@ -2003,6 +2480,7 @@
           lastTime = performance.now();
           playTone(784, 0.15, 'triangle', 0.11);
           vibrate([18, 20, 28]);
+          syncMusicLoop();
           updateHUD();
         }
       }, 650);
@@ -2028,12 +2506,15 @@
       clearBombTap();
       clearHold();
       clearCountdown();
+      clearRevive();
+      stopMusicLoop();
       screenMode = 'menu';
       current = null;
       meteors = [];
       feverTrail = [];
       coin = null;
       slowMoTimer = 0;
+      magnetTimer = 0;
       pendingPrank = null;
       activePrank = null;
       selectedPrank = null;
@@ -2049,6 +2530,7 @@
       lastToppled = false;
       menuScreen.classList.remove('hidden');
       badgesScreen.classList.add('hidden');
+      if (shopScreen) shopScreen.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.add('hidden');
@@ -2056,6 +2538,7 @@
       readyBanner.classList.add('hidden');
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
+      if (magnetFrame) magnetFrame.classList.add('hidden');
       if (focusWrap) focusWrap.classList.add('hidden');
       syncMenuUI();
       buildShowcaseTower();
@@ -2132,6 +2615,11 @@
       lastWasSpecial = false;
       focusMeter = 1;
       slowMoTimer = 0;
+      magnetTimer = 0;
+      usedRevive = false;
+      coinsThisRun = 0;
+      clearRevive();
+      stopMusicLoop();
       coin = null;
       coinSpawnTimer = 4.2;
       towerTilt = 0;
@@ -2165,6 +2653,7 @@
 
       menuScreen.classList.add('hidden');
       badgesScreen.classList.add('hidden');
+      if (shopScreen) shopScreen.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       resultsScreen.classList.add('hidden');
       hudOverlay.classList.remove('hidden');
@@ -2172,6 +2661,7 @@
       readyBanner.classList.remove('hidden');
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
+      if (magnetFrame) magnetFrame.classList.add('hidden');
 
       if (guideStrip) guideStrip.classList.toggle('hidden', !!meta.seenGuide);
 
@@ -2208,6 +2698,7 @@
         vibrate([45, 30, 60]);
         spawnFloatingText(width / 2, blocks[0].y + getDiff().blockHeight * 2.2, `😈 PRANKED BY ${activePrank.from.toUpperCase()}: ${getPrankLabel(activePrank.type)}!`, '#e879f9', 1.6);
       }
+      syncMusicLoop();
       spawnNextBlock(true);
     }
 
@@ -2215,12 +2706,16 @@
       clearBombTap();
       clearHold();
       clearCountdown();
+      clearRevive();
+      stopMusicLoop();
       screenMode = 'results';
       current = null;
       coin = null;
       slowMoTimer = 0;
+      magnetTimer = 0;
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
+      if (magnetFrame) magnetFrame.classList.add('hidden');
       if (focusWrap) focusWrap.classList.add('hidden');
 
       const d = getDiff();
@@ -2229,6 +2724,26 @@
       const prevGlobalBest = meta.globalBest;
       const prevBadgeCount = Object.keys(meta.badges).length;
       const { prevScore, bestScore, isNewBest } = recordStats(name, prefs.difficulty, score);
+
+      // Career profile stats + end-of-run coin payout
+      meta.totalGames = (meta.totalGames || 0) + 1;
+      meta.totalFloors = (meta.totalFloors || 0) + floors;
+      meta.totalPerfects = (meta.totalPerfects || 0) + perfects;
+      const endBonusCoins = Math.floor(floors / 5);
+      if (endBonusCoins > 0) addCoins(endBonusCoins, true);
+      else saveMeta();
+      coinsThisRun += endBonusCoins;
+
+      // 3-Star mastery rating (1 = finished, 2 = 10+ or beat 50% of best, 3 = new best or 20+ or Fever)
+      let starCount = 1;
+      if (score >= 10 || (bestScore > 0 && score >= Math.ceil(bestScore * 0.55))) starCount = 2;
+      if (isNewBest || score >= 20 || maxCombo >= FEVER_STREAK) starCount = 3;
+      if (resStars) {
+        const icons = resStars.querySelectorAll('.star-icon');
+        icons.forEach((el, i) => {
+          el.classList.toggle('lit', i < starCount);
+        });
+      }
 
       // Save personal best ghost replay (or first replay)
       const gKey = statKey(name, prefs.difficulty);
@@ -2279,6 +2794,10 @@
       resultsScreen.classList.remove('hidden');
 
       if (rateBtn) rateBtn.classList.toggle('hidden', !isNewBest);
+
+      if (coinsThisRun > 0) {
+        setTimeout(() => showToast(`🪙 +${coinsThisRun} coins earned! (Wallet: ${meta.coins})`), 450);
+      }
 
       // 2–4P Sabotage Mode: every 3 Perfects grants a secret prank token for next player!
       sabotageTokens = Math.floor(perfects / 3);
@@ -2496,7 +3015,9 @@
     function triggerTopple(dir) {
       clearBombTap();
       clearHold();
+      stopMusicLoop();
       slowMoTimer = 0;
+      magnetTimer = 0;
       coin = null;
       screenMode = 'toppling';
       lastToppled = true;
@@ -2507,6 +3028,7 @@
       current = null;
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
+      if (magnetFrame) magnetFrame.classList.add('hidden');
       if (focusWrap) focusWrap.classList.add('hidden');
       shake = 0.45;
       hitFlash = 0.35;
@@ -2597,6 +3119,7 @@
       }
 
       if (slowFrame) slowFrame.classList.toggle('hidden', !isSlowVisual);
+      if (magnetFrame) magnetFrame.classList.toggle('hidden', !(magnetTimer > 0 && screenMode === 'playing'));
 
       // Live Focus Ring / Slow-Mo energy bar
       const showFocus = (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown');
@@ -2636,6 +3159,10 @@
         hudHint.textContent = '🛡️ Shield • ';
       } else if (screenMode === 'playing' && current && current.kind === 'slowmo') {
         hudHint.textContent = '🧊 Slow-Mo • ';
+      } else if (screenMode === 'playing' && current && current.kind === 'magnet') {
+        hudHint.textContent = '🧲 Magnet • ';
+      } else if (screenMode === 'playing' && magnetTimer > 0) {
+        hudHint.textContent = `🧲 ${magnetTimer.toFixed(1)}s • `;
       } else if (screenMode === 'playing' && current && current.kind === 'shift' && !current.shifted) {
         hudHint.textContent = '⚡ Shift • ';
       } else if (screenMode === 'playing' && activePrank && activePrank.floorsLeft > 0) {
@@ -2665,7 +3192,7 @@
       const level = prev.level + 1;
       const fromLeft = level % 2 === 1;
 
-      // Decide block kind: normal | heart | shield | slowmo | bomb | shift
+      // Decide block kind: normal | heart | shield | slowmo | magnet | bomb | shift
       let kind = 'normal';
       if (!forceSafe && activePrank && activePrank.type === 'bomb' && activePrank.bombsLeft > 0) {
         kind = 'bomb';
@@ -2677,13 +3204,15 @@
           kind = 'shield';
         } else if (!lastWasSpecial && score >= POWERUP_START_SCORE && slowMoTimer <= 0.5 && Math.random() < SLOWMO_CHANCE) {
           kind = 'slowmo';
+        } else if (!lastWasSpecial && score >= POWERUP_START_SCORE && magnetTimer <= 0.5 && Math.random() < MAGNET_CHANCE) {
+          kind = 'magnet';
         } else if (prefs.traps && !lastWasSpecial && score >= d.bombStart && Math.random() < d.bombChance) {
           kind = 'bomb';
         } else if (prefs.traps && score >= d.shiftStart && Math.random() < d.shiftChance) {
           kind = 'shift';
         }
       }
-      lastWasSpecial = (kind === 'bomb' || kind === 'heart' || kind === 'shield' || kind === 'slowmo');
+      lastWasSpecial = (kind === 'bomb' || kind === 'heart' || kind === 'shield' || kind === 'slowmo' || kind === 'magnet');
 
       let nextW = prev.w;
       if ((prefs.theme === 'xmas' || prefs.theme === 'eiffel') && kind === 'normal' && prev.w > 64) {
@@ -2719,6 +3248,8 @@
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '🛡️ SHIELD PLATE! Grab protection', '#67e8f9', 1.2);
       } else if (kind === 'slowmo') {
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '🧊 SLOW-MO PLATE! 4.5s Chill', '#7dd3fc', 1.2);
+      } else if (kind === 'magnet') {
+        spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '🧲 MAGNET PLATE! Auto-Snap 6s', '#6ee7b7', 1.25);
       } else if (kind === 'shift' && !announced.shift) {
         spawnFloatingText(width / 2, current.y + d.blockHeight + 16, '⚡ SPEED-SHIFT BLOCK!', '#fde047', 1.2);
         announced.shift = true;
@@ -2791,7 +3322,7 @@
       spawnFloatingText(cx, current.y + bh + 18, lives > 0 ? 'BOOM! -1 LIFE' : 'BLOWN UP!', '#fca5a5', 1.0);
       consumePrankFloor();
       updateHUD();
-      if (lives <= 0) showResultsPage();
+      if (lives <= 0) offerReviveOrFinish();
       else spawnNextBlock(true);
     }
 
@@ -2825,7 +3356,7 @@
         scraps.push({ x: current.x, y: current.y, w: current.w, h: current.h, vx: centerDelta > 0 ? 95 : -95, vy: 50, rot: 0, vrot: centerDelta > 0 ? 2.6 : -2.6, level: current.level });
         spawnFloatingText(currCenter, current.y + bh + 14, lives > 0 ? `-1 LIFE (${lives} left)` : 'NO LIVES LEFT!', '#fca5a5', 0.9);
         updateHUD();
-        if (lives <= 0) showResultsPage();
+        if (lives <= 0) offerReviveOrFinish();
         else spawnNextBlock();
         return;
       }
@@ -2848,7 +3379,7 @@
         spawnFloatingText(hitX, current.y + bh + 16, lives > 0 ? 'SAW HIT! -1 LIFE' : 'SHATTERED!', '#fca5a5', 0.95);
         consumePrankFloor();
         updateHUD();
-        if (lives <= 0) showResultsPage();
+        if (lives <= 0) offerReviveOrFinish();
         else spawnNextBlock();
         return;
       }
@@ -2883,6 +3414,12 @@
         vibrate([20, 16, 35]);
         spawnBurst(currCenter, current.y + bh / 2, '#38bdf8', 22);
         spawnFloatingText(currCenter, current.y + bh + 28, `🧊 SLOW-MO ${SLOWMO_DURATION}s!`, '#7dd3fc', 1.25);
+      } else if (current.kind === 'magnet') {
+        magnetTimer = MAGNET_DURATION;
+        playMagnetSound();
+        vibrate([18, 16, 32]);
+        spawnBurst(currCenter, current.y + bh / 2, '#34d399', 24);
+        spawnFloatingText(currCenter, current.y + bh + 28, `🧲 MAGNET ${MAGNET_DURATION}s!`, '#6ee7b7', 1.25);
       }
 
       // Collect Golden Risk Coin if dropped slab overlaps it!
@@ -2892,10 +3429,12 @@
         const nearY = Math.abs(coin.y - (current.y + bh / 2)) <= bh * 2.1;
         if (overlapsX && nearY) {
           coinBonus = COIN_BONUS;
+          coinsThisRun += COIN_BONUS;
+          addCoins(COIN_BONUS, true);
           playCoinSound();
           vibrate([18, 16, 26]);
           spawnBurst(coin.x, coin.y, '#facc15', 22);
-          spawnFloatingText(coin.x, coin.y + 24, `🪙 +${COIN_BONUS} BONUS!`, '#fde047', 1.25);
+          spawnFloatingText(coin.x, coin.y + 24, `🪙 +${COIN_BONUS} COINS & PTS!`, '#fde047', 1.25);
           coin = null;
           coinSpawnTimer = 5.5 + Math.random() * 3;
         }
@@ -2908,12 +3447,18 @@
       let placedX = 0;
       let placedW = overlapW;
 
-      if (Math.abs(centerDelta) <= d.perfectTolerance) {
+      const snapTolerance = d.perfectTolerance * (magnetTimer > 0 ? 2.4 : 1);
+      const magnetSnapped = magnetTimer > 0 && Math.abs(centerDelta) > d.perfectTolerance && Math.abs(centerDelta) <= snapTolerance;
+      if (Math.abs(centerDelta) <= snapTolerance) {
         combo += 1;
         perfects += 1;
         maxCombo = Math.max(maxCombo, combo);
         const nowFever = combo >= FEVER_STREAK;
         pointsEarned = d.perfectScore * (nowFever ? 2 : 1) + coinBonus;
+        if (magnetSnapped) {
+          spawnBurst(prevCenter, current.y + bh / 2, '#34d399', 16);
+          spawnFloatingText(prevCenter, current.y + bh + 30, '🧲 SNAP!', '#6ee7b7', 0.9);
+        }
 
         // Perfect drop refills Focus meter & straightens a leaning tower!
         focusMeter = Math.min(1, focusMeter + 0.35);
@@ -3102,8 +3647,8 @@
       const d = getDiff();
       const th = getTheme();
 
-      // Freeze all gameplay logic while paused or counting down!
-      if (screenMode === 'paused' || screenMode === 'countdown') return;
+      // Freeze all gameplay logic while paused, counting down, or choosing Revive!
+      if (screenMode === 'paused' || screenMode === 'countdown' || screenMode === 'revive') return;
 
       // Dramatic Leaning Tower Topple crash animation -> then open Results page!
       if (screenMode === 'toppling') {
@@ -3124,13 +3669,17 @@
         return;
       }
 
-      // Focus Ring + Slow-Mo Power-Up time scaling
+      // Focus Ring + Slow-Mo + Magnet timers
       let timeScale = 1;
       if (screenMode === 'playing') {
         let hudDirty = false;
         if (slowMoTimer > 0) {
           slowMoTimer = Math.max(0, slowMoTimer - dt);
           timeScale *= 0.45;
+          hudDirty = true;
+        }
+        if (magnetTimer > 0) {
+          magnetTimer = Math.max(0, magnetTimer - dt);
           hudDirty = true;
         }
         if (holdActive) {
@@ -3249,13 +3798,16 @@
           }
         }
 
-        // Golden trail behind moving block during Fever Mode
-        if (isFever()) {
-          feverTrail.push({ x: current.x, y: current.y, w: current.w, h: current.h, alpha: 0.45 });
-          if (feverTrail.length > 6) feverTrail.shift();
+        // Shop Trail / Fever golden trail behind moving block
+        const activeTrailDef = TRAILS.find((t) => t.id === (prefs.trail || 'default')) || TRAILS[0];
+        if (isFever() || activeTrailDef.id !== 'default') {
+          const colList = isFever() ? ['#fde047', '#fb923c'] : activeTrailDef.colors;
+          const col = colList[Math.floor(performance.now() / 65) % colList.length];
+          feverTrail.push({ x: current.x, y: current.y, w: current.w, h: current.h, alpha: isFever() ? 0.45 : 0.36, color: col });
+          if (feverTrail.length > 7) feverTrail.shift();
         }
         for (let i = feverTrail.length - 1; i >= 0; i--) {
-          feverTrail[i].alpha -= dt * 2.2;
+          feverTrail[i].alpha -= dt * 2.1;
           if (feverTrail[i].alpha <= 0) feverTrail.splice(i, 1);
         }
 
@@ -3447,6 +3999,39 @@
         ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
         ctx.fillRect(0, height - 52, width, 2);
         ctx.restore();
+      } else if (th.id === 'temple') {
+        // Golden Sarovar reflecting pool shimmer + twin dome silhouettes
+        const aura = ctx.createRadialGradient(width / 2, height - 24, 15, width / 2, height - 24, width * 0.65);
+        aura.addColorStop(0, 'rgba(251, 191, 36, 0.36)');
+        aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = aura; ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
+        ctx.fillRect(0, height - 54, width, 54);
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.22)';
+        for (let sx = 12; sx < width - 12; sx += 38) {
+          ctx.fillRect(sx, height - 42 + Math.sin(nowSec * 2 + sx) * 2, 22, 3);
+        }
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.28)';
+        ctx.beginPath(); ctx.arc(46, height - 54, 24, Math.PI, 0); ctx.fill();
+        ctx.beginPath(); ctx.arc(width - 46, height - 54, 24, Math.PI, 0); ctx.fill();
+      } else if (th.id === 'ocean') {
+        // Diagonal sunlit caustic shafts + dark coral reef floor
+        ctx.save();
+        for (let i = 0; i < 4; i++) {
+          const rx = width * (0.15 + i * 0.23) + Math.sin(nowSec * 0.8 + i) * 18;
+          const ray = ctx.createLinearGradient(rx, 0, rx - 40, height);
+          ray.addColorStop(0, 'rgba(186, 230, 253, 0.22)');
+          ray.addColorStop(1, 'rgba(186, 230, 253, 0)');
+          ctx.fillStyle = ray;
+          ctx.beginPath(); ctx.moveTo(rx - 18, 0); ctx.lineTo(rx + 22, 0); ctx.lineTo(rx - 20, height); ctx.lineTo(rx - 90, height); ctx.closePath(); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(6, 78, 59, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.quadraticCurveTo(width * 0.22, height - 74, width * 0.48, height - 42);
+        ctx.quadraticCurveTo(width * 0.78, height - 18, width, height - 64);
+        ctx.lineTo(width, height); ctx.closePath(); ctx.fill();
+        ctx.restore();
       }
 
       const cloudAlpha = lerp(zA.clouds, zB.clouds, t);
@@ -3474,6 +4059,36 @@
 
     function drawThemedSlab(dx, dy, w, h, level, nowSec) {
       const thId = prefs.theme;
+      if (thId === 'temple') {
+        // Gleaming gold-plated temple marble with carved ivory arches
+        const grad = ctx.createLinearGradient(dx, dy, dx + w, dy + h);
+        grad.addColorStop(0, level % 2 === 0 ? '#fde68a' : '#fcd34d');
+        grad.addColorStop(0.5, '#f59e0b');
+        grad.addColorStop(1, '#b45309');
+        ctx.fillStyle = grad; ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#78350f'; ctx.fillRect(dx, dy + h - 4, w, 4);
+        ctx.fillStyle = 'rgba(255,251,235,0.65)'; ctx.fillRect(dx, dy, w, 3);
+        ctx.fillStyle = 'rgba(120, 53, 15, 0.35)';
+        for (let sx = dx + 10; sx < dx + w - 12; sx += 20) {
+          ctx.beginPath(); ctx.arc(sx + 4, dy + h - 4, 5, Math.PI, 0); ctx.fill();
+        }
+        return;
+      }
+      if (thId === 'ocean') {
+        // Translucent aqua sea-glass slabs with shimmering foam highlight & coral dots
+        const colors = ['#0ea5e9', '#06b6d4', '#14b8a6', '#0284c7'];
+        ctx.fillStyle = colors[level % colors.length];
+        ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = 'rgba(4, 47, 46, 0.45)';
+        ctx.fillRect(dx, dy + h - 5, w, 5);
+        ctx.fillStyle = 'rgba(224, 242, 254, 0.72)';
+        ctx.fillRect(dx, dy, w, 3);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+        for (let sx = dx + 10; sx < dx + w - 8; sx += 20) {
+          ctx.beginPath(); ctx.arc(sx, dy + h * 0.55 + Math.sin(nowSec * 3 + sx * 0.1) * 1.4, 2.5, 0, Math.PI * 2); ctx.fill();
+        }
+        return;
+      }
       if (thId === 'diwali') {
         // Warm terracotta diya slabs with marigold scalloped dots & flickering golden flames
         ctx.fillStyle = level % 2 === 0 ? '#c2410c' : '#9a3412';
@@ -3665,6 +4280,15 @@
         ctx.strokeRect(dx + 1, dy + 1, w - 2, h - 2);
         ctx.font = 'bold 12px ui-monospace, monospace'; ctx.fillStyle = '#e0f2fe'; ctx.textAlign = 'center';
         ctx.fillText('🧊 SLOW-MO', dx + w / 2, dy + h - 7);
+      } else if (opts.kind === 'magnet') {
+        // Glowing Emerald Magnet Power-Up Plate!
+        const pulse = 0.85 + 0.15 * Math.sin(nowSec * 8);
+        ctx.fillStyle = '#059669'; ctx.fillRect(dx, dy, w, h);
+        ctx.fillStyle = '#065f46'; ctx.fillRect(dx, dy + h - 5, w, 5);
+        ctx.strokeStyle = `rgba(110, 231, 183, ${pulse})`; ctx.lineWidth = 2;
+        ctx.strokeRect(dx + 1, dy + 1, w - 2, h - 2);
+        ctx.font = 'bold 12px ui-monospace, monospace'; ctx.fillStyle = '#ecfdf5'; ctx.textAlign = 'center';
+        ctx.fillText('🧲 MAGNET', dx + w / 2, dy + h - 7);
       } else if (opts.flash) {
         ctx.fillStyle = '#fef08a'; ctx.fillRect(dx, dy, w, h);
         ctx.fillStyle = '#eab308'; ctx.fillRect(dx, dy + h - 5, w, 5);
@@ -3874,10 +4498,11 @@
         drawCoin(nowSec);
       }
 
-      // Golden Fever trail behind moving slab
+      // Shop Trail / Golden Fever trail behind moving slab
       for (const tr of feverTrail) {
         ctx.save();
-        ctx.fillStyle = `rgba(253, 224, 71, ${Math.max(0, tr.alpha * 0.4)})`;
+        ctx.globalAlpha = Math.max(0, tr.alpha * 0.55);
+        ctx.fillStyle = tr.color || '#fde047';
         ctx.fillRect(tr.x, toScreenY(tr.y), tr.w, tr.h);
         ctx.restore();
       }
