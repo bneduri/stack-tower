@@ -1037,6 +1037,192 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    /* Rewards & Quests Quick Bar + Alert Dot */
+    .rewards-bar-btn {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(236, 72, 153, 0.14));
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reward-dot {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 2px solid #0f172a;
+    }
+
+    /* 7-Day Login Streak Calendar */
+    .login-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+    .login-day {
+      padding: 6px 2px;
+      border-radius: 9px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 10px;
+      color: #cbd5e1;
+    }
+    .login-day strong { display: block; font-size: 11px; color: #fde047; margin-top: 2px; }
+    .login-day.claimed { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    .login-day.today { border-color: #facc15; background: rgba(250, 204, 21, 0.2); box-shadow: 0 0 10px rgba(250, 204, 21, 0.35); }
+
+    /* Lucky Spin Wheel */
+    .wheel-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      position: relative;
+      padding: 6px 0;
+    }
+    .wheel-pointer {
+      width: 0; height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 15px solid #fef08a;
+      margin-bottom: -10px;
+      z-index: 2;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5));
+    }
+    #spinCanvas {
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(253, 224, 71, 0.45), 0 8px 20px rgba(0,0,0,0.4);
+      background: #0f172a;
+    }
+
+    /* Daily Quests Cards */
+    .quest-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .quest-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .quest-info { flex: 1; min-width: 0; }
+    .quest-title { font-size: 12px; font-weight: 800; color: #f8fafc; }
+    .quest-bar {
+      width: 100%;
+      height: 5px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .quest-fill { height: 100%; background: linear-gradient(90deg, #38bdf8, #34d399); border-radius: 999px; }
+    .quest-btn {
+      padding: 6px 9px;
+      border-radius: 9px;
+      font-size: 10px;
+      font-weight: 800;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: rgba(30, 41, 59, 0.85);
+      color: #94a3b8;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .quest-btn.ready {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      border-color: #fde047;
+      color: #0f172a;
+    }
+    .quest-btn.done {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+    }
+
+    /* Shop Boosters Row */
+    .booster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .booster-card {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 8px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .booster-card.owned { border-color: #34d399; background: rgba(16, 185, 129, 0.14); }
+    .booster-icon { font-size: 20px; }
+    .booster-name { font-size: 10px; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+    .booster-qty { font-size: 10px; color: #86efac; font-weight: 700; }
+
+    /* Mode Timer & Altitude HUD Chips */
+    .mode-pill-hud {
+      margin-top: 4px;
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      font-family: ui-monospace, monospace;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(250, 204, 21, 0.45);
+      color: #fde047;
+    }
+    .mode-pill-hud.urgent {
+      background: rgba(220, 38, 38, 0.78);
+      border-color: #fca5a5;
+      color: #ffffff;
+    }
+    .pill-mini-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .mini-opt {
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.75);
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-opt.active {
+      background: rgba(56, 189, 248, 0.25);
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    .cols-4-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
   </style>
 </head>
 <body>
@@ -1075,7 +1261,7 @@
     </div>
 
     <div class="hud-bottom">
-      <div class="hud-chip"><span id="hudZone">Classic Sky</span></div>
+      <div class="hud-chip"><span id="hudZone">Classic Sky</span><span style="opacity:0.5;">•</span><span id="hudAlt" style="color:#fde047;font-weight:800;">0m</span></div>
       <div class="hud-chip"><span id="hudHint" class="warn-text"></span><span id="hudSpeed">185 px/s</span></div>
     </div>
   </div>
@@ -1087,6 +1273,7 @@
       <span id="hudBest">BEST (MED) 0</span>
       <span id="hudCombo" class="combo-pill hidden">x2</span>
     </div>
+    <div id="hudModePill" class="mode-pill-hud hidden">⏱️ 60.0s</div>
     <div id="balanceWrap" class="balance-wrap hidden">
       <div class="balance-bar">
         <div class="balance-center"></div>
@@ -1147,6 +1334,7 @@
         <button id="pauseLeanBtn" type="button">⚖️ Lean: ON</button>
         <button id="pauseMusicBtn" type="button">🎵 Music: OFF</button>
       </div>
+      <button id="pauseFinishBtn" class="btn-secondary hidden" type="button">Finish Run &amp; Save Score</button>
       <button id="pauseMenuBtn" class="btn-secondary" type="button">Back to Menu</button>
     </div>
   </div>
@@ -1156,7 +1344,7 @@
     <div class="panel">
       <div class="brand">
         <h1>STACK TOWER</h1>
-        <p>Tap • Balance • Beat Your Best</p>
+        <p id="hubTagline">Tap • Balance • Beat Your Best</p>
       </div>
 
       <!-- Daily Challenge & Quick Badges Row -->
@@ -1173,6 +1361,13 @@
           <span id="badgesCountText">0/11</span>
         </button>
       </div>
+
+      <!-- Daily Rewards, Spin Wheel & Quests Quick Bar -->
+      <button id="rewardsOpenBtn" type="button" class="rewards-bar-btn">
+        <span id="rewardsBtnLabel">🎁 Daily Rewards • Spin • Quests</span>
+        <span id="rewardsStatusTag" style="font-size:11px;color:#fde047;">Open →</span>
+        <span id="rewardDot" class="reward-dot hidden"></span>
+      </button>
 
       <!-- Active Selection Summary -->
       <div id="hubSummary" class="hub-summary">⚡ Medium • 🌈 Classic • 👥 1P</div>
@@ -1239,7 +1434,18 @@
       </div>
       <div class="brand" style="margin-bottom:4px;">
         <h1 style="font-size:22px;">👥 Mode &amp; Players</h1>
-        <p>Choose difficulty &amp; pass-and-play names</p>
+        <p>Game mode, difficulty &amp; pass-and-play names</p>
+      </div>
+
+      <div class="section">
+        <div class="section-label"><span>Game Mode</span><span id="gameModeLabel" style="color:#67e8f9;">Classic</span></div>
+        <div class="cols-4-wrap">
+          <button type="button" class="mini-opt mode-btn active" data-mode="classic">🏰 Classic</button>
+          <button type="button" class="mini-opt mode-btn" data-mode="timeattack">⏱️ 60s Sprint</button>
+          <button type="button" class="mini-opt mode-btn" data-mode="zen">🧘 Zen Chill</button>
+          <button type="button" class="mini-opt mode-btn" data-mode="race">🏁 Race 20</button>
+        </div>
+        <div id="gameModeDesc" class="diff-info" style="margin-top:4px;">Normal lives, traps, leaning &amp; high scores</div>
       </div>
 
       <div class="section">
@@ -1276,7 +1482,7 @@
       </div>
       <div class="brand" style="margin-bottom:4px;">
         <h1 style="font-size:22px;">🔊 Sound &amp; Settings</h1>
-        <p>Customize audio, vibration &amp; gameplay</p>
+        <p>Audio packs, language, battery saver &amp; rules</p>
       </div>
       <div class="settings-list">
         <div class="setting-row">
@@ -1285,6 +1491,19 @@
             <span class="setting-desc">Drop, perfect, coin &amp; power-up chimes</span>
           </div>
           <button id="menuSoundBtn" class="setting-toggle" type="button">🔊 ON</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Sound Pack</span>
+            <span class="setting-desc">Tone style for block landings &amp; chimes</span>
+          </div>
+          <div style="width:165px;">
+            <div class="pill-mini-row" style="margin-top:0;">
+              <button type="button" class="mini-opt spack-btn active" data-pack="arcade">Arcade</button>
+              <button type="button" class="mini-opt spack-btn" data-pack="crystal">Crystal</button>
+              <button type="button" class="mini-opt spack-btn" data-pack="wood">Wood</button>
+            </div>
+          </div>
         </div>
         <div class="setting-row">
           <div class="setting-info">
@@ -1314,12 +1533,35 @@
           </div>
           <button id="menuTrapsBtn" class="setting-toggle" type="button">⚠️ ON</button>
         </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Battery Saver (Low-FX)</span>
+            <span class="setting-desc">Reduced particles &amp; shake for smooth FPS</span>
+          </div>
+          <button id="menuLowFxBtn" class="setting-toggle" type="button">🌿 OFF</button>
+        </div>
+        <div class="setting-row">
+          <div class="setting-info">
+            <span class="setting-title">Language</span>
+            <span class="setting-desc">English / हिंदी / తెలుగు</span>
+          </div>
+          <div style="width:165px;">
+            <div class="pill-mini-row" style="margin-top:0;">
+              <button type="button" class="mini-opt lang-btn active" data-lang="en">EN</button>
+              <button type="button" class="mini-opt lang-btn" data-lang="hi">हिंदी</button>
+              <button type="button" class="mini-opt lang-btn" data-lang="te">తెలుగు</button>
+            </div>
+          </div>
+        </div>
       </div>
-      <button id="settingsDoneBtn" class="btn-primary" type="button">Done</button>
+      <div class="result-actions-row">
+        <button id="settingsDoneBtn" class="btn-primary" type="button" style="flex:1;">Done</button>
+        <button id="resetProgressBtn" class="btn-secondary" type="button" style="flex:0 0 auto;font-size:11px;color:#fca5a5;">Reset</button>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== TRAIL SHOP MODAL ==================== -->
+  <!-- ==================== TRAIL & BOOSTER SHOP MODAL ==================== -->
   <div id="shopScreen" class="screen hidden">
     <div class="panel">
       <div class="subpage-head">
@@ -1327,11 +1569,54 @@
         <span style="font-size:11px;font-weight:700;color:#fde047;">Free In-Game</span>
       </div>
       <div class="brand">
-        <h1 style="font-size:22px;">🛒 Trail Shop</h1>
+        <h1 style="font-size:22px;">🛒 Shop &amp; Boosters</h1>
         <p id="shopBalanceText">Spend earned coins • No real money!</p>
       </div>
-      <div id="shopGrid" class="shop-grid"></div>
+      <div class="section">
+        <div class="section-label"><span>Pre-Run Boosters</span><span>Auto-used next run</span></div>
+        <div id="boosterGrid" class="booster-grid"></div>
+      </div>
+      <div class="section">
+        <div class="section-label"><span>Block Trails</span><span>Permanent</span></div>
+        <div id="shopGrid" class="shop-grid"></div>
+      </div>
       <button id="shopCloseBtn" class="btn-primary" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- ==================== DAILY REWARDS, SPIN & QUESTS PAGE ==================== -->
+  <div id="rewardsScreen" class="screen hidden">
+    <div class="panel">
+      <div class="subpage-head">
+        <button id="rewardsBackBtn" type="button" class="subpage-back">← Home</button>
+        <span id="rewardsCoinLabel" style="font-size:12px;font-weight:800;color:#fde047;">🪙 0</span>
+      </div>
+      <div class="brand" style="margin-bottom:2px;">
+        <h1 style="font-size:22px;">🎁 Daily Rewards</h1>
+        <p>Login bonus, free Lucky Spin &amp; 3 quests</p>
+      </div>
+
+      <div class="section">
+        <div class="section-label"><span>7-Day Login Streak</span><span id="loginStatusTag">Claim!</span></div>
+        <div id="loginGrid" class="login-grid"></div>
+        <button id="claimLoginBtn" class="btn-secondary" type="button" style="margin-top:4px;font-size:12px;">Claim Today's Bonus</button>
+      </div>
+
+      <div class="section">
+        <div class="section-label"><span>Lucky Spin Wheel</span><span id="spinStatusTag">1 Free Spin!</span></div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer"></div>
+          <canvas id="spinCanvas" width="168" height="168"></canvas>
+          <button id="spinBtn" class="btn-primary" type="button" style="padding:8px 20px;font-size:13px;">🎡 Spin Free!</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-label"><span>Today's Quests</span><span id="questResetTag">Resets Daily</span></div>
+        <div id="questList" class="quest-list"></div>
+      </div>
+
+      <button id="rewardsDoneBtn" class="btn-primary" type="button">Done</button>
     </div>
   </div>
 
@@ -1656,8 +1941,32 @@
     const shopCloseBtn = document.getElementById('shopCloseBtn');
     const shopBackBtn = document.getElementById('shopBackBtn');
     const shopGrid = document.getElementById('shopGrid');
+    const boosterGrid = document.getElementById('boosterGrid');
     const shopBalanceText = document.getElementById('shopBalanceText');
     const walletCoins = document.getElementById('walletCoins');
+    const rewardsScreen = document.getElementById('rewardsScreen');
+    const rewardsOpenBtn = document.getElementById('rewardsOpenBtn');
+    const rewardsBackBtn = document.getElementById('rewardsBackBtn');
+    const rewardsDoneBtn = document.getElementById('rewardsDoneBtn');
+    const rewardsCoinLabel = document.getElementById('rewardsCoinLabel');
+    const rewardsBtnLabel = document.getElementById('rewardsBtnLabel');
+    const rewardsStatusTag = document.getElementById('rewardsStatusTag');
+    const rewardDot = document.getElementById('rewardDot');
+    const loginGrid = document.getElementById('loginGrid');
+    const loginStatusTag = document.getElementById('loginStatusTag');
+    const claimLoginBtn = document.getElementById('claimLoginBtn');
+    const spinCanvas = document.getElementById('spinCanvas');
+    const spinBtn = document.getElementById('spinBtn');
+    const spinStatusTag = document.getElementById('spinStatusTag');
+    const questList = document.getElementById('questList');
+    const hudAlt = document.getElementById('hudAlt');
+    const hudModePill = document.getElementById('hudModePill');
+    const pauseFinishBtn = document.getElementById('pauseFinishBtn');
+    const gameModeLabel = document.getElementById('gameModeLabel');
+    const gameModeDesc = document.getElementById('gameModeDesc');
+    const menuLowFxBtn = document.getElementById('menuLowFxBtn');
+    const resetProgressBtn = document.getElementById('resetProgressBtn');
+    const hubTagline = document.getElementById('hubTagline');
     const themesScreen = document.getElementById('themesScreen');
     const themesOpenBtn = document.getElementById('themesOpenBtn');
     const themesCloseBtn = document.getElementById('themesCloseBtn');
@@ -1771,15 +2080,99 @@
     function loadJSON(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch (_) { return fallback; } }
     function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {} }
 
+    const GAME_MODES = {
+      classic:    { id: 'classic',    label: 'Classic',    icon: '🏰', desc: 'Normal lives, traps, leaning & high scores' },
+      timeattack: { id: 'timeattack', label: '60s Sprint', icon: '⏱️', desc: 'Beat the 60s clock! Perfects add +2s • Miss = -3s' },
+      zen:        { id: 'zen',        label: 'Zen Chill',  icon: '🧘', desc: 'No bombs, saws or game over • Pure chill stacking' },
+      race:       { id: 'race',       label: 'Race 20',    icon: '🏁', desc: 'Climb 20 floors as fast as possible!' },
+    };
+
+    const HEIGHT_LANDMARKS = [
+      { m: 15,  name: 'Treehouse' },
+      { m: 26,  name: 'Gateway of India' },
+      { m: 42,  name: 'India Gate' },
+      { m: 73,  name: 'Taj Mahal & Qutub Minar' },
+      { m: 93,  name: 'Statue of Liberty' },
+      { m: 182, name: 'Statue of Unity' },
+      { m: 330, name: 'Eiffel Tower' },
+      { m: 828, name: 'Burj Khalifa' },
+    ];
+
+    const BOOSTERS = [
+      { id: 'shield',      icon: '🛡️', name: 'Start Shield', cost: 15 },
+      { id: 'doubleCoins', icon: '🪙', name: '2× Coins',     cost: 20 },
+      { id: 'extraHeart',  icon: '❤️', name: '+1 Heart',     cost: 25 },
+    ];
+
+    const LOGIN_REWARDS = [5, 8, 12, 15, 20, 30, 50];
+
+    const SPIN_SLICES = [
+      { label: '5 🪙',   color: '#3b82f6', type: 'coins',   val: 5 },
+      { label: '🛡️',    color: '#06b6d4', type: 'booster', val: 'shield' },
+      { label: '10 🪙',  color: '#8b5cf6', type: 'coins',   val: 10 },
+      { label: '2×🪙',   color: '#10b981', type: 'booster', val: 'doubleCoins' },
+      { label: '15 🪙',  color: '#f59e0b', type: 'coins',   val: 15 },
+      { label: '30 🪙',  color: '#ec4899', type: 'coins',   val: 30 },
+    ];
+
+    const QUEST_POOL = [
+      { id: 'q_perf5',  metric: 'perfects', target: 5,  reward: 15, label: 'Hit 5 Perfects' },
+      { id: 'q_floor15',metric: 'floors',   target: 15, reward: 15, label: 'Stack 15 Floors' },
+      { id: 'q_games2', metric: 'games',    target: 2,  reward: 15, label: 'Finish 2 Games' },
+      { id: 'q_coin1',  metric: 'coins',    target: 1,  reward: 15, label: 'Snag 1 Risk Coin' },
+      { id: 'q_score12',metric: 'bestRun',  target: 12, reward: 15, label: 'Score 12+ in 1 Run' },
+      { id: 'q_hold2',  metric: 'holds',    target: 2,  reward: 15, label: 'Use Focus Slow-Mo 2×' },
+    ];
+
+    const I18N = {
+      en: {
+        tagline: 'Tap • Balance • Beat Your Best',
+        play: '▶ Play Game',
+        themes: 'Themes',
+        mode: 'Mode & Players',
+        settings: 'Sound & Settings',
+        shop: 'Trail Shop',
+        rewards: '🎁 Daily Rewards • Spin • Quests',
+        home: '← Home',
+        done: 'Done',
+      },
+      hi: {
+        tagline: 'टैप • बैलेंस • अपना बेस्ट तोड़ो',
+        play: '▶ गेम शुरू करें',
+        themes: 'थीम्स',
+        mode: 'मोड और खिलाड़ी',
+        settings: 'साउंड और सेटिंग्स',
+        shop: 'ट्रेल शॉप',
+        rewards: '🎁 डेली रिवॉर्ड्स • स्पिन • क्वेस्ट्स',
+        home: '← होम',
+        done: 'हो गया',
+      },
+      te: {
+        tagline: 'ట్యాప్ • బ్యాలెన్స్ • బెస్ట్ బ్రేక్ చెయ్',
+        play: '▶ గేమ్ ఆడు',
+        themes: 'థీమ్స్',
+        mode: 'మోడ్ & ప్లేయర్స్',
+        settings: 'సౌండ్ & సెట్టింగ్స్',
+        shop: 'ట్రెయిల్ షాప్',
+        rewards: '🎁 డైలీ రివార్డ్స్ • స్పిన్ • క్వెస్ట్స్',
+        home: '← హోమ్',
+        done: 'పూర్తి',
+      },
+    };
+
     const prefs = Object.assign({
       difficulty: 'medium',
+      gameMode: 'classic',
       theme: 'classic',
       playerCount: 1,
       names: ['Player 1', 'Player 2', 'Player 3', 'Player 4'],
       traps: true,
       lean: true,
       sound: true,
+      soundPack: 'arcade',
       music: false,
+      lowFx: false,
+      lang: 'en',
       haptics: true,
       trail: 'default',
     }, loadJSON(STORAGE_PREFS, {}));
@@ -1806,10 +2199,11 @@
       return { prevScore: old.last, bestScore: updated.best, isNewBest: newScore > old.best };
     }
 
-    // Meta progress: badges, global high score, daily streak, guide flag, coin wallet & career stats
+    // Meta progress: badges, global high score, daily streak, guide flag, coin wallet, boosters, rewards & quests
     const meta = Object.assign({
       badges: {},
       globalBest: 0,
+      bestRaceTime: null,
       dailyDoneDate: '',
       dailyLastDate: '',
       dailyStreak: 0,
@@ -1820,9 +2214,16 @@
       totalFloors: 0,
       totalPerfects: 0,
       unlockedTrails: { default: true },
+      boosters: { shield: 0, doubleCoins: 0, extraHeart: 0 },
+      loginDate: '',
+      loginDay: 0,
+      lastSpinDate: '',
+      quests: { date: '', progress: {}, claimed: {} },
     }, loadJSON(STORAGE_META, {}));
     if (!meta.unlockedTrails) meta.unlockedTrails = { default: true };
     meta.unlockedTrails.default = true;
+    if (!meta.boosters) meta.boosters = { shield: 0, doubleCoins: 0, extraHeart: 0 };
+    if (!meta.quests) meta.quests = { date: '', progress: {}, claimed: {} };
 
     function saveMeta() { saveJSON(STORAGE_META, meta); }
 
@@ -1929,6 +2330,14 @@
     let musicTimerId = null;
     let musicStep = 0;
 
+    // Game Modes (Time Attack / Race 20 / Zen), Milestones & Spin Wheel state
+    let modeTimer = 0;
+    let doubleCoinsActive = false;
+    let nextMilestoneIdx = 0;
+    let spinAngle = 0;
+    let isSpinning = false;
+    let raceWon = false;
+
     // Golden Risk Coin collectible
     let coin = null;
     let coinSpawnTimer = 4.2;
@@ -2019,13 +2428,24 @@
       } catch (_) {}
     }
     const playPlaceSound = (isPerfect, streak) => {
+      const pack = prefs.soundPack || 'arcade';
       if (isPerfect) {
         const notes = [330, 392, 440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
         const f = notes[Math.min(streak - 1, notes.length - 1)];
-        playTone(f, 0.18, 'sine', 0.14);
-        playTone(f * 1.5, 0.12, 'triangle', 0.06);
+        if (pack === 'crystal') {
+          playTone(f * 2, 0.24, 'sine', 0.11);
+          playTone(f * 3, 0.16, 'sine', 0.045);
+        } else if (pack === 'wood') {
+          playTone(f * 0.72, 0.11, 'triangle', 0.15);
+          playTone(f * 1.15, 0.08, 'sine', 0.08);
+        } else {
+          playTone(f, 0.18, 'sine', 0.14);
+          playTone(f * 1.5, 0.12, 'triangle', 0.06);
+        }
       } else {
-        playTone(185 + Math.min(floors * 6, 240), 0.07, 'triangle', 0.09);
+        if (pack === 'crystal') playTone(320 + Math.min(floors * 8, 300), 0.09, 'sine', 0.075);
+        else if (pack === 'wood') playTone(125 + Math.min(floors * 3, 120), 0.06, 'sine', 0.14);
+        else playTone(185 + Math.min(floors * 6, 240), 0.07, 'triangle', 0.09);
       }
     };
     const playFeverSound = () => {
@@ -2155,8 +2575,203 @@
       if (walletCoins) walletCoins.textContent = meta.coins;
     }
 
+    function ensureDailyQuests() {
+      const key = todayKey(0);
+      if (!meta.quests || meta.quests.date !== key) {
+        meta.quests = { date: key, progress: {}, claimed: {} };
+        saveMeta();
+      }
+    }
+
+    function getDailyQuests() {
+      ensureDailyQuests();
+      const key = todayKey(0);
+      let h = 0;
+      for (let i = 0; i < key.length; i++) h = (h * 33 + key.charCodeAt(i)) >>> 0;
+      const picked = [];
+      for (let k = 0; k < 3; k++) {
+        let idx = (h + k * 2) % QUEST_POOL.length;
+        while (picked.some((q) => q.id === QUEST_POOL[idx].id)) idx = (idx + 1) % QUEST_POOL.length;
+        picked.push(QUEST_POOL[idx]);
+      }
+      return picked;
+    }
+
+    function trackQuest(metric, amount = 1, isMax = false) {
+      ensureDailyQuests();
+      const cur = meta.quests.progress[metric] || 0;
+      meta.quests.progress[metric] = isMax ? Math.max(cur, amount) : (cur + amount);
+      saveMeta();
+    }
+
+    function hasClaimableReward() {
+      const today = todayKey(0);
+      if (meta.loginDate !== today) return true;
+      if (meta.lastSpinDate !== today) return true;
+      const qs = getDailyQuests();
+      return qs.some((q) => (meta.quests.progress[q.metric] || 0) >= q.target && !meta.quests.claimed[q.id]);
+    }
+
+    function drawSpinWheel() {
+      if (!spinCanvas) return;
+      const c = spinCanvas.getContext('2d');
+      const cx = spinCanvas.width / 2, cy = spinCanvas.height / 2, r = cx - 4;
+      c.clearRect(0, 0, spinCanvas.width, spinCanvas.height);
+      const n = SPIN_SLICES.length;
+      const step = (Math.PI * 2) / n;
+      for (let i = 0; i < n; i++) {
+        const a0 = spinAngle + i * step;
+        const a1 = a0 + step;
+        c.beginPath();
+        c.moveTo(cx, cy);
+        c.arc(cx, cy, r, a0, a1);
+        c.closePath();
+        c.fillStyle = SPIN_SLICES[i].color;
+        c.fill();
+        c.lineWidth = 2; c.strokeStyle = 'rgba(15,23,42,0.5)'; c.stroke();
+        c.save();
+        c.translate(cx, cy);
+        c.rotate(a0 + step / 2);
+        c.textAlign = 'right';
+        c.fillStyle = '#ffffff';
+        c.font = 'bold 13px system-ui, sans-serif';
+        c.fillText(SPIN_SLICES[i].label, r - 12, 5);
+        c.restore();
+      }
+      c.beginPath(); c.arc(cx, cy, 16, 0, Math.PI * 2);
+      c.fillStyle = '#0f172a'; c.fill();
+      c.lineWidth = 3; c.strokeStyle = '#fde047'; c.stroke();
+    }
+
+    function renderRewardsModal() {
+      const today = todayKey(0);
+      if (rewardsCoinLabel) rewardsCoinLabel.textContent = `🪙 ${meta.coins || 0}`;
+
+      // 7-day login streak calendar
+      const canClaimLogin = meta.loginDate !== today;
+      const yesterday = todayKey(-1);
+      const nextDay = canClaimLogin ? ((meta.loginDate === yesterday) ? (meta.loginDay % 7) + 1 : 1) : (meta.loginDay || 1);
+      if (loginGrid) {
+        loginGrid.innerHTML = '';
+        LOGIN_REWARDS.forEach((amt, i) => {
+          const day = i + 1;
+          const cell = document.createElement('div');
+          const claimed = !canClaimLogin ? day <= nextDay : day < nextDay;
+          cell.className = 'login-day' + (claimed ? ' claimed' : (day === nextDay && canClaimLogin ? ' today' : ''));
+          cell.innerHTML = `D${day}<strong>${day === 7 ? amt + '+🛡️' : amt + '🪙'}</strong>`;
+          loginGrid.appendChild(cell);
+        });
+      }
+      if (loginStatusTag) loginStatusTag.textContent = canClaimLogin ? `Day ${nextDay} Ready!` : 'Claimed Today ✓';
+      if (claimLoginBtn) {
+        claimLoginBtn.disabled = !canClaimLogin;
+        claimLoginBtn.textContent = canClaimLogin ? `Claim Day ${nextDay} (${LOGIN_REWARDS[nextDay - 1]} 🪙${nextDay === 7 ? ' + 🛡️' : ''})` : 'Come Back Tomorrow ✓';
+      }
+
+      // Spin wheel status
+      const canSpin = meta.lastSpinDate !== today;
+      if (spinStatusTag) spinStatusTag.textContent = canSpin ? '1 Free Spin!' : 'Used Today ✓';
+      if (spinBtn) {
+        spinBtn.disabled = !canSpin || isSpinning;
+        spinBtn.textContent = canSpin ? '🎡 Spin Free!' : 'Next Spin Tomorrow';
+      }
+      drawSpinWheel();
+
+      // Daily Quests
+      if (questList) {
+        questList.innerHTML = '';
+        getDailyQuests().forEach((q) => {
+          const prog = Math.min(q.target, meta.quests.progress[q.metric] || 0);
+          const pct = Math.round((prog / q.target) * 100);
+          const claimed = !!meta.quests.claimed[q.id];
+          const ready = prog >= q.target && !claimed;
+          const row = document.createElement('div');
+          row.className = 'quest-card';
+          row.innerHTML = `
+            <div class="quest-info">
+              <div class="quest-title">${q.label} <span style="color:#94a3b8;font-weight:700;">(${prog}/${q.target})</span></div>
+              <div class="quest-bar"><div class="quest-fill" style="width:${pct}%;"></div></div>
+            </div>
+            <button type="button" class="quest-btn ${claimed ? 'done' : (ready ? 'ready' : '')}">${claimed ? '✓ Done' : (ready ? `Claim +${q.reward}🪙` : `+${q.reward}🪙`)}</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => {
+            if (!ready) return;
+            meta.quests.claimed[q.id] = true;
+            addCoins(q.reward, true);
+            playShopBuySound();
+            vibrate([18, 16, 30]);
+            showToast(`🎯 Quest Complete! +${q.reward} 🪙`);
+            renderRewardsModal();
+            syncDailyUI();
+          });
+          questList.appendChild(row);
+        });
+      }
+    }
+
+    function applyLanguage() {
+      const t = I18N[prefs.lang] || I18N.en;
+      if (hubTagline) hubTagline.textContent = t.tagline;
+      if (startBtn) startBtn.textContent = t.play;
+      if (rewardsBtnLabel) rewardsBtnLabel.textContent = t.rewards;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('themesCloseBtn', t.home);
+      setTxt('playSetupCloseBtn', t.home);
+      setTxt('settingsCloseBtn', t.home);
+      setTxt('shopBackBtn', t.home);
+      setTxt('badgesBackBtn', t.home);
+      setTxt('rewardsBackBtn', t.home);
+      setTxt('themesDoneBtn', t.done);
+      setTxt('playSetupDoneBtn', t.done);
+      setTxt('settingsDoneBtn', t.done);
+      setTxt('shopCloseBtn', t.done);
+      setTxt('badgesCloseBtn', t.done);
+      setTxt('rewardsDoneBtn', t.done);
+      const tTile = themesOpenBtn?.querySelector('.hub-tile-title');
+      if (tTile) tTile.textContent = t.themes;
+      const mTile = playSetupOpenBtn?.querySelector('.hub-tile-title');
+      if (mTile) mTile.textContent = t.mode;
+      const sTile = settingsOpenBtn?.querySelector('.hub-tile-title');
+      if (sTile) sTile.textContent = t.settings;
+      const shTile = shopOpenBtn?.querySelector('.hub-tile-title');
+      if (shTile) shTile.textContent = t.shop;
+    }
+
+    function renderBoosterGrid() {
+      if (!boosterGrid) return;
+      boosterGrid.innerHTML = '';
+      for (const b of BOOSTERS) {
+        const qty = meta.boosters[b.id] || 0;
+        const card = document.createElement('div');
+        card.className = 'booster-card' + (qty > 0 ? ' owned' : '');
+        card.innerHTML = `
+          <div class="booster-icon">${b.icon}</div>
+          <div class="booster-name">${b.name}</div>
+          <div class="booster-qty">${qty > 0 ? `Owned: ${qty}` : `${b.cost} 🪙`}</div>
+          <button type="button" class="shop-action buy" style="padding:4px 6px;font-size:10px;">Buy ${b.cost}🪙</button>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          if ((meta.coins || 0) < b.cost) {
+            showToast(`Need ${b.cost - (meta.coins || 0)} more 🪙!`);
+            vibrate(20);
+            return;
+          }
+          meta.coins -= b.cost;
+          meta.boosters[b.id] = (meta.boosters[b.id] || 0) + 1;
+          saveMeta();
+          playShopBuySound();
+          vibrate([16, 16, 26]);
+          showToast(`${b.icon} ${b.name} ready for next run!`);
+          renderShopModal();
+          syncDailyUI();
+        });
+        boosterGrid.appendChild(card);
+      }
+    }
+
     function renderShopModal() {
       shopBalanceText.textContent = `🪙 ${meta.coins || 0} coins available • Earned by playing!`;
+      renderBoosterGrid();
       shopGrid.innerHTML = '';
       for (const tr of TRAILS) {
         const owned = !!meta.unlockedTrails[tr.id] || tr.cost === 0;
@@ -2254,6 +2869,9 @@
       streakPill.textContent = `🔥 ${meta.dailyStreak}d`;
       badgesCountText.textContent = `${Object.keys(meta.badges).length}/${ACHIEVEMENTS.length}`;
       if (walletCoins) walletCoins.textContent = meta.coins || 0;
+      const claimable = hasClaimableReward();
+      if (rewardDot) rewardDot.classList.toggle('hidden', !claimable);
+      if (rewardsStatusTag) rewardsStatusTag.textContent = claimable ? 'Claim! →' : 'Open →';
     }
 
     // Generate crisp shareable PNG score card (720×900) for WhatsApp / Instagram / native share!
@@ -2420,7 +3038,7 @@
     });
 
     function hideAllSubPages() {
-      [themesScreen, playSetupScreen, settingsScreen, shopScreen, badgesScreen].forEach((el) => {
+      [themesScreen, playSetupScreen, settingsScreen, shopScreen, badgesScreen, rewardsScreen].forEach((el) => {
         if (el) el.classList.add('hidden');
       });
     }
@@ -2447,6 +3065,74 @@
     shopCloseBtn.addEventListener('click', returnToHome);
     if (shopBackBtn) shopBackBtn.addEventListener('click', returnToHome);
 
+    if (rewardsOpenBtn) rewardsOpenBtn.addEventListener('click', () => { renderRewardsModal(); openSubPage(rewardsScreen); });
+    if (rewardsBackBtn) rewardsBackBtn.addEventListener('click', returnToHome);
+    if (rewardsDoneBtn) rewardsDoneBtn.addEventListener('click', returnToHome);
+
+    if (claimLoginBtn) {
+      claimLoginBtn.addEventListener('click', () => {
+        const today = todayKey(0);
+        if (meta.loginDate === today) return;
+        const yesterday = todayKey(-1);
+        meta.loginDay = (meta.loginDate === yesterday) ? (meta.loginDay % 7) + 1 : 1;
+        meta.loginDate = today;
+        const reward = LOGIN_REWARDS[meta.loginDay - 1] || 5;
+        addCoins(reward, true);
+        if (meta.loginDay === 7) meta.boosters.shield = (meta.boosters.shield || 0) + 1;
+        saveMeta();
+        playWinFanfare();
+        vibrate([20, 18, 36]);
+        showToast(meta.loginDay === 7 ? `🎁 Day 7 Jackpot! +${reward} 🪙 & 🛡️ Shield!` : `🎁 Day ${meta.loginDay} Bonus: +${reward} 🪙!`);
+        renderRewardsModal();
+        syncDailyUI();
+      });
+    }
+
+    if (spinBtn) {
+      spinBtn.addEventListener('click', () => {
+        const today = todayKey(0);
+        if (isSpinning || meta.lastSpinDate === today) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+        const winIdx = Math.floor(Math.random() * SPIN_SLICES.length);
+        const step = (Math.PI * 2) / SPIN_SLICES.length;
+        // Pointer is at top (-Math.PI/2). Align center of winning slice under pointer.
+        const targetMod = (-Math.PI / 2 - (winIdx + 0.5) * step);
+        const extraTurns = Math.PI * 2 * (4 + Math.floor(Math.random() * 2));
+        const startA = spinAngle;
+        const endA = startA + extraTurns + ((targetMod - startA) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+        const dur = 2400;
+        const t0 = performance.now();
+        playTone(420, 0.08, 'triangle', 0.08);
+        function stepSpin(now) {
+          const p = Math.min(1, (now - t0) / dur);
+          const ease = 1 - Math.pow(1 - p, 3);
+          spinAngle = startA + (endA - startA) * ease;
+          drawSpinWheel();
+          if (p < 1) {
+            requestAnimationFrame(stepSpin);
+          } else {
+            isSpinning = false;
+            meta.lastSpinDate = today;
+            const prize = SPIN_SLICES[winIdx];
+            if (prize.type === 'coins') {
+              addCoins(prize.val, true);
+              showToast(`🎡 Won ${prize.val} 🪙!`);
+            } else {
+              meta.boosters[prize.val] = (meta.boosters[prize.val] || 0) + 1;
+              saveMeta();
+              showToast(`🎡 Won ${prize.val === 'shield' ? '🛡️ Start Shield' : '🪙 2× Coins Booster'}!`);
+            }
+            playWinFanfare();
+            vibrate([22, 18, 40]);
+            renderRewardsModal();
+            syncDailyUI();
+          }
+        }
+        requestAnimationFrame(stepSpin);
+      });
+    }
+
     if (themesOpenBtn) themesOpenBtn.addEventListener('click', () => { buildThemeButtons(); openSubPage(themesScreen); });
     if (themesCloseBtn) themesCloseBtn.addEventListener('click', returnToHome);
     if (themesDoneBtn) themesDoneBtn.addEventListener('click', returnToHome);
@@ -2458,6 +3144,35 @@
     if (settingsOpenBtn) settingsOpenBtn.addEventListener('click', () => { syncMenuUI(); openSubPage(settingsScreen); });
     if (settingsCloseBtn) settingsCloseBtn.addEventListener('click', returnToHome);
     if (settingsDoneBtn) settingsDoneBtn.addEventListener('click', returnToHome);
+
+    if (menuLowFxBtn) {
+      menuLowFxBtn.addEventListener('click', () => {
+        prefs.lowFx = !prefs.lowFx;
+        saveJSON(STORAGE_PREFS, prefs);
+        syncMenuUI();
+        seedScenery();
+        showToast(prefs.lowFx ? '🌿 Battery Saver ON (smooth low-FX)' : '✨ Full FX restored!');
+      });
+    }
+
+    if (resetProgressBtn) {
+      resetProgressBtn.addEventListener('click', () => {
+        if (!window.confirm('Reset ALL coins, best scores, trails & badges on this device?')) return;
+        try {
+          localStorage.removeItem(STORAGE_STATS);
+          localStorage.removeItem(STORAGE_META);
+          localStorage.removeItem(STORAGE_GHOSTS);
+        } catch (_) {}
+        window.location.reload();
+      });
+    }
+
+    if (pauseFinishBtn) {
+      pauseFinishBtn.addEventListener('click', () => {
+        pauseScreen.classList.add('hidden');
+        showResultsPage();
+      });
+    }
 
     shareScoreBtn.addEventListener('click', shareScoreCard);
 
@@ -2499,9 +3214,24 @@
     function syncMenuUI() {
       const d = getDiff();
       const th = getTheme();
+      const gm = GAME_MODES[prefs.gameMode] || GAME_MODES.classic;
 
       buildThemeButtons();
       syncDailyUI();
+      applyLanguage();
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.mode === (prefs.gameMode || 'classic'));
+      });
+      if (gameModeLabel) gameModeLabel.textContent = `${gm.icon} ${gm.label}`;
+      if (gameModeDesc) gameModeDesc.textContent = gm.desc;
+
+      document.querySelectorAll('.spack-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.pack === (prefs.soundPack || 'arcade'));
+      });
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.lang === (prefs.lang || 'en'));
+      });
 
       document.querySelectorAll('.diff-btn').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.diff === prefs.difficulty);
@@ -2532,6 +3262,11 @@
       menuHapticsBtn.classList.toggle('on', !!prefs.haptics);
       pauseHapticsBtn.textContent = prefs.haptics ? '📳 Vib: ON' : '📴 Vib: OFF';
 
+      if (menuLowFxBtn) {
+        menuLowFxBtn.textContent = prefs.lowFx ? '🌿 ON' : '✨ OFF';
+        menuLowFxBtn.classList.toggle('on', !!prefs.lowFx);
+      }
+
       if (menuMusicBtn) {
         menuMusicBtn.textContent = prefs.music ? '🎵 ON' : '🔇 OFF';
         menuMusicBtn.classList.toggle('on', !!prefs.music);
@@ -2539,15 +3274,34 @@
       if (pauseMusicBtn) pauseMusicBtn.textContent = prefs.music ? '🎵 Music: ON' : '🔇 Music: OFF';
 
       // Live Home Hub summary & tile sub-labels
-      if (hubSummary) hubSummary.textContent = `⚡ ${d.label}  •  ${th.icon} ${th.name}  •  👥 ${prefs.playerCount}P`;
+      if (hubSummary) hubSummary.textContent = `${gm.icon} ${gm.label}  •  ${d.label}  •  ${th.icon} ${th.name}  •  👥 ${prefs.playerCount}P`;
       if (hubThemeSub) hubThemeSub.textContent = `${th.icon} ${th.name}`;
-      if (hubModeSub) hubModeSub.textContent = `${d.label} • ${prefs.playerCount}P`;
-      if (hubSettingsSub) hubSettingsSub.textContent = `SFX ${prefs.sound ? 'ON' : 'OFF'} • Music ${prefs.music ? 'ON' : 'OFF'}`;
+      if (hubModeSub) hubModeSub.textContent = `${gm.label} • ${d.label} • ${prefs.playerCount}P`;
+      if (hubSettingsSub) hubSettingsSub.textContent = `${(prefs.soundPack || 'arcade').toUpperCase()} • ${(prefs.lang || 'en').toUpperCase()}`;
       if (hubShopSub) {
         const curTrail = (TRAILS.find((t) => t.id === (prefs.trail || 'default')) || TRAILS[0]).name;
         hubShopSub.textContent = `${curTrail} • 🪙 ${meta.coins || 0}`;
       }
     }
+
+    document.querySelectorAll('.mode-btn').forEach((btn) => btn.addEventListener('click', () => {
+      prefs.gameMode = btn.dataset.mode;
+      saveJSON(STORAGE_PREFS, prefs);
+      syncMenuUI();
+    }));
+
+    document.querySelectorAll('.spack-btn').forEach((btn) => btn.addEventListener('click', () => {
+      prefs.soundPack = btn.dataset.pack;
+      saveJSON(STORAGE_PREFS, prefs);
+      syncMenuUI();
+      playPlaceSound(true, 4);
+    }));
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => btn.addEventListener('click', () => {
+      prefs.lang = btn.dataset.lang;
+      saveJSON(STORAGE_PREFS, prefs);
+      syncMenuUI();
+    }));
 
     document.querySelectorAll('.diff-btn').forEach((btn) => btn.addEventListener('click', () => {
       prefs.difficulty = btn.dataset.diff;
@@ -2713,6 +3467,7 @@
       feverFrame.classList.add('hidden');
       if (slowFrame) slowFrame.classList.add('hidden');
       if (magnetFrame) magnetFrame.classList.add('hidden');
+      if (pauseFinishBtn) pauseFinishBtn.classList.toggle('hidden', prefs.gameMode !== 'zen');
       syncMenuUI();
     }
 
@@ -2880,6 +3635,31 @@
       magnetTimer = 0;
       usedRevive = false;
       coinsThisRun = 0;
+      nextMilestoneIdx = 0;
+      raceWon = false;
+      doubleCoinsActive = false;
+      modeTimer = prefs.gameMode === 'timeattack' ? 60 : 0;
+
+      // Consume owned Pre-Run Boosters automatically on start!
+      if (!isDailyRun && meta.boosters) {
+        if (meta.boosters.shield > 0) {
+          meta.boosters.shield -= 1;
+          hasShield = true;
+          setTimeout(() => showToast('🛡️ Booster Active: Starting Shield!'), 250);
+        }
+        if (meta.boosters.doubleCoins > 0) {
+          meta.boosters.doubleCoins -= 1;
+          doubleCoinsActive = true;
+          setTimeout(() => showToast('🪙 Booster Active: 2× Coins this run!'), 500);
+        }
+        if (meta.boosters.extraHeart > 0) {
+          meta.boosters.extraHeart -= 1;
+          lives += 1;
+          setTimeout(() => showToast('❤️ Booster Active: +1 Extra Heart!'), 750);
+        }
+        saveMeta();
+      }
+
       clearRevive();
       stopMusicLoop();
       coin = null;
@@ -2987,14 +3767,22 @@
       const prevBadgeCount = Object.keys(meta.badges).length;
       const { prevScore, bestScore, isNewBest } = recordStats(name, prefs.difficulty, score);
 
-      // Career profile stats + end-of-run coin payout
+      // Career profile stats + end-of-run coin payout + Daily Quests
       meta.totalGames = (meta.totalGames || 0) + 1;
       meta.totalFloors = (meta.totalFloors || 0) + floors;
       meta.totalPerfects = (meta.totalPerfects || 0) + perfects;
-      const endBonusCoins = Math.floor(floors / 5);
+      trackQuest('games', 1);
+      trackQuest('bestRun', score, true);
+      const mult = doubleCoinsActive ? 2 : 1;
+      const endBonusCoins = Math.floor(floors / 5) * mult;
       if (endBonusCoins > 0) addCoins(endBonusCoins, true);
       else saveMeta();
       coinsThisRun += endBonusCoins;
+      if (raceWon && (meta.bestRaceTime === null || modeTimer < meta.bestRaceTime)) {
+        meta.bestRaceTime = Number(modeTimer.toFixed(1));
+        saveMeta();
+        setTimeout(() => showToast(`🏁 New Race 20 Record: ${meta.bestRaceTime}s!`), 800);
+      }
 
       // 3-Star mastery rating (1 = finished, 2 = 10+ or beat 50% of best, 3 = new best or 20+ or Fever)
       let starCount = 1;
@@ -3084,6 +3872,18 @@
         resBadge.textContent = winners.length > 1 ? 'Tie Match!' : 'Match Winner!';
         resBadge.className = 'result-badge new-best';
         resTitle.textContent = winners.length > 1 ? `🏆 ${winners.join(' & ')}` : `🏆 ${winners[0]} Wins!`;
+      } else if (raceWon) {
+        resBadge.textContent = `🏁 Race 20 Done in ${modeTimer.toFixed(1)}s!`;
+        resBadge.className = 'result-badge new-best';
+        resTitle.textContent = name;
+      } else if (prefs.gameMode === 'timeattack') {
+        resBadge.textContent = isNewBest ? `⏱️ Sprint New Best!` : `⏱️ Time's Up!`;
+        resBadge.className = 'result-badge' + (isNewBest ? ' new-best' : '');
+        resTitle.textContent = name;
+      } else if (prefs.gameMode === 'zen') {
+        resBadge.textContent = `🧘 Zen Run Complete`;
+        resBadge.className = 'result-badge';
+        resTitle.textContent = name;
       } else {
         resBadge.textContent = isNewBest ? `New ${d.label} Best!` : (lastToppled ? '💥 Tower Toppled!' : 'Round Complete');
         resBadge.className = 'result-badge' + (isNewBest ? ' new-best' : '');
@@ -3205,10 +4005,11 @@
     const rgbMix = (c1, c2, t) => `rgb(${Math.round(lerp(c1[0], c2[0], t))}, ${Math.round(lerp(c1[1], c2[1], t))}, ${Math.round(lerp(c1[2], c2[2], t))})`;
 
     function seedScenery() {
-      stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.9, phase: Math.random() * Math.PI * 2 }));
-      clouds = Array.from({ length: 6 }, (_, i) => ({ x: (i / 6) * width + Math.random() * 40, y: 34 + Math.random() * (height * 0.52), w: 65 + Math.random() * 58, speed: 10 + Math.random() * 12 }));
-      windStreaks = Array.from({ length: 10 }, () => ({ x: Math.random() * width, y: 26 + Math.random() * (height - 60), len: 30 + Math.random() * 44, speed: 170 + Math.random() * 120 }));
-      weatherItems = Array.from({ length: 42 }, () => ({ x: Math.random() * width, y: Math.random() * height, r: 1.5 + Math.random() * 2.8, speed: 22 + Math.random() * 40, drift: -15 + Math.random() * 30, phase: Math.random() * Math.PI * 2 }));
+      const fx = prefs.lowFx ? 0.35 : 1;
+      stars = Array.from({ length: Math.round(70 * fx) }, () => ({ x: Math.random(), y: Math.random(), r: 0.9 + Math.random() * 1.9, phase: Math.random() * Math.PI * 2 }));
+      clouds = Array.from({ length: Math.max(2, Math.round(6 * fx)) }, (_, i, arr) => ({ x: (i / arr.length) * width + Math.random() * 40, y: 34 + Math.random() * (height * 0.52), w: 65 + Math.random() * 58, speed: 10 + Math.random() * 12 }));
+      windStreaks = Array.from({ length: Math.round(10 * fx) }, () => ({ x: Math.random() * width, y: 26 + Math.random() * (height - 60), len: 30 + Math.random() * 44, speed: 170 + Math.random() * 120 }));
+      weatherItems = Array.from({ length: Math.round(42 * fx) }, () => ({ x: Math.random() * width, y: Math.random() * height, r: 1.5 + Math.random() * 2.8, speed: 22 + Math.random() * 40, drift: -15 + Math.random() * 30, phase: Math.random() * Math.PI * 2 }));
     }
 
     function buildShowcaseTower() {
@@ -3308,8 +4109,9 @@
     const clearBombTap = () => { if (bombTapTimer) { clearTimeout(bombTapTimer); bombTapTimer = null; } };
 
     function spawnBurst(worldX, worldY, color, count = 14) {
-      for (let i = 0; i < count; i++) {
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+      const n = prefs.lowFx ? Math.max(4, Math.round(count * 0.4)) : count;
+      for (let i = 0; i < n; i++) {
+        const angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.4;
         const speed = 75 + Math.random() * 170;
         particles.push({
           x: worldX, y: worldY,
@@ -3360,12 +4162,34 @@
       const isSlowVisual = (slowMoTimer > 0 || (holdActive && focusMeter > 0.02)) && screenMode === 'playing';
 
       hudPlayer.textContent = name;
-      hudLives.textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, d.lives - lives));
+      hudLives.textContent = prefs.gameMode === 'zen'
+        ? '♾️ ZEN'
+        : ('❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, Math.max(d.lives, lives) - lives)));
       hudShield.classList.toggle('hidden', !hasShield);
+
+      if (hudAlt) hudAlt.textContent = `${floors * 3}m`;
 
       hudScore.textContent = score;
       hudScore.classList.toggle('fever', fever);
       hudBest.textContent = `BEST (${d.short}) ${Math.max(st.best, score)}`;
+
+      if (hudModePill) {
+        if (prefs.gameMode === 'timeattack' && (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown')) {
+          hudModePill.classList.remove('hidden');
+          hudModePill.textContent = `⏱️ ${Math.max(0, modeTimer).toFixed(1)}s`;
+          hudModePill.classList.toggle('urgent', modeTimer <= 10);
+        } else if (prefs.gameMode === 'race' && (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown')) {
+          hudModePill.classList.remove('hidden');
+          hudModePill.classList.remove('urgent');
+          hudModePill.textContent = `🏁 ${floors}/20 • ${modeTimer.toFixed(1)}s`;
+        } else if (prefs.gameMode === 'zen' && (screenMode === 'playing' || screenMode === 'paused' || screenMode === 'countdown')) {
+          hudModePill.classList.remove('hidden');
+          hudModePill.classList.remove('urgent');
+          hudModePill.textContent = '🧘 ZEN CHILL';
+        } else {
+          hudModePill.classList.add('hidden');
+        }
+      }
 
       if (fever) {
         hudCombo.textContent = `🔥 FEVER x${combo}`;
@@ -3454,23 +4278,24 @@
       const level = prev.level + 1;
       const fromLeft = level % 2 === 1;
 
+      const trapsOn = prefs.traps && prefs.gameMode !== 'zen';
       // Decide block kind: normal | heart | shield | slowmo | magnet | bomb | shift
       let kind = 'normal';
-      if (!forceSafe && activePrank && activePrank.type === 'bomb' && activePrank.bombsLeft > 0) {
+      if (!forceSafe && trapsOn && activePrank && activePrank.type === 'bomb' && activePrank.bombsLeft > 0) {
         kind = 'bomb';
         activePrank.bombsLeft -= 1;
       } else if (!forceSafe) {
-        if (!lastWasSpecial && score >= POWERUP_START_SCORE && lives < d.lives && Math.random() < HEART_CHANCE) {
+        if (!lastWasSpecial && prefs.gameMode !== 'zen' && score >= POWERUP_START_SCORE && lives < d.lives && Math.random() < HEART_CHANCE) {
           kind = 'heart';
-        } else if (!lastWasSpecial && prefs.traps && !hasShield && score >= POWERUP_START_SCORE && Math.random() < SHIELD_CHANCE) {
+        } else if (!lastWasSpecial && trapsOn && !hasShield && score >= POWERUP_START_SCORE && Math.random() < SHIELD_CHANCE) {
           kind = 'shield';
         } else if (!lastWasSpecial && score >= POWERUP_START_SCORE && slowMoTimer <= 0.5 && Math.random() < SLOWMO_CHANCE) {
           kind = 'slowmo';
         } else if (!lastWasSpecial && score >= POWERUP_START_SCORE && magnetTimer <= 0.5 && Math.random() < MAGNET_CHANCE) {
           kind = 'magnet';
-        } else if (prefs.traps && !lastWasSpecial && score >= d.bombStart && Math.random() < d.bombChance) {
+        } else if (trapsOn && !lastWasSpecial && score >= d.bombStart && Math.random() < d.bombChance) {
           kind = 'bomb';
-        } else if (prefs.traps && score >= d.shiftStart && Math.random() < d.shiftChance) {
+        } else if (trapsOn && score >= d.shiftStart && Math.random() < d.shiftChance) {
           kind = 'shift';
         }
       }
@@ -3518,8 +4343,8 @@
       }
 
       const wasSaw = saw.active;
-      const prankSaw = activePrank && activePrank.type === 'saw' && activePrank.floorsLeft > 0;
-      saw.active = prankSaw || (prefs.traps && score >= d.sawStart);
+      const prankSaw = trapsOn && activePrank && activePrank.type === 'saw' && activePrank.floorsLeft > 0;
+      saw.active = prankSaw || (trapsOn && score >= d.sawStart);
       saw.speed = Math.min(d.sawMax * (prankSaw ? 1.45 : 1), (d.sawSpeed + score * 2.2) * (prankSaw ? 1.45 : 1));
       if (saw.active && !wasSaw && !announced.saw && !prankSaw) {
         saw.x = 24; saw.dir = 1;
@@ -3612,10 +4437,27 @@
 
       // Complete miss
       if (overlapW <= 1) {
-        combo = 0; wasFever = false; lives -= 1; hitFlash = 0.35; shake = 0.25;
+        combo = 0; wasFever = false;
+        scraps.push({ x: current.x, y: current.y, w: current.w, h: current.h, vx: centerDelta > 0 ? 95 : -95, vy: 50, rot: 0, vrot: centerDelta > 0 ? 2.6 : -2.6, level: current.level });
+        if (prefs.gameMode === 'zen') {
+          playTone(220, 0.08, 'sine', 0.07);
+          spawnFloatingText(currCenter, current.y + bh + 14, '🧘 Try again!', '#bae6fd', 0.85);
+          spawnNextBlock(true);
+          return;
+        }
+        if (prefs.gameMode === 'timeattack') {
+          modeTimer = Math.max(0, modeTimer - 3);
+          hitFlash = 0.28; shake = 0.2;
+          playLoseLifeSound(); vibrate([50, 25, 50]);
+          spawnFloatingText(currCenter, current.y + bh + 14, '⏱️ -3.0s!', '#fca5a5', 0.9);
+          updateHUD();
+          if (modeTimer <= 0) showResultsPage();
+          else spawnNextBlock();
+          return;
+        }
+        lives -= 1; hitFlash = 0.35; shake = 0.25;
         playLoseLifeSound();
         vibrate([70, 35, 85]);
-        scraps.push({ x: current.x, y: current.y, w: current.w, h: current.h, vx: centerDelta > 0 ? 95 : -95, vy: 50, rot: 0, vrot: centerDelta > 0 ? 2.6 : -2.6, level: current.level });
         spawnFloatingText(currCenter, current.y + bh + 14, lives > 0 ? `-1 LIFE (${lives} left)` : 'NO LIVES LEFT!', '#fca5a5', 0.9);
         updateHUD();
         if (lives <= 0) offerReviveOrFinish();
@@ -3691,12 +4533,14 @@
         const nearY = Math.abs(coin.y - (current.y + bh / 2)) <= bh * 2.1;
         if (overlapsX && nearY) {
           coinBonus = COIN_BONUS;
-          coinsThisRun += COIN_BONUS;
-          addCoins(COIN_BONUS, true);
+          const coinGain = COIN_BONUS * (doubleCoinsActive ? 2 : 1);
+          coinsThisRun += coinGain;
+          addCoins(coinGain, true);
+          trackQuest('coins', 1);
           playCoinSound();
           vibrate([18, 16, 26]);
           spawnBurst(coin.x, coin.y, '#facc15', 22);
-          spawnFloatingText(coin.x, coin.y + 24, `🪙 +${COIN_BONUS} COINS & PTS!`, '#fde047', 1.25);
+          spawnFloatingText(coin.x, coin.y + 24, `🪙 +${coinGain} COINS & +${COIN_BONUS} PTS!`, '#fde047', 1.25);
           coin = null;
           coinSpawnTimer = 5.5 + Math.random() * 3;
         }
@@ -3714,6 +4558,11 @@
       if (Math.abs(centerDelta) <= snapTolerance) {
         combo += 1;
         perfects += 1;
+        trackQuest('perfects', 1);
+        if (prefs.gameMode === 'timeattack') {
+          modeTimer += 2;
+          spawnFloatingText(width / 2, current.y + bh + 44, '⏱️ +2.0s!', '#86efac', 0.85);
+        }
         maxCombo = Math.max(maxCombo, combo);
         const nowFever = combo >= FEVER_STREAK;
         pointsEarned = d.perfectScore * (nowFever ? 2 : 1) + coinBonus;
@@ -3797,14 +4646,33 @@
 
       floors += 1;
       score += pointsEarned;
+      trackQuest('floors', 1);
+
+      // Real-world height landmark banner (1 floor = 3m)
+      const altMeters = floors * 3;
+      while (nextMilestoneIdx < HEIGHT_LANDMARKS.length && altMeters >= HEIGHT_LANDMARKS[nextMilestoneIdx].m) {
+        const lm = HEIGHT_LANDMARKS[nextMilestoneIdx];
+        nextMilestoneIdx += 1;
+        playZoneSound();
+        spawnFloatingText(width / 2, current.y + bh + 48, `📏 ${lm.m}m — ${lm.name}!`, '#a5f3fc', 1.45);
+      }
+
       // Record Ghost Race Replay slab relative to base center
       runReplay.push({ floor: floors, offsetX: placedX - blocks[0].x, w: placedW });
       consumePrankFloor();
       if (score >= 10) unlockBadge('first_10');
       checkZoneAdvance();
 
-      // Check if tower leaned past the tipping point!
-      if (prefs.lean && Math.abs(towerTilt) >= 1.0) {
+      // Race 20 win check!
+      if (prefs.gameMode === 'race' && floors >= 20) {
+        raceWon = true;
+        updateHUD();
+        showResultsPage();
+        return;
+      }
+
+      // Check if tower leaned past the tipping point (disabled in Zen mode)!
+      if (prefs.lean && prefs.gameMode !== 'zen' && Math.abs(towerTilt) >= 1.0) {
         updateHUD();
         triggerTopple(towerTilt);
         return;
@@ -3834,6 +4702,7 @@
         holdTimer = null;
         if (isHolding && screenMode === 'playing' && focusMeter > 0.05) {
           holdActive = true;
+          trackQuest('holds', 1);
           vibrate(10);
           updateHUD();
         }
@@ -3895,7 +4764,7 @@
       const color = palette[Math.floor(Math.random() * palette.length)];
       const cx = width * (0.14 + Math.random() * 0.72);
       const cy = height * (0.12 + Math.random() * 0.34);
-      const count = 18;
+      const count = prefs.lowFx ? 8 : 18;
       const sparks = [];
       for (let i = 0; i < count; i++) {
         const a = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
@@ -3935,6 +4804,19 @@
       let timeScale = 1;
       if (screenMode === 'playing') {
         let hudDirty = false;
+        if (prefs.gameMode === 'timeattack') {
+          modeTimer -= dt;
+          hudDirty = true;
+          if (modeTimer <= 0) {
+            modeTimer = 0;
+            updateHUD();
+            showResultsPage();
+            return;
+          }
+        } else if (prefs.gameMode === 'race') {
+          modeTimer += dt;
+          hudDirty = true;
+        }
         if (slowMoTimer > 0) {
           slowMoTimer = Math.max(0, slowMoTimer - dt);
           timeScale *= 0.45;
@@ -4082,7 +4964,7 @@
           else if (saw.x >= sawMax) { saw.x = sawMax; saw.dir = -1; }
         }
 
-        if (prefs.traps && score >= d.meteorStart) {
+        if (prefs.traps && prefs.gameMode !== 'zen' && score >= d.meteorStart) {
           meteorTimer -= simDt;
           if (meteorTimer <= 0) {
             meteorTimer = d.meteorMinInterval + Math.random() * 1.4;
@@ -4724,7 +5606,7 @@
     function draw(nowMs) {
       const nowSec = nowMs / 1000;
       ctx.save();
-      if (shake > 0) { const mag = shake * 22; ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag); }
+      if (shake > 0 && !prefs.lowFx) { const mag = shake * 22; ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag); }
       drawBackground(nowSec);
 
       // Ghost Race Replay silhouette behind active tower
