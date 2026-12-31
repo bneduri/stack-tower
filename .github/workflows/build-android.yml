@@ -79,6 +79,7 @@ jobs:
 
           import android.os.Bundle;
           import android.view.WindowManager;
+          import androidx.activity.OnBackPressedCallback;
           import androidx.core.view.WindowCompat;
           import androidx.core.view.WindowInsetsCompat;
           import androidx.core.view.WindowInsetsControllerCompat;
@@ -90,6 +91,24 @@ jobs:
                   super.onCreate(savedInstanceState);
                   getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
                   hideSystemBars();
+
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {{
+                      @Override
+                      public void handleOnBackPressed() {{
+                          if (getBridge() != null && getBridge().getWebView() != null) {{
+                              getBridge().getWebView().evaluateJavascript(
+                                  "(function(){{ return window.handleAndroidBack ? window.handleAndroidBack() : false; }})()",
+                                  value -> {{
+                                      if (!"true".equals(value)) {{
+                                          moveTaskToBack(true);
+                                      }}
+                                  }}
+                              );
+                          }} else {{
+                              moveTaskToBack(true);
+                          }}
+                      }}
+                  }});
               }}
 
               @Override
@@ -115,7 +134,7 @@ jobs:
           """
               with open(main_activity, "w") as f:
                   f.write(code)
-              print("Immersive full-screen + keep-screen-on applied to", main_activity)
+              print("Immersive full-screen + keep-screen-on + Back button handler applied to", main_activity)
           EOF
 
       - name: Generate Android app launcher icons from assets/icon.png
